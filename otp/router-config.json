@@ -1,0 +1,18 @@
+{
+    "configVersion": "1.0",
+    "updaters": [
+        {
+            "id": "mevo-bikeshare",
+            "type": "vehicle-rental",
+            "network": "mevo",
+            "sourceType": "gbfs",
+            "language": "pl",
+            "frequency": "30s",
+            "allowKeepingRentedVehicleAtDestination": false,
+            "url": "https://gbfs.urbansharing.com/rowermevo.pl/gbfs.json",
+            "headers": {
+                "Client-Identifier": "pg-otp"
+            }
+        }
+    ]
+}
