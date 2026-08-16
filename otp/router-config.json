@@ -1,5 +1,23 @@
 {
     "configVersion": "1.0",
+    "routingDefaults": {
+        "numItineraries": 6,
+        "transferPenalty": 0,
+        "turnReluctance": 1.0,
+        "waitReluctance": 1.0,
+        "transferSlack": "1m",
+        "walk": {
+            "speed": 1.3
+        },
+        "bicycle": {
+            "speed": 5.0,
+            "rental": {
+                "pickupCost": 120,
+                "dropOffTime": "30s",
+                "dropOffCost": 30
+            }
+        }
+    },
     "updaters": [
         {
             "id": "mevo-bikeshare",
@@ -13,6 +31,18 @@
             "headers": {
                 "Client-Identifier": "pg-otp"
             }
+        },
+        {
+            "type": "vehicle-positions",
+            "feedId": "1",
+            "url": "http://ckan2.multimediagdansk.pl/gtfs-rt?feed=vehiclePositions",
+            "frequency": "20s"
+        },
+        {
+            "type": "stop-time-updater",
+            "feedId": "1",
+            "url": "http://ckan2.multimediagdansk.pl/gtfs-rt?feed=tripUpdates",
+            "frequency": "20s"
         }
     ]
 }
