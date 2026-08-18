@@ -36,7 +36,11 @@
             "type": "vehicle-positions",
             "feedId": "1",
             "url": "http://ckan2.multimediagdansk.pl/gtfs-rt?feed=vehiclePositions",
-            "frequency": "20s"
+            "frequency": "20s",
+            "fuzzyTripMatching": true,
+            "features": [
+                "position"
+            ]
         },
         {
             "type": "stop-time-updater",
