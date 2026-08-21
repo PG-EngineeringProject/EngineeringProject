@@ -1,0 +1,29 @@
+POST http://localhost:8080/otp/routers/default/index/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+# QUERY
+query GetBikes {
+  rentalVehicles {
+    allowPickupNow
+    fuel {
+      range
+    }
+    vehicleId
+    lat
+    lon
+    name
+    rentalNetwork{
+      networkId
+    }
+    operative
+    rentalUris {
+      android
+      ios
+    }
+    vehicleType {
+      formFactor
+      propulsionType
+    }
+  }
+}

@@ -1,0 +1,98 @@
+POST http://localhost:8080/otp/routers/default/index/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+# QUERY
+query GetTripDetailsById (
+  $id: String!
+  $serviceDate: String
+) {
+  trip(id: $id) {
+    activeDates
+    arrivalStoptime{
+      arrivalDelay
+      departureDelay
+      headsign
+      realtime
+      realtimeArrival
+      realtimeDeparture
+      realtimeState
+      scheduledArrival
+      scheduledDeparture
+      serviceDay
+      stopPosition
+      stopPositionInPattern
+      timepoint
+    }
+    departureStoptime(serviceDate: $serviceDate) {
+      arrivalDelay
+      departureDelay
+      headsign
+      realtime
+      realtimeArrival
+      realtimeDeparture
+      realtimeState
+      scheduledArrival
+      scheduledDeparture
+      serviceDay
+      stopPosition
+      stopPositionInPattern
+      timepoint
+    }
+    directionId
+    gtfsId
+    isReplacement
+    pattern {
+      code
+      directionId
+      headsign
+      name
+    }
+    route {
+      gtfsId
+      mode
+      shortName
+    }
+    routeShortName
+    serviceId
+    shapeId
+    stops {
+      code
+      gtfsId
+      locationType
+      lat
+      lon
+      name
+      vehicleMode
+    }
+    stoptimes {
+      arrivalDelay
+      departureDelay
+      dropoffType
+      headsign
+      pickupType
+      realtime
+      realtimeArrival
+      realtimeDeparture
+      realtimeState
+      scheduledArrival
+      scheduledDeparture
+      serviceDay
+      stopPosition
+      stopPositionInPattern
+      timepoint
+    }
+    tripHeadsign
+    wheelchairAccessible
+    tripGeometry {
+      length
+      points
+    }
+    geometry
+  }
+}
+
+# VARIABLES
+{
+  "id": "1:199202608201309_121_199-02"
+}
