@@ -1,0 +1,35 @@
+POST http://localhost:8080/otp/routers/default/index/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+# QUERY
+query GetUpcomingDeparturesByStopId($stopId: String!, $numberOfDepartures: Int = 5) {
+  stop(id: $stopId) {
+    gtfsId
+    code
+    name
+    lat
+    lon
+    stoptimesWithoutPatterns(numberOfDepartures: $numberOfDepartures) {
+      scheduledDeparture
+      realtimeDeparture
+      departureDelay
+      realtime
+      realtimeState
+      headsign
+      trip {
+        gtfsId
+        route {
+          shortName
+          mode
+        }
+      }
+    }
+  }
+}
+
+# VARIABLES
+{
+  "stopId": "1:2019",
+  "numberOfDepartures": 10
+}

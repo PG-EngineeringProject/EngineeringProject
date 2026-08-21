@@ -1,0 +1,28 @@
+POST http://localhost:8080/otp/routers/default/index/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+# QUERY
+query GetRouteDetailsByName($name: String!) {
+  routes(name: $name) {
+    gtfsId
+    shortName
+    mode
+    patterns {
+      code
+      directionId
+      headsign
+      name
+    }
+    stops {
+      gtfsId
+      name
+      code
+    }
+  }
+}
+
+# VARIABLES
+{
+  "name": "199"
+}

@@ -1,0 +1,20 @@
+POST http://localhost:8080/otp/routers/default/index/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+# QUERY
+query GetAllStops{
+  stops {
+    gtfsId
+    code
+    locationType
+    name
+    lat
+    lon
+    routes{
+      gtfsId
+      mode
+      shortName
+    }
+  }
+}
