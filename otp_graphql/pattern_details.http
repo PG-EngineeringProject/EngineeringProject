@@ -1,4 +1,4 @@
-POST http://localhost:8080/otp/routers/default/index/graphql
+POST http://localhost:8081/otp/routers/default/index/graphql
 Content-Type: application/json
 X-REQUEST-TYPE: GraphQL
 
