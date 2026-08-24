@@ -14,7 +14,7 @@ public class OtpPassthroughApplication {
     }
 
     @GetMapping("/")
-    public String home() {
+    public String serviceHealthCheck() {
         return "OtpPassthrough service running properly!";
     }
 }

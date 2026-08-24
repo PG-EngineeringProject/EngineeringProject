@@ -5,9 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b42e604d-14ef-49ad-89c9-4fd1dfd7c244" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../../docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/OtpPassthrough/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/OtpPassthroughApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/OtpPassthroughApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/OtpPassthroughApplication.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,13 +16,14 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="10" />
+    <option name="cachedIndexableFilesCount" value="13" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Dockerfile" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -35,60 +37,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000024833690233" />
-      <entry key="S2" value="1.0640763110529314" />
-      <entry key="S5" value="1.5053149983967153" />
-      <entry key="S10" value="2.0649137769015535" />
-      <entry key="S30" value="3.4248326572684356" />
-      <entry key="S60" value="5.105768905527757" />
-      <entry key="M2" value="7.485194550432199" />
-      <entry key="M5" value="13.69393321430408" />
-      <entry key="M10" value="24.927624458604974" />
-      <entry key="M15" value="33.26170106225542" />
-      <entry key="M30" value="46.51029239723772" />
-      <entry key="H1" value="55.937237981750854" />
-      <entry key="H2" value="61.593662848243795" />
-      <entry key="H4" value="64.69667023418361" />
-      <entry key="D1" value="67.43495015314076" />
-      <entry key="W1" value="67.91891573116338" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000004896794" />
+      <entry key="S30" value="1.0041763196028797" />
+      <entry key="S60" value="1.2318743682238167" />
+      <entry key="M2" value="2.739557136944873" />
+      <entry key="M5" value="7.173067944917009" />
+      <entry key="M10" value="11.584813747831598" />
+      <entry key="M15" value="15.483754480685139" />
+      <entry key="M30" value="28.064372925384745" />
+      <entry key="H1" value="46.24611167140949" />
+      <entry key="H2" value="62.75141791018596" />
+      <entry key="H4" value="74.02655026593756" />
+      <entry key="D1" value="85.45688459042236" />
+      <entry key="W1" value="87.63106144522445" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.859745262762403E-151" />
-      <entry key="S5" value="9.213311253995483E-61" />
-      <entry key="S10" value="1.4401968920982923E-30" />
-      <entry key="S30" value="2.6908806589431915E-10" />
-      <entry key="S60" value="3.717028029420631E-5" />
-      <entry key="M2" value="0.014653662409179544" />
-      <entry key="M5" value="0.5576418265661732" />
-      <entry key="M10" value="1.936855665458792" />
-      <entry key="M15" value="2.955759845215927" />
-      <entry key="M30" value="4.534365808646987" />
-      <entry key="H1" value="5.629042957554215" />
-      <entry key="H2" value="6.275799437489913" />
-      <entry key="H4" value="6.627637059911279" />
-      <entry key="D1" value="6.936461707798481" />
-      <entry key="W1" value="6.990886204911826" />
+      <entry key="MS500" value="1.3339373244894508E-199" />
+      <entry key="S2" value="1.9111019522809976E-50" />
+      <entry key="S5" value="1.2957271011078444E-20" />
+      <entry key="S10" value="1.1383000927294367E-10" />
+      <entry key="S30" value="4.846396311541976E-4" />
+      <entry key="S60" value="0.022016400667578796" />
+      <entry key="M2" value="0.1502817909129841" />
+      <entry key="M5" value="0.5898019215703015" />
+      <entry key="M10" value="1.2122149865440681" />
+      <entry key="M15" value="1.760265994879583" />
+      <entry key="M30" value="3.3015806413595716" />
+      <entry key="H1" value="5.375978199218337" />
+      <entry key="H2" value="7.216604045121656" />
+      <entry key="H4" value="8.463064503676458" />
+      <entry key="D1" value="9.720809751197532" />
+      <entry key="W1" value="9.959509946517509" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8066417592221263" />
-      <entry key="MS500" value="0.9579376410600363" />
-      <entry key="S2" value="1.0530006901647084" />
-      <entry key="S5" value="1.4997960919830668" />
-      <entry key="S10" value="2.0613988076845553" />
-      <entry key="S30" value="3.420561534740762" />
-      <entry key="S60" value="5.098913578017548" />
-      <entry key="M2" value="7.491838567193871" />
-      <entry key="M5" value="14.241801125450644" />
-      <entry key="M10" value="26.853236382910666" />
-      <entry key="M15" value="36.2067810827787" />
-      <entry key="M30" value="51.03675312487836" />
-      <entry key="H1" value="61.56140263632283" />
-      <entry key="H2" value="67.86674278267303" />
-      <entry key="H4" value="71.32287023372453" />
-      <entry key="D1" value="74.37116094060072" />
-      <entry key="W1" value="74.90976580166478" />
+      <entry key="MS100" value="2.6937957650471624E-5" />
+      <entry key="MS500" value="0.1219194326909552" />
+      <entry key="S2" value="0.5909057734671826" />
+      <entry key="S5" value="0.810228085418009" />
+      <entry key="S10" value="0.9001267057793266" />
+      <entry key="S30" value="0.9701508013850935" />
+      <entry key="S60" value="1.2354276354909874" />
+      <entry key="M2" value="2.8772245911745875" />
+      <entry key="M5" value="7.750916326171594" />
+      <entry key="M10" value="12.78407971143289" />
+      <entry key="M15" value="17.231496515208654" />
+      <entry key="M30" value="31.35543705561681" />
+      <entry key="H1" value="51.614478489201176" />
+      <entry key="H2" value="69.96325135458989" />
+      <entry key="H4" value="82.48691281984644" />
+      <entry key="D1" value="95.17719162723236" />
+      <entry key="W1" value="97.5904981658733" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -102,29 +104,33 @@
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.OtpPassthroughApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "michal",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.editor"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.OtpPassthroughApplication.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.OtpPassthroughApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;michal&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.editor&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="backend" />
@@ -149,6 +155,12 @@
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
+      <deployment type="dockerfile">
+        <settings />
+      </deployment>
+      <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
