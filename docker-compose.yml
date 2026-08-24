@@ -1,4 +1,10 @@
 services:
+  otp_passthrough:
+    image: otp_passthrough
+    container_name: otp_passthrough
+    ports:
+      - "8081:8080"
+
   otp_server:
     image: otp_trojmiasto
     container_name: otp_server

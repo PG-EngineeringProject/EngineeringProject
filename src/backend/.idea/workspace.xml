@@ -5,10 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b42e604d-14ef-49ad-89c9-4fd1dfd7c244" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/HELP.md" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/HELP.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/OtpPassthroughApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/OtpPassthroughApplication.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,6 +18,13 @@
     <option name="cachedIndexableFilesCount" value="10" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Dockerfile" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
   </component>
@@ -26,22 +32,88 @@
     <commands />
     <urls />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000024833690233" />
+      <entry key="S2" value="1.0640763110529314" />
+      <entry key="S5" value="1.5053149983967153" />
+      <entry key="S10" value="2.0649137769015535" />
+      <entry key="S30" value="3.4248326572684356" />
+      <entry key="S60" value="5.105768905527757" />
+      <entry key="M2" value="7.485194550432199" />
+      <entry key="M5" value="13.69393321430408" />
+      <entry key="M10" value="24.927624458604974" />
+      <entry key="M15" value="33.26170106225542" />
+      <entry key="M30" value="46.51029239723772" />
+      <entry key="H1" value="55.937237981750854" />
+      <entry key="H2" value="61.593662848243795" />
+      <entry key="H4" value="64.69667023418361" />
+      <entry key="D1" value="67.43495015314076" />
+      <entry key="W1" value="67.91891573116338" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="3.859745262762403E-151" />
+      <entry key="S5" value="9.213311253995483E-61" />
+      <entry key="S10" value="1.4401968920982923E-30" />
+      <entry key="S30" value="2.6908806589431915E-10" />
+      <entry key="S60" value="3.717028029420631E-5" />
+      <entry key="M2" value="0.014653662409179544" />
+      <entry key="M5" value="0.5576418265661732" />
+      <entry key="M10" value="1.936855665458792" />
+      <entry key="M15" value="2.955759845215927" />
+      <entry key="M30" value="4.534365808646987" />
+      <entry key="H1" value="5.629042957554215" />
+      <entry key="H2" value="6.275799437489913" />
+      <entry key="H4" value="6.627637059911279" />
+      <entry key="D1" value="6.936461707798481" />
+      <entry key="W1" value="6.990886204911826" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8066417592221263" />
+      <entry key="MS500" value="0.9579376410600363" />
+      <entry key="S2" value="1.0530006901647084" />
+      <entry key="S5" value="1.4997960919830668" />
+      <entry key="S10" value="2.0613988076845553" />
+      <entry key="S30" value="3.420561534740762" />
+      <entry key="S60" value="5.098913578017548" />
+      <entry key="M2" value="7.491838567193871" />
+      <entry key="M5" value="14.241801125450644" />
+      <entry key="M10" value="26.853236382910666" />
+      <entry key="M15" value="36.2067810827787" />
+      <entry key="M30" value="51.03675312487836" />
+      <entry key="H1" value="61.56140263632283" />
+      <entry key="H2" value="67.86674278267303" />
+      <entry key="H4" value="71.32287023372453" />
+      <entry key="D1" value="74.37116094060072" />
+      <entry key="W1" value="74.90976580166478" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3ILvx1DIU6RPRchFY9BKDV8sAX3" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
-    <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.OtpPassthroughApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "michal",
     "kotlin-language-version-configured": "true",
