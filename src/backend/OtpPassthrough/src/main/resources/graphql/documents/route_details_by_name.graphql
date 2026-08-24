@@ -1,0 +1,18 @@
+query GetRouteDetailsByName($name: String!) {
+    routes(name: $name) {
+        gtfsId
+        shortName
+        mode
+        patterns {
+            code
+            directionId
+            headsign
+            name
+        }
+        stops {
+            gtfsId
+            name
+            code
+        }
+    }
+}

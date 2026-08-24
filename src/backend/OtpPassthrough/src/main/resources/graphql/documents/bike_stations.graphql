@@ -1,0 +1,43 @@
+query GetBikeStations{
+    vehicleRentalStations {
+        allowDropoff
+        allowDropoffNow
+        allowOverloading
+        allowPickup
+        allowPickupNow
+        availableSpaces {
+            total
+            byType {
+                count
+                vehicleType {
+                    formFactor
+                    propulsionType
+                }
+            }
+        }
+        availableVehicles {
+            total
+            byType {
+                count
+                vehicleType {
+                    formFactor
+                    propulsionType
+                }
+            }
+        }
+        capacity
+        stationId
+        lat
+        lon
+        name
+        rentalNetwork{
+            networkId
+        }
+        operative
+        realtime
+        rentalUris {
+            android
+            ios
+        }
+    }
+}

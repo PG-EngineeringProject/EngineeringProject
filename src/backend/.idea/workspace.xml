@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="b42e604d-14ef-49ad-89c9-4fd1dfd7c244" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -14,7 +13,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="13" />
+    <option name="cachedIndexableFilesCount" value="26" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -22,6 +21,7 @@
       <list>
         <option value="Dockerfile" />
         <option value="Class" />
+        <option value="GraphQL File" />
       </list>
     </option>
   </component>
@@ -34,61 +34,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000301764849" />
-      <entry key="S2" value="1.0131800531645452" />
-      <entry key="S5" value="1.1769973910274494" />
-      <entry key="S10" value="1.420710578696864" />
-      <entry key="S30" value="1.7493472163058807" />
-      <entry key="S60" value="1.8868657010442393" />
-      <entry key="M2" value="2.543709819981235" />
-      <entry key="M5" value="7.997912585731607" />
-      <entry key="M10" value="16.921280576676985" />
-      <entry key="M15" value="23.691958078988566" />
-      <entry key="M30" value="39.860278138736525" />
-      <entry key="H1" value="61.33973144191205" />
-      <entry key="H2" value="81.28001651779277" />
-      <entry key="H4" value="95.26491917438408" />
-      <entry key="D1" value="109.74009428608198" />
-      <entry key="W1" value="112.52620585027432" />
+      <entry key="MS100" value="8.636917666069421E-21" />
+      <entry key="MS500" value="1.0808197229710119E-4" />
+      <entry key="S2" value="0.1568214964767502" />
+      <entry key="S5" value="0.7163271673499697" />
+      <entry key="S10" value="1.2098113644048096" />
+      <entry key="S30" value="2.11172035293985" />
+      <entry key="S60" value="3.6150340947019473" />
+      <entry key="M2" value="6.439248430673415" />
+      <entry key="M5" value="11.022482700008565" />
+      <entry key="M10" value="16.015211429431222" />
+      <entry key="M15" value="21.322821740588175" />
+      <entry key="M30" value="37.36592984874881" />
+      <entry key="H1" value="62.20740254634584" />
+      <entry key="H2" value="88.0996568793833" />
+      <entry key="H4" value="107.67634932691297" />
+      <entry key="D1" value="129.04302996644435" />
+      <entry key="W1" value="133.27635314748997" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.8927359837309346E-109" />
-      <entry key="S5" value="4.0938482165829494E-44" />
-      <entry key="S10" value="3.290370221897051E-22" />
-      <entry key="S30" value="2.0919963557383729E-7" />
-      <entry key="S60" value="0.0012643130619690993" />
-      <entry key="M2" value="0.10494538845937794" />
-      <entry key="M5" value="1.5801851814035144" />
-      <entry key="M10" value="4.1155923285944365" />
-      <entry key="M15" value="5.850641446012531" />
-      <entry key="M30" value="9.036226170397367" />
-      <entry key="H1" value="12.29780145671956" />
-      <entry key="H2" value="14.989232887090466" />
-      <entry key="H4" value="16.78624585893986" />
-      <entry key="D1" value="18.597404506049397" />
-      <entry key="W1" value="18.941593066863035" />
+      <entry key="MS100" value="1.0000000064413044" />
+      <entry key="MS500" value="1.0233054402273905" />
+      <entry key="S2" value="1.5689468923299579" />
+      <entry key="S5" value="2.7079599597277744" />
+      <entry key="S10" value="4.1513602331005215" />
+      <entry key="S30" value="7.365301267512603" />
+      <entry key="S60" value="9.525957303426512" />
+      <entry key="M2" value="11.297351069977474" />
+      <entry key="M5" value="12.790370885881414" />
+      <entry key="M10" value="13.84060987621994" />
+      <entry key="M15" value="14.970913246784626" />
+      <entry key="M30" value="18.21081011502834" />
+      <entry key="H1" value="22.501523127155465" />
+      <entry key="H2" value="26.48834144917671" />
+      <entry key="H4" value="29.328309353973776" />
+      <entry key="D1" value="32.31880738881421" />
+      <entry key="W1" value="32.90081527192662" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.042688758023574865" />
-      <entry key="MS500" value="0.532185104712327" />
-      <entry key="S2" value="0.8648899335470762" />
-      <entry key="S5" value="1.102172121297342" />
-      <entry key="S10" value="1.3730583546418271" />
-      <entry key="S30" value="1.7288977618466268" />
-      <entry key="S60" value="1.876897436734667" />
-      <entry key="M2" value="2.6387581906276933" />
-      <entry key="M5" value="9.555405888836077" />
-      <entry key="M10" value="21.009027366733687" />
-      <entry key="M15" value="29.51592808361087" />
-      <entry key="M30" value="48.875591646528385" />
-      <entry key="H1" value="73.62338754614807" />
-      <entry key="H2" value="96.2607256762273" />
-      <entry key="H4" value="112.04643112073363" />
-      <entry key="D1" value="128.33663173881052" />
-      <entry key="W1" value="131.4676729494994" />
+      <entry key="MS100" value="0.009226505192405745" />
+      <entry key="MS500" value="0.39954655873205835" />
+      <entry key="S2" value="1.3814650683485454" />
+      <entry key="S5" value="3.1659306212028024" />
+      <entry key="S10" value="5.1543798492752835" />
+      <entry key="S30" value="9.344848642189087" />
+      <entry key="S60" value="13.049337938565099" />
+      <entry key="M2" value="17.67853462847621" />
+      <entry key="M5" value="23.784637327967243" />
+      <entry key="M10" value="29.83723920264284" />
+      <entry key="M15" value="36.276618533703974" />
+      <entry key="M30" value="55.56075450094487" />
+      <entry key="H1" value="84.69602104671822" />
+      <entry key="H2" value="114.57932567776837" />
+      <entry key="H4" value="136.99954722779123" />
+      <entry key="D1" value="161.36085129089824" />
+      <entry key="W1" value="166.17702385078275" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,14 +121,23 @@
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.editor&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Michal\Workspace\EngineeringProject\src\backend\OtpPassthrough\src\main\resources\graphql" />
+      <recent name="C:\Users\Michal\Workspace\EngineeringProject\src\backend\OtpPassthrough\src\main\resources" />
+      <recent name="C:\Users\Michal\Workspace\EngineeringProject\src\backend\OtpPassthrough\src\main\resources\graphql\documents" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="backend" />
@@ -186,5 +195,16 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/config/GraphQlClientConfig.java</url>
+          <line>10</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

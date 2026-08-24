@@ -1,0 +1,24 @@
+query GetBikes {
+    rentalVehicles {
+        allowPickupNow
+        fuel {
+            range
+        }
+        vehicleId
+        lat
+        lon
+        name
+        rentalNetwork{
+            networkId
+        }
+        operative
+        rentalUris {
+            android
+            ios
+        }
+        vehicleType {
+            formFactor
+            propulsionType
+        }
+    }
+}

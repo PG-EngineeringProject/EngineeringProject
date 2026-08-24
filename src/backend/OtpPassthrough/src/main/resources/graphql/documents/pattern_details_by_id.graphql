@@ -1,0 +1,32 @@
+query GetPatternDetailsById (
+    $id: String!
+) {
+    pattern(id: $id) {
+        code
+        directionId
+        headsign
+        name
+        route {
+            gtfsId
+            mode
+            shortName
+        }
+        stops {
+            code
+            gtfsId
+            name
+            locationType
+            lat
+            lon
+            vehicleMode
+        }
+        patternGeometry {
+            length
+            points
+        }
+        geometry {
+            lat
+            lon
+        }
+    }
+}
