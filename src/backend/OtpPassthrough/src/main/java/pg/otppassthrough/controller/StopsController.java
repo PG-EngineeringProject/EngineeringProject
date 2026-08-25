@@ -1,0 +1,77 @@
+package pg.otppassthrough.controller;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.graphql.client.HttpGraphQlClient;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import pg.otppassthrough.dto.otp.Stop;
+import pg.otppassthrough.dto.otp.StopDepartures.StopDepartures;
+
+import java.util.Collection;
+import java.util.Map;
+
+@RequestMapping("/stops")
+@RestController
+public class StopsController {
+    private final HttpGraphQlClient graphQlClient;
+    private static final Logger log = LoggerFactory.getLogger(StopsController.class);
+
+    public StopsController(HttpGraphQlClient graphQlClient) {
+        this.graphQlClient = graphQlClient;
+    }
+
+    @GetMapping
+    public ResponseEntity<Collection<Stop>> getStops() {
+        try {
+            return ResponseEntity.ok(
+                    graphQlClient
+                            .documentName("stops")
+                            .retrieve("stops")
+                            .toEntityList(Stop.class)
+                            .block());
+        } catch (Exception e) {
+            log.error("Error fetching stops", e);
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<Stop> getStopById(@PathVariable String id) {
+        try {
+            return ResponseEntity.ok(
+                    graphQlClient
+                            .documentName("stop")
+                            .variable("id", id)
+                            .retrieve("stop")
+                            .toEntity(Stop.class)
+                            .block());
+        } catch (Exception e) {
+            log.error("Error fetching stop by id: {}", id, e);
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("{id}/upcoming-departures")
+    public ResponseEntity<StopDepartures> getStopUpcomingDeparturesById(
+            @RequestParam(required = false) Integer numberOfDepartures,
+            @PathVariable String id
+    ) {
+        try {
+            Map<String, Object> variables = Map.of(
+                    "stopId", id,
+                    "numberOfDepartures", numberOfDepartures == null ? 5 : numberOfDepartures
+            );
+
+            return ResponseEntity.ok(graphQlClient
+                    .documentName("upcoming_departures_by_stop_id")
+                    .variables(variables)
+                    .retrieve("stop")
+                    .toEntity(StopDepartures.class)
+                    .block());
+        } catch (Exception e) {
+            log.error("Error fetching stop upcoming departures by id: {}", id, e);
+            return ResponseEntity.notFound().build();
+        }
+    }
+}

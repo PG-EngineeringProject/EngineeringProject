@@ -12,13 +12,9 @@ query GetPatternDetailsById (
             shortName
         }
         stops {
-            code
             gtfsId
+            code
             name
-            locationType
-            lat
-            lon
-            vehicleMode
         }
         patternGeometry {
             length

@@ -1,7 +1,6 @@
 query GetAgencies{
     agencies {
         gtfsId
-        id
         lang
         name
         phone

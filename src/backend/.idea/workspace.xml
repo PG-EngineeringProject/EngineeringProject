@@ -6,6 +6,13 @@
   <component name="ChangeListManager">
     <list default="true" id="b42e604d-14ef-49ad-89c9-4fd1dfd7c244" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/config/GraphQlClientConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/config/GraphQlClientConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/agencies.graphql" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/agencies.graphql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/bike_stations.graphql" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/bike_stations.graphql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/departures_in_time_range.graphql" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/departures_in_time_range.graphql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/pattern_details_by_id.graphql" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/pattern_details_by_id.graphql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/route_details_by_name.graphql" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/route_details_by_name.graphql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/upcoming_departures_by_stop_id.graphql" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/resources/graphql/documents/upcoming_departures_by_stop_id.graphql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,8 +27,9 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Dockerfile" />
-        <option value="Class" />
         <option value="GraphQL File" />
+        <option value="Record" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -34,61 +42,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="8.636917666069421E-21" />
-      <entry key="MS500" value="1.0808197229710119E-4" />
-      <entry key="S2" value="0.1568214964767502" />
-      <entry key="S5" value="0.7163271673499697" />
-      <entry key="S10" value="1.2098113644048096" />
-      <entry key="S30" value="2.11172035293985" />
-      <entry key="S60" value="3.6150340947019473" />
-      <entry key="M2" value="6.439248430673415" />
-      <entry key="M5" value="11.022482700008565" />
-      <entry key="M10" value="16.015211429431222" />
-      <entry key="M15" value="21.322821740588175" />
-      <entry key="M30" value="37.36592984874881" />
-      <entry key="H1" value="62.20740254634584" />
-      <entry key="H2" value="88.0996568793833" />
-      <entry key="H4" value="107.67634932691297" />
-      <entry key="D1" value="129.04302996644435" />
-      <entry key="W1" value="133.27635314748997" />
+      <entry key="MS100" value="1.5904963307147653" />
+      <entry key="MS500" value="1.900001929793512" />
+      <entry key="S2" value="1.974004268543241" />
+      <entry key="S5" value="1.9895194703802146" />
+      <entry key="S10" value="1.9947459325779415" />
+      <entry key="S30" value="1.998287235988611" />
+      <entry key="S60" value="2.005586342398402" />
+      <entry key="M2" value="2.09017534629174" />
+      <entry key="M5" value="3.5587359492844017" />
+      <entry key="M10" value="10.908503671196435" />
+      <entry key="M15" value="20.550090110440255" />
+      <entry key="M30" value="48.149210621633294" />
+      <entry key="H1" value="97.65315550279097" />
+      <entry key="H2" value="186.67193881068496" />
+      <entry key="H4" value="300.20806541575115" />
+      <entry key="D1" value="491.85774250833856" />
+      <entry key="W1" value="540.3240431282161" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000064413044" />
-      <entry key="MS500" value="1.0233054402273905" />
-      <entry key="S2" value="1.5689468923299579" />
-      <entry key="S5" value="2.7079599597277744" />
-      <entry key="S10" value="4.1513602331005215" />
-      <entry key="S30" value="7.365301267512603" />
-      <entry key="S60" value="9.525957303426512" />
-      <entry key="M2" value="11.297351069977474" />
-      <entry key="M5" value="12.790370885881414" />
-      <entry key="M10" value="13.84060987621994" />
-      <entry key="M15" value="14.970913246784626" />
-      <entry key="M30" value="18.21081011502834" />
-      <entry key="H1" value="22.501523127155465" />
-      <entry key="H2" value="26.48834144917671" />
-      <entry key="H4" value="29.328309353973776" />
-      <entry key="D1" value="32.31880738881421" />
-      <entry key="W1" value="32.90081527192662" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="3.1033135902027547E-100" />
+      <entry key="S5" value="1.5730055876200605E-40" />
+      <entry key="S10" value="1.2541951951829987E-20" />
+      <entry key="S30" value="2.323605552229634E-7" />
+      <entry key="S60" value="4.95909357188664E-4" />
+      <entry key="M2" value="0.03397149667624334" />
+      <entry key="M5" value="1.0514277925129285" />
+      <entry key="M10" value="4.605856268173007" />
+      <entry key="M15" value="8.468608593978626" />
+      <entry key="M30" value="19.042848362815715" />
+      <entry key="H1" value="37.92556285628775" />
+      <entry key="H2" value="70.0594474956518" />
+      <entry key="H4" value="108.6603937449982" />
+      <entry key="D1" value="170.24654479397458" />
+      <entry key="W1" value="185.31936038544308" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.009226505192405745" />
-      <entry key="MS500" value="0.39954655873205835" />
-      <entry key="S2" value="1.3814650683485454" />
-      <entry key="S5" value="3.1659306212028024" />
-      <entry key="S10" value="5.1543798492752835" />
-      <entry key="S30" value="9.344848642189087" />
-      <entry key="S60" value="13.049337938565099" />
-      <entry key="M2" value="17.67853462847621" />
-      <entry key="M5" value="23.784637327967243" />
-      <entry key="M10" value="29.83723920264284" />
-      <entry key="M15" value="36.276618533703974" />
-      <entry key="M30" value="55.56075450094487" />
-      <entry key="H1" value="84.69602104671822" />
-      <entry key="H2" value="114.57932567776837" />
-      <entry key="H4" value="136.99954722779123" />
-      <entry key="D1" value="161.36085129089824" />
-      <entry key="W1" value="166.17702385078275" />
+      <entry key="MS100" value="0.7347930426945443" />
+      <entry key="MS500" value="1.4488002082128755" />
+      <entry key="S2" value="1.8306474969692876" />
+      <entry key="S5" value="1.9292192412242657" />
+      <entry key="S10" value="1.9640808147821056" />
+      <entry key="S30" value="1.9879483804068365" />
+      <entry key="S60" value="2.00082981290372" />
+      <entry key="M2" value="2.120880375540437" />
+      <entry key="M5" value="4.602385941065063" />
+      <entry key="M10" value="15.496163089107732" />
+      <entry key="M15" value="28.995164031429656" />
+      <entry key="M30" value="67.16461786866373" />
+      <entry key="H1" value="135.5509334293388" />
+      <entry key="H2" value="256.7052796191484" />
+      <entry key="H4" value="408.8479727287283" />
+      <entry key="D1" value="662.0988746625738" />
+      <entry key="W1" value="725.6425599668229" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -132,6 +140,11 @@
   }
 }</component>
   <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="pg.otppassthrough.dto.otp" />
+      <recent name="pg.otppassthrough.dto.otp.StopDepartures" />
+      <recent name="pg.otppassthrough.dto.otp.VehicleRental.RentalVehicle" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Michal\Workspace\EngineeringProject\src\backend\OtpPassthrough\src\main\resources\graphql" />
       <recent name="C:\Users\Michal\Workspace\EngineeringProject\src\backend\OtpPassthrough\src\main\resources" />

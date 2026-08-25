@@ -11,11 +11,6 @@ query GetDeparturesInTimeRange($stopId: String!, $timeRange: Int!, $numberOfDepa
         pattern {
             code
             headsign
-            route {
-                gtfsId
-                shortName
-                mode
-            }
         }
         stoptimes {
             realtimeDeparture

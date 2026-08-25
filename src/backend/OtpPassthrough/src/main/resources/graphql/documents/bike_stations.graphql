@@ -7,13 +7,6 @@ query GetBikeStations{
         allowPickupNow
         availableSpaces {
             total
-            byType {
-                count
-                vehicleType {
-                    formFactor
-                    propulsionType
-                }
-            }
         }
         availableVehicles {
             total

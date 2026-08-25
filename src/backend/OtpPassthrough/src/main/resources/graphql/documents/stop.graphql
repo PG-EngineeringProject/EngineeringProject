@@ -1,0 +1,15 @@
+query GetStopById($id: String!) {
+    stop(id: $id) {
+        gtfsId
+        code
+        locationType
+        name
+        lat
+        lon
+        routes{
+            gtfsId
+            mode
+            shortName
+        }
+    }
+}

@@ -5,14 +5,12 @@ query GetRouteDetailsByName($name: String!) {
         mode
         patterns {
             code
-            directionId
             headsign
-            name
         }
         stops {
             gtfsId
-            name
             code
+            name
         }
     }
 }
