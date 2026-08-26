@@ -1,6 +1,6 @@
 package pg.otppassthrough.dto.otp;
 
-public record PatternGeometry(
+public record Geometry(
         int length,
         String points
 ) {

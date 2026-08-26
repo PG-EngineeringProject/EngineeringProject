@@ -10,6 +10,8 @@ query GetDeparturesInTimeRange($stopId: String!, $timeRange: Int!, $numberOfDepa
     ) {
         pattern {
             code
+            directionId
+            name
             headsign
         }
         stoptimes {

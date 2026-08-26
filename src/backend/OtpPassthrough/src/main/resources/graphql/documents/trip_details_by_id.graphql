@@ -7,7 +7,9 @@ query GetTripDetailsById (
         arrivalStoptime{
             arrivalDelay
             departureDelay
+            dropoffType
             headsign
+            pickupType
             realtime
             realtimeArrival
             realtimeDeparture
@@ -22,7 +24,9 @@ query GetTripDetailsById (
         departureStoptime(serviceDate: $serviceDate) {
             arrivalDelay
             departureDelay
+            dropoffType
             headsign
+            pickupType
             realtime
             realtimeArrival
             realtimeDeparture

@@ -9,7 +9,7 @@ public record Pattern(
         String name,
         Route route,
         List<StopMin> stops,
-        PatternGeometry patternGeometry,
+        Geometry patternGeometry,
         List<Coordinates> geometry
 ) {
 }
