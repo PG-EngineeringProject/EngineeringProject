@@ -1,0 +1,30 @@
+query GetDeparturesInTimeRange($stopId: String!, $timeRange: Int!, $numberOfDepartures: Int!) {  stop(id: $stopId) {
+    gtfsId
+    code
+    name
+    lat
+    lon
+    stoptimesForPatterns(
+        timeRange: $timeRange
+        numberOfDepartures: $numberOfDepartures
+    ) {
+        pattern {
+            code
+            directionId
+            name
+            headsign
+        }
+        stoptimes {
+            realtimeDeparture
+            scheduledDeparture
+            departureDelay
+            realtime
+            realtimeState
+            headsign
+            trip {
+                gtfsId
+            }
+        }
+    }
+}
+}

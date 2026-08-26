@@ -1,0 +1,15 @@
+query GetAllStops{
+    stops {
+        gtfsId
+        code
+        locationType
+        name
+        lat
+        lon
+        routes{
+            gtfsId
+            mode
+            shortName
+        }
+    }
+}

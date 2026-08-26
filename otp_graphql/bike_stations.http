@@ -1,30 +1,41 @@
-POST http://localhost:8080/otp/routers/default/index/graphql
+POST http://localhost:8081/otp/routers/default/index/graphql
 Content-Type: application/json
 X-REQUEST-TYPE: GraphQL
 
 # QUERY
 query GetBikeStations{
-  vehicleRentalStations {
-    allowDropoff
-    allowDropoffNow
-    allowOverloading
-    allowPickup
-    allowPickupNow
-    spacesAvailable
-    vehiclesAvailable
-    capacity
-    stationId
-    lat
-    lon
-    name
-    rentalNetwork{
-      networkId
+    vehicleRentalStations {
+        allowDropoff
+        allowDropoffNow
+        allowOverloading
+        allowPickup
+        allowPickupNow
+        availableSpaces {
+            total
+        }
+        availableVehicles {
+            total
+            byType {
+                count
+                vehicleType {
+                    formFactor
+                    propulsionType
+                }
+            }
+        }
+        capacity
+        stationId
+        lat
+        lon
+        name
+        rentalNetwork{
+            networkId
+        }
+        operative
+        realtime
+        rentalUris {
+            android
+            ios
+        }
     }
-    operative
-    realtime
-    rentalUris {
-      android
-      ios
-    }
-  }
 }

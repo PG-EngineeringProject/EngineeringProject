@@ -1,0 +1,10 @@
+query GetAgencies{
+    agencies {
+        gtfsId
+        lang
+        name
+        phone
+        timezone
+        url
+    }
+}

@@ -1,0 +1,7 @@
+query GetRoutes {
+    routes{
+        gtfsId
+        mode
+        shortName
+    }
+}

@@ -1,0 +1,10 @@
+query GetTripsSummary ($feeds: [String]) {
+    trips(feeds: $feeds) {
+        gtfsId
+        tripHeadsign
+        serviceId
+        route{
+            shortName
+        }
+    }
+}

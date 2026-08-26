@@ -1,0 +1,54 @@
+package pg.otppassthrough.controller;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.graphql.client.HttpGraphQlClient;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import pg.otppassthrough.dto.otp.VehicleRental.RentalStation.VehicleRentalStation;
+import pg.otppassthrough.dto.otp.VehicleRental.RentalVehicle.RentalVehicle;
+
+import java.util.Collection;
+
+@RequestMapping("/bikes")
+@RestController
+public class BikesController {
+    private final HttpGraphQlClient graphQlClient;
+    private static final Logger log = LoggerFactory.getLogger(BikesController.class);
+
+    public BikesController(HttpGraphQlClient graphQlClient) {
+        this.graphQlClient = graphQlClient;
+    }
+
+    @GetMapping
+    public ResponseEntity<Collection<RentalVehicle>> getBikes() {
+        try {
+            return ResponseEntity.ok(
+                    graphQlClient
+                            .documentName("bikes")
+                            .retrieve("rentalVehicles")
+                            .toEntityList(RentalVehicle.class)
+                            .block());
+        } catch (Exception e) {
+            log.error("Error fetching bikes", e);
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/stations")
+    public ResponseEntity<Collection<VehicleRentalStation>> getBikesStations() {
+        try {
+            return ResponseEntity.ok(
+                    graphQlClient
+                            .documentName("bike_stations")
+                            .retrieve("vehicleRentalStations")
+                            .toEntityList(VehicleRentalStation.class)
+                            .block());
+        } catch (Exception e) {
+            log.error("Error fetching bike stations", e);
+            return ResponseEntity.notFound().build();
+        }
+    }
+}
