@@ -1,14 +1,26 @@
 services:
-  # otp_passthrough:
-  #   image: otp_passthrough
-  #   container_name: otp_passthrough
-  #   ports:
-  #     - "8082:8080"
+  otp_passthrough:
+    image: otp_passthrough
+    container_name: otp_passthrough
+    hostname: otp-passthrough
+    ports:
+      - "8080:8080"
+    environment:
+      OTP_GRAPHQL_URL: "http://otp-server:8080/otp/routers/default/index/graphql"
+    networks:
+      - app_network
 
   otp_server:
     image: otp_trojmiasto
     container_name: otp_server
+    hostname: otp-server
     ports:
       - "8081:8080"
     environment:
       JAVA_MX: "8g"
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge
