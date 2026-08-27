@@ -1,4 +1,0 @@
-schema:
-  - "http://localhost:8081/otp/routers/default/index/graphql"
-documents:
-  - "src/main/resources/graphql/documents/*.graphql"
