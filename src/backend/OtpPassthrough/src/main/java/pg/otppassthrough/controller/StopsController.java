@@ -12,7 +12,7 @@ import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesWithoutPattern;
 import java.util.Collection;
 import java.util.Map;
 
-@RequestMapping("/stops")
+@RequestMapping("/api/stops")
 @RestController
 public class StopsController {
     private final HttpGraphQlClient graphQlClient;
