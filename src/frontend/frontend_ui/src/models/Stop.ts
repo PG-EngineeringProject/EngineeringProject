@@ -1,6 +1,7 @@
 import type {Route} from "./Route.ts";
+import type {MarkerPlace} from "./MarkerPlace.ts";
 
-export interface Stop {
+export interface Stop extends MarkerPlace {
     gtfsId: string;
     code: string;
     locationType: string;

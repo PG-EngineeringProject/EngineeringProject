@@ -5,14 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b42e604d-14ef-49ad-89c9-4fd1dfd7c244" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../../docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../../docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/AgenciesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/AgenciesController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/BikesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/BikesController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/PatternsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/PatternsController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/RoutesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/RoutesController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/StopsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/StopsController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/TripsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/OtpPassthrough/src/main/java/pg/otppassthrough/controller/TripsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/frontend_ui/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/frontend_ui/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/frontend_ui/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/frontend_ui/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/frontend_ui/src/components/MapComponent/MapComponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/frontend_ui/src/components/MapComponent/MapComponent.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
