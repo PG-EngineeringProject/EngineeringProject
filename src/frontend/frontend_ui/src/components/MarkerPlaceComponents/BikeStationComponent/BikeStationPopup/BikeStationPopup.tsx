@@ -1,4 +1,4 @@
-import type {AvailableVehicleTypesDict, BikeStation} from "../../../models/BikeStation.ts";
+import type {AvailableVehicleTypesDict, BikeStation} from "../../../../models/BikeStation.ts";
 import {Popup} from "react-leaflet";
 
 export interface BikeStationPopupProps {

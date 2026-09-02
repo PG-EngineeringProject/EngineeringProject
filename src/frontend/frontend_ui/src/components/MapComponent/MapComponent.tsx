@@ -7,9 +7,9 @@ import type {Stop} from "../../models/Stop.ts";
 
 import MarkersClusterGroupComponent
     from "./MarkersClusterGroupComponent/MarkersClusterGroupComponent.tsx";
-import StopComponent from "./StopComponent/StopComponent.tsx";
 import type {BikeStation} from "../../models/BikeStation.ts";
-import BikeStationComponent from "./BikeStationComponent/BikeStationComponent.tsx";
+import StopComponent from "../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
+import BikeStationComponent from "../MarkerPlaceComponents/BikeStationComponent/BikeStationComponent.tsx";
 
 async function fetchStops() {
     const res = await fetch('http://localhost:8080/api/stops');
