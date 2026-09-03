@@ -55,24 +55,28 @@ function MapComponent() {
 
     return (
         <>
-            <MapContainer
-                className="markercluster-map"
-                center={MAP_CONFIG.DEFAULT_CENTER}
-                zoom={MAP_CONFIG.DEFAULT_ZOOM}
-                maxZoom={MAP_CONFIG.MAX_ZOOM}
-                minZoom={MAP_CONFIG.MIN_ZOOM}
-                scrollWheelZoom={true}
-                style={{height: "99vh", width: "99vw"}}>
-                <TileLayer
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                />
-                <MarkersClusterGroupComponent markers={stopsData.map((stop: Stop) => stop)} component={StopComponent}
-                                              markerFill={'white'} markerBorder={'black'}/>
-                <MarkersClusterGroupComponent markers={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}
-                                              component={BikeStationComponent}
-                                              markerFill={'black'} markerBorder={'white'}/>
-            </MapContainer>
+            <div style={{float: "left", width: "75%"}}>
+                <MapContainer
+                    className="markercluster-map"
+                    center={MAP_CONFIG.DEFAULT_CENTER}
+                    zoom={MAP_CONFIG.DEFAULT_ZOOM}
+                    maxZoom={MAP_CONFIG.MAX_ZOOM}
+                    minZoom={MAP_CONFIG.MIN_ZOOM}
+                    scrollWheelZoom={true}
+                    style={{height: "99vh", width: "100%"}}>
+                    <TileLayer
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    />
+                    <MarkersClusterGroupComponent markers={stopsData.map((stop: Stop) => stop)}
+                                                  component={StopComponent}
+                                                  markerFill={'white'} markerBorder={'black'}/>
+                    <MarkersClusterGroupComponent
+                        markers={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}
+                        component={BikeStationComponent}
+                        markerFill={'black'} markerBorder={'white'}/>
+                </MapContainer>
+            </div>
         </>
     );
 }

@@ -1,6 +1,6 @@
-import type {Stop} from "../../../../models/Stop.ts";
+import type {Stop} from "../../../models/Stop.ts";
 import {Popup} from "react-leaflet";
-import type {Route} from "../../../../models/Route.ts";
+import type {Route} from "../../../models/Route.ts";
 
 export interface StopPopupProps {
     stop: Stop;

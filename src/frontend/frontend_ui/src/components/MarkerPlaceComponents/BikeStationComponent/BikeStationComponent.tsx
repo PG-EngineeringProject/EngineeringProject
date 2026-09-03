@@ -1,7 +1,7 @@
 import type {BikeStation} from "../../../models/BikeStation.ts";
 import {useMemo, useRef} from "react";
 import {CircleMarker} from "react-leaflet";
-import BikeStationPopup from "./BikeStationPopup/BikeStationPopup.tsx";
+import BikeStationPopup from "./BikeStationPopup.tsx";
 
 export interface BikeStationComponentProps {
     markerPlace: BikeStation;

@@ -2,7 +2,7 @@ import type {Stop} from "../../../models/Stop.ts";
 import {CircleMarker} from "react-leaflet";
 import {useMemo, useRef} from "react";
 import type {Route} from "../../../models/Route.ts";
-import StopPopup from "./StopPopup/StopPopup.tsx";
+import StopPopup from "./StopPopup.tsx";
 
 export interface StopComponentProps {
     markerPlace: Stop;
