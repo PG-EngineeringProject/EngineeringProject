@@ -55,7 +55,7 @@ function MapComponent() {
 
     return (
         <>
-            <div style={{float: "left", width: "75%"}}>
+            <div style={{float: "right", width: "75%"}}>
                 <MapContainer
                     className="markercluster-map"
                     center={MAP_CONFIG.DEFAULT_CENTER}
@@ -63,7 +63,7 @@ function MapComponent() {
                     maxZoom={MAP_CONFIG.MAX_ZOOM}
                     minZoom={MAP_CONFIG.MIN_ZOOM}
                     scrollWheelZoom={true}
-                    style={{height: "99vh", width: "100%"}}>
+                    style={{height: "100vh", width: "100%"}}>
                     <TileLayer
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

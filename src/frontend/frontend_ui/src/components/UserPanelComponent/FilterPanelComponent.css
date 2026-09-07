@@ -1,0 +1,21 @@
+.buttons-board {
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-content: center;
+}
+
+.filter-button{
+    background: #3f3f3fFF;
+    border-radius: 99999px;
+    width: 5vw;
+    aspect-ratio: 2.85 / 1;
+    color: #a7a7a7;
+    font-size: 1em;
+}
+
+.filter-button:hover{
+    outline: none;
+    background: #3f3f3fFF;
+}

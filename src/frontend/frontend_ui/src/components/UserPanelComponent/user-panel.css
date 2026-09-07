@@ -1,0 +1,15 @@
+.user-panel {
+    display: inline-block;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    padding: 10px;
+}
+
+.user-panel-subcomponent {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.user-panel-search-bar {
+    margin: 10px;
+}

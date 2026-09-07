@@ -1,0 +1,31 @@
+#pg-logo {
+    width: 137px;
+    height: 61px;
+    flex-shrink: 0;
+}
+
+#gdansk-crest {
+    width: 53px;
+    height: 63px;
+    flex-shrink: 0;
+}
+
+.user-panel-header{
+    width: 100%;
+    float: left;
+}
+
+.app-name {
+    display: inline-block;
+    font-family: 'Comfortaa', sans-serif;
+    font-style: normal;
+    font-size: 30pt;
+    font-weight: 400;
+    color: #ffffff;
+}
+
+.logo {
+    float: right;
+    display: flex;
+    gap: 5px;
+}

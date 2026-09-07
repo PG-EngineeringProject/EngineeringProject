@@ -1,0 +1,13 @@
+.results-counter{
+    font-family: Lato, sans-serif;
+    font-size: 1.2em;
+    text-align: center;
+    color: #989898;
+}
+
+.markers-list{
+    display: flex;
+    flex-direction: column;
+    height: 73dvh;
+    overflow: scroll;
+}
