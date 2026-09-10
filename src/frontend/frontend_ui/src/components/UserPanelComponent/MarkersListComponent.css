@@ -6,8 +6,9 @@
 }
 
 .markers-list{
+    flex: 1;
     display: flex;
     flex-direction: column;
-    height: 73dvh;
+    height: 70dvh;
     overflow: scroll;
 }

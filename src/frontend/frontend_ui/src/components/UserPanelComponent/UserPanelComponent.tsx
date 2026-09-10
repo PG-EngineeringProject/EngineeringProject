@@ -6,8 +6,7 @@ import MarkersListPanelComponent from "./MarkersListPanelComponent.tsx";
 function UserPanelComponent() {
     return (
         <>
-            <div className={'user-panel'}
-                 style={{float: "left", height: "100%", width: "25%", backgroundColor: "#1f1f1f"}}>
+            <div className={'user-panel'}>
                 <AppHeader/>
                 <TripSearchPanelComponent/>
                 <MarkersListPanelComponent/>

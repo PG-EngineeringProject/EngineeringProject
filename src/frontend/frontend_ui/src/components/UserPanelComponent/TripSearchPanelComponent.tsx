@@ -9,31 +9,30 @@ function TripSearchPanelComponent() {
                      alignItems: "center",
                      flexDirection: "row",
                      justifyContent: "space-between",
+                     width: "100%",
                  }}>
                 <div style={{
-                    width: "85%",
+                    flex: 1,
                     display: "flex",
-                    flexDirection: "column"
+                    flexDirection: "column",
                 }}>
 
                     <div className="user-panel-search-bar">
                         <div id={"source-ellipse-icon"} className={"ellipse"}/>
-                        <div style={{float: "left"}}>
-                            <input className="search-bar-input" placeholder="Przystanek startowy..."/>
-                        </div>
+                        <input className="search-bar-input" placeholder="Przystanek startowy..."/>
                     </div>
 
                     <div className="user-panel-search-bar">
                         <div id={"destination-ellipse-icon"} className={"ellipse"}/>
-                        <div style={{float: "left"}}>
-                            <input className="search-bar-input" placeholder="Przystanek końcowy..."/>
-                        </div>
+                        <input className="search-bar-input" placeholder="Przystanek końcowy..."/>
                     </div>
                 </div>
 
                 <div style={{
-                    width: "15%",
-                }} >
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                }}>
                     <button className={"button"}>⇅</button>
                 </div>
             </div>

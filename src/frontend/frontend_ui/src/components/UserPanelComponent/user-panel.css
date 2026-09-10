@@ -1,15 +1,14 @@
 .user-panel {
-    display: inline-block;
-    min-height: 100dvh;
+    float: left;
+    position: absolute;
     max-height: 100dvh;
+    width: fit-content;
+    max-width: 100%;
     padding: 10px;
+    z-index: 9999;
+    background-color: #1f1f1f;
 }
 
 .user-panel-subcomponent {
-    width: 100%;
     margin-bottom: 20px;
-}
-
-.user-panel-search-bar {
-    margin: 10px;
 }

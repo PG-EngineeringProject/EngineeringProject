@@ -55,7 +55,7 @@ function MapComponent() {
 
     return (
         <>
-            <div style={{float: "right", width: "75%"}}>
+            <div style={{float: "right", width: "100%"}}>
                 <MapContainer
                     className="markercluster-map"
                     center={MAP_CONFIG.DEFAULT_CENTER}

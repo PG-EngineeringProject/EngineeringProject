@@ -11,8 +11,11 @@
 }
 
 .user-panel-header{
-    width: 100%;
-    float: left;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 30px;
 }
 
 .app-name {
