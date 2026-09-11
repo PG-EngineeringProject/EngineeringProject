@@ -55,6 +55,13 @@
     margin: 15px;
 }
 
+@media(max-width:412px){
+    .button{
+        margin: 0px;
+    }
+}
+
+
 .button:hover {
     outline: none;
 }

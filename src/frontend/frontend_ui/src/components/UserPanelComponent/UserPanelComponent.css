@@ -1,0 +1,40 @@
+.user-panel-container {
+    float: left;
+    position: absolute;
+    max-height: 100dvh;
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px;
+    z-index: 9999;
+    background-color: #1f1f1f;
+}
+
+.user-panel-subcomponent {
+    margin-bottom: 20px;
+}
+.user-panel-bar{
+    display: ;
+}
+
+@media(min-width: 480px){
+    .user-panel-bar{
+    text-align: center;
+    background-color: #1f1f1f;
+    color: white;
+}
+    .user-panel-bar:hover{
+        cursor: pointer;
+    }
+}
+
+@media (max-width: 480px){
+    .user-panel-container{
+        display: flex;
+        flex-direction: column;
+        padding: 0px;
+        width: 100%;
+        height: 0;
+        padding-bottom: 20px;
+        color: white;
+    }
+}

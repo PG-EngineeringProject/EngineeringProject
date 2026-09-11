@@ -1,0 +1,16 @@
+.home-page{
+        box-sizing: border-box;
+        margin: 0px;
+        padding: 0px;
+}
+
+
+@media(max-width: 480px)
+{
+    .home-page{
+        box-sizing: border-box;
+        margin: 0px;
+        padding: 0px;
+        position: relative;
+    }
+}
