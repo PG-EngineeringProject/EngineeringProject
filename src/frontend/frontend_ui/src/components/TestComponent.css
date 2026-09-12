@@ -48,3 +48,7 @@
 .markers-list-container{
     overflow: scroll;
 }
+
+.button{
+    cursor: pointer;
+}
