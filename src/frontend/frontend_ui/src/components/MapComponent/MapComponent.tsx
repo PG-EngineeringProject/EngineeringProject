@@ -2,7 +2,6 @@ import 'react-leaflet-cluster/dist/assets/MarkerCluster.css'
 import 'react-leaflet-cluster/dist/assets/MarkerCluster.Default.css'
 import 'leaflet/dist/leaflet.css'
 import {MapContainer, TileLayer} from "react-leaflet";
-import {useQuery} from '@tanstack/react-query';
 import type {Stop} from "../../models/Stop.ts";
 
 import MarkersClusterGroupComponent
@@ -10,20 +9,6 @@ import MarkersClusterGroupComponent
 import type {BikeStation} from "../../models/BikeStation.ts";
 import StopComponent from "../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
 import BikeStationComponent from "../MarkerPlaceComponents/BikeStationComponent/BikeStationComponent.tsx";
-
-async function fetchStops() {
-    const res = await fetch('http://localhost:8080/api/stops');
-    if (!res.ok) throw new Error('Error fetching stops');
-    console.log("STOPS: ", res.json);
-    return res.json();
-}
-
-async function fetchBikeStations() {
-    const res = await fetch('http://localhost:8080/api/bikes/stations');
-    if (!res.ok) throw new Error('Error fetching bike stations');
-    console.log("BIKE STATIONS: ", res.json);
-    return res.json();
-}
 
 const MAP_CONFIG = {
     DEFAULT_CENTER: [54.37181, 18.61661] as [number, number],
@@ -33,26 +18,12 @@ const MAP_CONFIG = {
     MAX_CLUSTER_RADIUS: 80,
 } as const;
 
-function MapComponent() {
-    const {data: stopsData, isLoading: stopsIsLoading, isError: stopsIsError, error: stopsError} = useQuery({
-        queryKey: ["stops"],
-        queryFn: fetchStops
-    });
+export interface MapComponentProps {
+    stops: Stop[];
+    bikeStations: BikeStation[];
+}
 
-    const {
-        data: bikeStationsData,
-        isLoading: bikeStationsIsLoading,
-        isError: bikeStationsIsError,
-        error: bikeStationsError
-    } = useQuery({
-        queryKey: ["bike_stations"],
-        queryFn: fetchBikeStations
-    });
-
-    if (stopsIsLoading || bikeStationsIsLoading) return <p>Loading...</p>;
-    if (stopsIsError) return <p>Error fetching stops {stopsError.message}</p>;
-    if (bikeStationsIsError) return <p>Error fetching bike stations {bikeStationsError.message}</p>;
-
+function MapComponent({stops, bikeStations}: MapComponentProps) {
     return (
         <>
             <div style={{float: "right", width: "100%"}}>
@@ -68,11 +39,14 @@ function MapComponent() {
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
-                    <MarkersClusterGroupComponent markers={stopsData.map((stop: Stop) => stop)}
-                                                  component={StopComponent}
-                                                  markerFill={'white'} markerBorder={'black'}/>
+
                     <MarkersClusterGroupComponent
-                        markers={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}
+                        markers={stops}
+                        component={StopComponent}
+                        markerFill={'white'} markerBorder={'black'}/>
+
+                    <MarkersClusterGroupComponent
+                        markers={bikeStations}
                         component={BikeStationComponent}
                         markerFill={'black'} markerBorder={'white'}/>
                 </MapContainer>

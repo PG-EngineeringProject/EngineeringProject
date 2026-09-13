@@ -1,7 +1,7 @@
 .user-panel {
     float: left;
     position: absolute;
-    max-height: 100dvh;
+    height: 100vh;
     width: fit-content;
     max-width: 100%;
     padding: 10px;

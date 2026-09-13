@@ -1,6 +1,11 @@
 import './FilterPanelComponent.css'
+import {MarkerFilter} from "../../utils/MarkerFilter.ts";
 
-function FilterPanelComponent() {
+export interface FilterPanelComponentProps {
+    setFilter: React.Dispatch<React.SetStateAction<MarkerFilter>>;
+}
+
+function FilterPanelComponent({setFilter}: FilterPanelComponentProps) {
     return (
         <div
             className={'user-panel-subcomponent'}
@@ -10,16 +15,16 @@ function FilterPanelComponent() {
             }}>
             <div className={'buttons-board'}>
                 <div>
-                    <button className={'filter-button'}>Wszystkie</button>
+                    <button className={'filter-button'} onClick={() => setFilter(MarkerFilter.ALL)}>Wszystkie</button>
                 </div>
                 <div>
-                    <button className={'filter-button'}>Autobus</button>
+                    <button className={'filter-button'} onClick={() => setFilter(MarkerFilter.BUS)}>Autobus</button>
                 </div>
                 <div>
-                    <button className={'filter-button'}>Tramwaj</button>
+                    <button className={'filter-button'} onClick={() => setFilter(MarkerFilter.TRAM)}>Tramwaj</button>
                 </div>
                 <div>
-                    <button className={'filter-button'}>Rower</button>
+                    <button className={'filter-button'} onClick={() => setFilter(MarkerFilter.BIKE)}>Rower</button>
                 </div>
             </div>
         </div>
