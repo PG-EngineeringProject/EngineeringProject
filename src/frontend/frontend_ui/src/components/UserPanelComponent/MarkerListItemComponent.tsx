@@ -8,18 +8,6 @@ export interface MarkerListComponentProps {
 }
 
 function MarkerListItemComponent({marker}: MarkerListComponentProps) {
-    function stopVehicleType(isBusStop: boolean, isTramStop: boolean) {
-        if (isBusStop) {
-            if (isTramStop) {
-                return "Autobus / Tramwaj";
-            } else {
-                return "Autobus";
-            }
-        } else {
-            return "Tramwaj";
-        }
-    }
-
     if ('routes' in marker) {
         const stop = marker as Stop;
         const isBusStop = stop.routes.some(route => route.mode == 'BUS');
