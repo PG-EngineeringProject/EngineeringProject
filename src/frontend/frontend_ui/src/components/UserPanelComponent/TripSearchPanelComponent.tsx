@@ -3,20 +3,7 @@ import "./TripSearchPanelComponent.css";
 function TripSearchPanelComponent({ show }: { show: boolean }) {
   return (
     <>
-      <div
-        className="user-panel-subcomponent"
-        style={
-          show
-            ? {
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                width: "100%",
-                transition: "1.5",
-              }
-            : { display: "none" }
-        }
-      >
+      <div className="user-panel-search-container">
         <div
           style={{
             flex: 1,

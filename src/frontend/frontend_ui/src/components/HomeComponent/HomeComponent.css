@@ -2,8 +2,21 @@
         box-sizing: border-box;
         margin: 0px;
         padding: 0px;
+        display:flex;
+        overflow: hidden;
 }
 
+.home-page-item{
+    height: 100vh;
+    overflow: hidden;
+}
+
+.home-page-item:nth-child(1){
+    flex: 1;
+}
+.home-page-item:nth-child(2){
+    flex: 2.5;
+}
 
 @media(max-width: 480px)
 {

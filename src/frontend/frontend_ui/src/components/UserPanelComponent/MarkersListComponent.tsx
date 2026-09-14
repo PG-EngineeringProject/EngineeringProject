@@ -4,16 +4,8 @@ import MarkerListItemComponent from "./MarkerListItemComponent.tsx";
 function MarkersListComponent() {
   return (
     <div className="markers-list-container">
-      <div className={"results-counter user-panel-subcomponent"}>
-        420 wyników
-      </div>
-      <div className={"markers-list user-panel-subcomponent"}>
-        <MarkerListItemComponent />
-        <MarkerListItemComponent />
-        <MarkerListItemComponent />
-        <MarkerListItemComponent />
-        <MarkerListItemComponent />
-        <MarkerListItemComponent />
+      <div className="markers-list">
+        <div className="results-counter">420 wyników</div>
         <MarkerListItemComponent />
         <MarkerListItemComponent />
         <MarkerListItemComponent />

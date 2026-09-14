@@ -3,18 +3,34 @@
     font-size: 1.2em;
     text-align: center;
     color: #989898;
+    margin-bottom: 5px;
 }
 
-.markers-list{
-    flex: 1;
+.markers-list-container{
     display: flex;
     flex-direction: column;
-    overflow: scroll;
+    max-height: 100%;
+    position: relative;
+    height: 1;
+}
+.markers-list-container:nth-child(1){
+    flex: 1;
+}
+.markers-list-container:nth-child(2){
+    flex: 8;
+}
+.markers-list{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    overflow:scroll;
+    min-height: 0;
+    width: 100%;
 }
 
-@media(max-width: 412px){
+/* @media(max-width: 412px){
     .markers-list-container{
         overflow: scroll;
         max-height: 60dvh;
     }
-}
+} */

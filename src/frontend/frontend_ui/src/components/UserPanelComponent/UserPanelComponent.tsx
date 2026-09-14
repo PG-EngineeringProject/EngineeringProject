@@ -1,5 +1,5 @@
 import TripSearchPanelComponent from "./TripSearchPanelComponent.tsx";
-import "./user-panel.css";
+import "./UserPanelComponent.css";
 import AppHeader from "./AppHeader.tsx";
 import MarkersListPanelComponent from "./MarkersListPanelComponent.tsx";
 
@@ -7,9 +7,15 @@ function UserPanelComponent() {
   return (
     <>
       <div className={"user-panel"}>
-        <AppHeader show={true} />
-        <TripSearchPanelComponent show={true} />
-        <MarkersListPanelComponent show={true} />
+        <div className="user-panel-item">
+          <AppHeader show={true} />
+        </div>
+        <div className="user-panel-item">
+          <TripSearchPanelComponent show={true} />
+        </div>
+        <div className="user-panel-item">
+          <MarkersListPanelComponent show={true} />
+        </div>
       </div>
     </>
   );

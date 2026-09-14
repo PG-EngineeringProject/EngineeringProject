@@ -1,6 +1,5 @@
 .marker-list-item {
-    position: relative;
-    width: 98%;
+    margin: 4px;
     aspect-ratio: 10 / 1;
     background: #3f3f3f;
     border-radius: 9999px;
@@ -34,16 +33,12 @@
 }
 
 .vehicle-type {
-    position: absolute;
-    right: 12px;
-    width: 80px;
-    height: 60%;
     color: #d8d8d8;
     background: #676767FF;
     border-radius: 8px;
     font-family: Lato, sans-serif;
     font-size: 1em;
-    text-align: center;
-    display: grid;
-    place-items: center;
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 5px;
 }
