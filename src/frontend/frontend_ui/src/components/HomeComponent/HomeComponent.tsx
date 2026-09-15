@@ -20,14 +20,14 @@ function HomeComponent() {
       {isMobile ? (
         <>
           {!panelActive ? (
-            <div>
+            <div className="home-page-mobile">
               <div
                 onClick={() => setPanelActive(true)}
                 className="panel-activation"
               >
                 Show Panel
               </div>
-              <div className="home-page-item">
+              <div className="home-page-mobile-item">
                 <MapComponent />
               </div>
             </div>
@@ -38,6 +38,9 @@ function HomeComponent() {
                   panelActive={panelActive}
                   setPanelActive={setPanelActive}
                 />
+              </div>
+              <div className="home-page-mobile-item">
+                <MapComponent />
               </div>
             </div>
           )}
@@ -50,7 +53,9 @@ function HomeComponent() {
               setPanelActive={setPanelActive}
             />
           </div>
-          <div className="home-page-item">{/* <MapComponent /> */}</div>
+          <div className="home-page-item">
+            <MapComponent />
+          </div>
         </>
       )}
     </div>
