@@ -1,0 +1,54 @@
+.user-panel-routes-container{
+    display: flex;
+    flex-direction: column;
+    color:white;
+    width: 100%;
+    border: 2px solid red;
+}
+
+.routes-container-item{
+}
+.routes-container-item:nth-child(1){
+    flex: 1;
+}
+.routes-container-item:nth-child(2){
+    flex: 13;
+    position: relative;
+}
+
+.routes-list{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: scroll;
+    border: 3px solid blue;
+}
+
+.routes-list-item{
+    background-color: yellowgreen;
+    margin: 4px;
+    border-radius: 9999px;
+    transition: 1s;
+}
+
+.routes-list-item:hover{
+    cursor: pointer;
+    background-color: #3f3f3f;
+}
+
+
+.return-button{
+    background-color: #3f3f3f;
+    color: #fcfcfc;
+    margin-left: 4px;
+    padding-left: 6px;
+    padding-right: 6px;
+    border-radius: 12px;
+    font-size: 1.5em;
+}
+
+.return-button:hover{
+    cursor: pointer;
+
+}
