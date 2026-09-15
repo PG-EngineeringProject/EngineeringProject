@@ -1,13 +1,37 @@
 .user-panel {
     display: flex;
     flex-direction: column;
-    min-height: 100%;
+    min-height: 100vh;
     background-color: #1f1f1f;
+}
+
+@media (max-width: 480px) {
+    .user-panel{
+        min-height: 100dvh;
+        transition: 2s;
+    }
+    .panel-deactivation{
+        background-color: #1f1f1f;
+        color:white;
+        text-align: center;
+        align-self: center;
+        justify-content: center;
+        width: 100%;
+        padding: 15px;
+        transition: 1s;
+    }
+    .panel-deactivation:hover{
+        transition: 1s;
+        cursor: pointer;
+        background-color: #383838;
+        padding: 20px;
+    }
 }
 
 .user-panel-item{
     display: flex;
-    padding: 5px;
+    padding-left: 5px;
+    padding-right: 5px;
 }
 
 .user-panel-item:nth-child(1){
@@ -21,25 +45,4 @@
 }
 
 
-@media(min-width: 480px){
-    .user-panel-bar{
-    text-align: center;
-    background-color: #1f1f1f;
-    color: white;
-}
-    .user-panel-bar:hover{
-        cursor: pointer;
-    }
-}
 
-@media (max-width: 480px){
-    .user-panel-container{
-        display: flex;
-        flex-direction: column;
-        padding: 0px;
-        width: 100%;
-        height: 0;
-        padding-bottom: 20px;
-        color: white;
-    }
-}

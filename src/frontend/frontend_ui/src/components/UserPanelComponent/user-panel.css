@@ -7,7 +7,6 @@
 
 .user-panel-item{
     display: flex;
-    padding: 5px;
 }
 
 .user-panel-item:nth-child(1){
