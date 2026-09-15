@@ -1,21 +1,19 @@
 import "./MarkersListComponent.css";
 import MarkerListItemComponent from "./MarkerListItemComponent.tsx";
-import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import type { MarkerPlace } from "../../models/MarkerPlace.ts";
 
 export interface MarkersListComponentProps {
-    markers: MarkerPlace[];
+  markers: MarkerPlace[];
 }
-function MarkersListComponent() {
+function MarkersListComponent({ markers }: MarkersListComponentProps) {
   return (
     <div className="markers-list-container">
       <div className="markers-list">
         <div className="results-counter">420 wyników</div>
         <div>
-        {
-                    markers.map((marker: MarkerPlace) => {
-                        return <MarkerListItemComponent marker={marker}/>
-                    })
-                }
+          {markers.map((marker: MarkerPlace) => {
+            return <MarkerListItemComponent marker={marker} />;
+          })}
         </div>
       </div>
     </div>
