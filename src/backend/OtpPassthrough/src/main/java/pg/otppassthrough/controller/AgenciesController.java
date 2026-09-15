@@ -13,7 +13,7 @@ import reactor.core.publisher.Mono;
 import java.util.Collection;
 import java.util.List;
 
-@RequestMapping("/agencies")
+@RequestMapping("/api/agencies")
 @RestController
 public class AgenciesController {
     private final HttpGraphQlClient graphQlClient;

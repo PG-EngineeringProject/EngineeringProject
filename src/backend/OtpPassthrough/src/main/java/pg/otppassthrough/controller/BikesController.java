@@ -12,7 +12,7 @@ import pg.otppassthrough.dto.otp.VehicleRental.RentalVehicle.RentalVehicle;
 
 import java.util.Collection;
 
-@RequestMapping("/bikes")
+@RequestMapping("/api/bikes")
 @RestController
 public class BikesController {
     private final HttpGraphQlClient graphQlClient;

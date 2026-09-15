@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pg.otppassthrough.dto.otp.Pattern;
 
-@RequestMapping("/patterns")
+@RequestMapping("/api/patterns")
 @RestController
 public class PatternsController {
     private final HttpGraphQlClient graphQlClient;

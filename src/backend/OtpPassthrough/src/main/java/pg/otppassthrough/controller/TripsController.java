@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import pg.otppassthrough.dto.otp.StopDepartures.TripMin;
 import pg.otppassthrough.dto.otp.Trip.Trip;
 
-@RequestMapping("/trips")
+@RequestMapping("/api/trips")
 @RestController
 public class TripsController {
     private final HttpGraphQlClient graphQlClient;

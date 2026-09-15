@@ -13,7 +13,7 @@ import pg.otppassthrough.dto.otp.RouteDetails;
 
 import java.util.Collection;
 
-@RequestMapping("/routes")
+@RequestMapping("/api/routes")
 @RestController
 public class RoutesController {
     private final HttpGraphQlClient graphQlClient;
