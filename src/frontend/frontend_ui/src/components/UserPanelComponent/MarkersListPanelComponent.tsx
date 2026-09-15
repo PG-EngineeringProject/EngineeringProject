@@ -1,5 +1,6 @@
 import FilterPanelComponent from "./FilterPanelComponent.tsx";
 import MarkersListComponent from "./MarkersListComponent.tsx";
+import "./MarkersListPanelComponent.css";
 import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {useMemo, useState} from "react";
@@ -29,14 +30,18 @@ function MarkersListPanelComponent({stops, bikeStations}: MarkersListPanelCompon
         } else {
             return [...stops, ...bikeStations];
         }
-    }, [bikeStations, filter, stops])
-
-    return (
-        <>
-            <FilterPanelComponent setFilter={setFilter}/>
-            <MarkersListComponent markers={markers}/>
-        </>
-    );
+    }, [bikeStations, filter, stops]);
+    
+  return (
+    <div className="user-panel-markers-list">
+      <div className="markers-list-item">
+        <FilterPanelComponent setFilter={setFilter}/>
+      </div>
+      <div className="markers-list-item">
+        <MarkersListComponent markers={markers}/>>
+      </div>
+    </div>
+  );
 }
 
 export default MarkersListPanelComponent;

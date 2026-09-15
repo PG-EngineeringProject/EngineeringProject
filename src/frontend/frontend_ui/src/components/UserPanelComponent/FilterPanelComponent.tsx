@@ -15,20 +15,31 @@ function FilterPanelComponent({setFilter}: FilterPanelComponentProps) {
             }}>
             <div className={'buttons-board'}>
                 <div>
-                    <button className={'filter-button'} onClick={() => setFilter(MarkerFilter.ALL)}>Wszystkie</button>
+                    <button className={'filter-button all'} onClick={() => setFilter(MarkerFilter.ALL)}>Wszystkie</button>
                 </div>
                 <div>
-                    <button className={'filter-button'} onClick={() => setFilter(MarkerFilter.BUS)}>Autobus</button>
+                    <button className={'filter-button bus'} onClick={() => setFilter(MarkerFilter.BUS)}>Autobus</button>
                 </div>
                 <div>
-                    <button className={'filter-button'} onClick={() => setFilter(MarkerFilter.TRAM)}>Tramwaj</button>
+                    <button className={'filter-button tram'} onClick={() => setFilter(MarkerFilter.TRAM)}>Tramwaj</button>
                 </div>
                 <div>
-                    <button className={'filter-button'} onClick={() => setFilter(MarkerFilter.BIKE)}>Rower</button>
+                    <button className={'filter-button bike'} onClick={() => setFilter(MarkerFilter.BIKE)}>Rower</button>
                 </div>
             </div>
         </div>
-    );
+        <div>
+          <button className={"filter-button bus"}>Autobus</button>
+        </div>
+        <div>
+          <button className={"filter-button tram"}>Tramwaj</button>
+        </div>
+        <div>
+          <button className={"filter-button bike"}>Rower</button>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default FilterPanelComponent;

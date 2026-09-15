@@ -19,6 +19,17 @@ async function fetchBikeStations() {
 }
 
 function HomeComponent() {
+    const [isMobile, setIsMobile] = useState(false);
+  const [panelActive, setPanelActive] = useState(true);
+  useEffect(() => {
+    if (window.innerWidth <= 480) {
+      setIsMobile(true);
+      console.log("Mobile mode");
+    } else {
+      console.log("Desktop mode");
+    }
+  }, []);
+
     const {data: stopsData, isLoading: stopsIsLoading, isError: stopsIsError, error: stopsError} = useQuery({
         queryKey: ["stops"],
         queryFn: fetchStops
@@ -35,18 +46,61 @@ function HomeComponent() {
     if (stopsIsError) return <p>Error fetching stops {stopsError.message}</p>;
     if (bikeStationsIsError) return <p>Error fetching bike stations {bikeStationsError.message}</p>;
 
-    return (
+      return (
+    <div className="home-page">
+      {isMobile ? (
         <>
-            <UserPanelComponent
-                stops={stopsData.map((stop: Stop) => stop)}
+          {!panelActive ? (
+            <div className="home-page-mobile">
+              <div
+                onClick={() => setPanelActive(true)}
+                className="panel-activation"
+              >
+                Show Panel
+              </div>
+              <div className="home-page-mobile-item">
+                <MapComponent 
+                  stops={stopsData.map((stop: Stop) => stop)}
+                bikeStations={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}/>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div className="home-page-item">
+                <UserPanelComponent
+                  panelActive={panelActive}
+                  setPanelActive={setPanelActive}
+                  stops={stopsData.map((stop: Stop) => stop)}
                 bikeStations={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}
-            />
-            <MapComponent
-                stops={stopsData.map((stop: Stop) => stop)}
-                bikeStations={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}
-            />
+                />
+              </div>
+              <div className="home-page-mobile-item">
+                <MapComponent 
+                  stops={stopsData.map((stop: Stop) => stop)}
+                bikeStations={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}/>
+              </div>
+            </div>
+          )}
         </>
-    );
+      ) : (
+        <>
+          <div className="home-page-item">
+            <UserPanelComponent
+              panelActive={panelActive}
+              setPanelActive={setPanelActive}
+              stops={stopsData.map((stop: Stop) => stop)}
+                bikeStations={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}
+            />
+          </div>
+          <div className="home-page-item">
+            <MapComponent 
+              stops={stopsData.map((stop: Stop) => stop)}
+                bikeStations={bikeStationsData.map((bikeStation: BikeStation) => bikeStation)}/>
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 export default HomeComponent;
