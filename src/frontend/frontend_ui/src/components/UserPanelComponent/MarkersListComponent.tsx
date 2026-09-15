@@ -4,15 +4,24 @@ import type { MarkerPlace } from "../../models/MarkerPlace.ts";
 
 export interface MarkersListComponentProps {
   markers: MarkerPlace[];
+  switchView: Function;
 }
-function MarkersListComponent({ markers }: MarkersListComponentProps) {
+function MarkersListComponent({
+  markers,
+  switchView,
+}: MarkersListComponentProps) {
   return (
     <div className="markers-list-container">
       <div className="markers-list">
         <div className="results-counter">420 wyników</div>
         <div>
           {markers.map((marker: MarkerPlace) => {
-            return <MarkerListItemComponent marker={marker} />;
+            return (
+              <MarkerListItemComponent
+                switchView={switchView}
+                marker={marker}
+              />
+            );
           })}
         </div>
       </div>

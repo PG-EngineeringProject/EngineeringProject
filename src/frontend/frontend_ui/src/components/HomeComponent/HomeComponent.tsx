@@ -22,7 +22,7 @@ async function fetchBikeStations() {
 
 function HomeComponent() {
   const [isMobile, setIsMobile] = useState(false);
-  const [panelActive, setPanelActive] = useState(true);
+  const [panelActive, setPanelActive] = useState(false);
   const [stops, setStops] = useState([]);
   const [bikeStations, setBikeStations] = useState([]);
 
@@ -68,7 +68,7 @@ function HomeComponent() {
 
   function showPanel(visible: boolean) {
     setPanelActive(visible);
-    console.log("Panel closed");
+    console.log("Panel " + visible);
   }
 
   return (
@@ -90,7 +90,7 @@ function HomeComponent() {
               </div>
             </div>
           ) : (
-            <div>
+            <>
               <div className="home-page-item">
                 <UserPanelComponent
                   isMobile={isMobile}
@@ -101,7 +101,7 @@ function HomeComponent() {
                   )}
                 />
               </div>
-              <div className="home-page-mobile-item">
+              <div style={panelActive && { display: "none" }}>
                 <MapComponent
                   stops={stops.map((stop: Stop) => stop)}
                   bikeStations={bikeStations.map(
@@ -109,7 +109,7 @@ function HomeComponent() {
                   )}
                 />
               </div>
-            </div>
+            </>
           )}
         </>
       ) : (

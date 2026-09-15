@@ -2,8 +2,6 @@ import "react-leaflet-cluster/dist/assets/MarkerCluster.css";
 import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css";
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer } from "react-leaflet";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
 import type { Stop } from "../../models/Stop.ts";
 
 import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/MarkersClusterGroupComponent.tsx";
@@ -20,40 +18,45 @@ const MAP_CONFIG = {
 } as const;
 
 export interface MapComponentProps {
-    stops: Stop[];
-    bikeStations: BikeStation[];
+  stops: Stop[];
+  bikeStations: BikeStation[];
 }
 
-function MapComponent({stops, bikeStations}: MapComponentProps) {
-    return (
-        <>
-            <div style={{float: "right", width: "100%"}}>
-                <MapContainer
-                    className="markercluster-map"
-                    center={MAP_CONFIG.DEFAULT_CENTER}
-                    zoom={MAP_CONFIG.DEFAULT_ZOOM}
-                    maxZoom={MAP_CONFIG.MAX_ZOOM}
-                    minZoom={MAP_CONFIG.MIN_ZOOM}
-                    scrollWheelZoom={true}
-                    style={{height: "100vh", width: "100%"}}>
-                    <TileLayer
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    />
+function MapComponent({ stops, bikeStations }: MapComponentProps) {
+  return (
+    <>
+      <div style={{ float: "right", width: "100%" }}>
+        <MapContainer
+          className="markercluster-map"
+          center={MAP_CONFIG.DEFAULT_CENTER}
+          zoom={MAP_CONFIG.DEFAULT_ZOOM}
+          maxZoom={MAP_CONFIG.MAX_ZOOM}
+          minZoom={MAP_CONFIG.MIN_ZOOM}
+          scrollWheelZoom={true}
+          style={{ height: "100vh", width: "100%" }}
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
 
-                    <MarkersClusterGroupComponent
-                        markers={stops}
-                        component={StopComponent}
-                        markerFill={'white'} markerBorder={'black'}/>
+          <MarkersClusterGroupComponent
+            markers={stops}
+            component={StopComponent}
+            markerFill={"white"}
+            markerBorder={"black"}
+          />
 
-                    <MarkersClusterGroupComponent
-                        markers={bikeStations}
-                        component={BikeStationComponent}
-                        markerFill={'black'} markerBorder={'white'}/>
-                </MapContainer>
-            </div>
-        </>
-    );
+          <MarkersClusterGroupComponent
+            markers={bikeStations}
+            component={BikeStationComponent}
+            markerFill={"black"}
+            markerBorder={"white"}
+          />
+        </MapContainer>
+      </div>
+    </>
+  );
 }
 
 export default MapComponent;
