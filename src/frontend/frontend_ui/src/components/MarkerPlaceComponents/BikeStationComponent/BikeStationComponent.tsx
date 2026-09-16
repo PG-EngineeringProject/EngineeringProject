@@ -9,7 +9,7 @@ export interface BikeStationComponentProps {
     markerBorder: string;
 }
 
-function BikeStationComponent({markerPlace,markerFill, markerBorder}: BikeStationComponentProps) {
+function BikeStationComponent({markerPlace, markerFill, markerBorder}: BikeStationComponentProps) {
     const bikeStation = markerPlace;
     const markerRef = useRef<L.CircleMarker>(null);
 

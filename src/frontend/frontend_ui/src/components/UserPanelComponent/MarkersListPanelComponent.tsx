@@ -1,50 +1,50 @@
 import FilterPanelComponent from "./FilterPanelComponent.tsx";
 import MarkersListComponent from "./MarkersListComponent.tsx";
 import "./MarkersListPanelComponent.css";
-import type { Stop } from "../../models/Stop.ts";
-import type { BikeStation } from "../../models/BikeStation.ts";
-import { useMemo, useState } from "react";
-import { MarkerFilter } from "../../utils/MarkerFilter.ts";
-import type { Route } from "../../models/Route.ts";
-import type { MarkerPlace } from "../../models/MarkerPlace.ts";
+import type {Stop} from "../../models/Stop.ts";
+import type {BikeStation} from "../../models/BikeStation.ts";
+import {useMemo, useState} from "react";
+import {MarkerFilter} from "../../utils/MarkerFilter.ts";
+import type {Route} from "../../models/Route.ts";
+import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 
 export interface MarkersListPanelComponentProps {
-  stops: Stop[];
-  bikeStations: BikeStation[];
+    stops: Stop[];
+    bikeStations: BikeStation[];
 }
 
 function MarkersListPanelComponent({
-  stops,
-  bikeStations,
-}: MarkersListPanelComponentProps) {
-  const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
+                                       stops,
+                                       bikeStations,
+                                   }: MarkersListPanelComponentProps) {
+    const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
 
-  const markers = useMemo(() => {
-    if (filter == MarkerFilter.BIKE) {
-      return bikeStations;
-    } else if (filter == MarkerFilter.BUS) {
-      return stops.filter((stop: Stop) =>
-        stop.routes.some((route: Route) => route.mode === "BUS"),
-      ) as MarkerPlace[];
-    } else if (filter == MarkerFilter.TRAM) {
-      return stops.filter((stop: Stop) =>
-        stop.routes.some((route: Route) => route.mode === "TRAM"),
-      ) as MarkerPlace[];
-    } else {
-      return [...stops, ...bikeStations];
-    }
-  }, [bikeStations, filter, stops]);
+    const markers = useMemo(() => {
+        if (filter == MarkerFilter.BIKE) {
+            return bikeStations;
+        } else if (filter == MarkerFilter.BUS) {
+            return stops.filter((stop: Stop) =>
+                stop.routes.some((route: Route) => route.mode === "BUS"),
+            ) as MarkerPlace[];
+        } else if (filter == MarkerFilter.TRAM) {
+            return stops.filter((stop: Stop) =>
+                stop.routes.some((route: Route) => route.mode === "TRAM"),
+            ) as MarkerPlace[];
+        } else {
+            return [...stops, ...bikeStations];
+        }
+    }, [bikeStations, filter, stops]);
 
-  return (
-    <div className="user-panel-markers-list">
-      <div className="markers-list-item">
-        <FilterPanelComponent setFilter={setFilter} />
-      </div>
-      <div className="markers-list-item">
-        <MarkersListComponent markers={markers} />
-      </div>
-    </div>
-  );
+    return (
+        <div className="user-panel-markers-list">
+            <div className="markers-list-item">
+                <FilterPanelComponent setFilter={setFilter}/>
+            </div>
+            <div className="markers-list-item">
+                <MarkersListComponent markers={markers}/>
+            </div>
+        </div>
+    );
 }
 
 export default MarkersListPanelComponent;

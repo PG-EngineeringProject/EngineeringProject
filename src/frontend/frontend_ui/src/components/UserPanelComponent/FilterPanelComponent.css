@@ -7,7 +7,7 @@
     flex-wrap: wrap;
 }
 
-.filter-button{
+.filter-button {
     background: #3f3f3fFF;
     border-radius: 99999px;
     min-width: 90px;
@@ -17,13 +17,13 @@
     transition: 0.7s;
 }
 
-.filter-button:hover{
+.filter-button:hover {
     outline: none;
     cursor: pointer;
     transition: 0.7s;
 }
 
-.all:hover{
+.all:hover {
     background-color: #9e0031;
     transition: 0.1s;
 }
@@ -33,12 +33,12 @@
     transition: 0.1s;
 }
 
-.tram:hover{
+.tram:hover {
     background-color: #770058;
     transition: 0.1s;
 }
 
-.bike:hover{
+.bike:hover {
     background-color: #44001a;
     border-color: 4px solid #7c0030;
     transition: 0.1s;

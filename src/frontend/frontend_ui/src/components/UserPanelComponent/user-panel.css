@@ -5,16 +5,18 @@
     background-color: #1f1f1f;
 }
 
-.user-panel-item{
+.user-panel-item {
     display: flex;
 }
 
-.user-panel-item:nth-child(1){
+.user-panel-item:nth-child(1) {
     flex: 0.2;
 }
-.user-panel-item:nth-child(2){
+
+.user-panel-item:nth-child(2) {
     flex: 0.3;
 }
-.user-panel-item:nth-child(3){
+
+.user-panel-item:nth-child(3) {
     flex: 7;
 }

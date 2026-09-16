@@ -9,7 +9,7 @@
     transition: 1s;
 }
 
-.marker-list-item:hover{
+.marker-list-item:hover {
     cursor: pointer;
     background-color: #575656;
     aspect-ratio: 8 /1;
