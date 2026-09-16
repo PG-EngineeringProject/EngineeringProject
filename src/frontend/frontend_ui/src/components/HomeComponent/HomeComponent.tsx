@@ -3,8 +3,10 @@ import UserPanelComponent from "../UserPanelComponent/UserPanelComponent.tsx";
 import {useQuery} from "@tanstack/react-query";
 import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
-import {useState, useEffect} from "react";
+import {useState, useEffect, useMemo} from "react";
 import "./HomeComponent.css";
+import {useParams} from "react-router-dom";
+import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 
 async function fetchStops() {
     const res = await fetch("http://localhost:8080/api/stops");
@@ -21,6 +23,8 @@ async function fetchBikeStations() {
 }
 
 function HomeComponent() {
+    const {markerId} = useParams();
+
     const {
         data: stopsData,
         isLoading: stopsIsLoading,
@@ -43,12 +47,23 @@ function HomeComponent() {
 
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 480);
     const [panelActive, setPanelActive] = useState(true);
-    const stops = stopsData ?? []
-    const bikeStations = bikeStationsData ?? []
+    const stops: Stop[] = stopsData ?? [];
+    const bikeStations: BikeStation[] = bikeStationsData ?? [];
+
+    const centerMarker: MarkerPlace | null = useMemo(() => {
+        if (!markerId) return null;
+        return (
+            (stops.find(stop => stop.id === markerId) as MarkerPlace) ??
+            (bikeStations.find(station => station.id === markerId) as MarkerPlace) ??
+            null
+        );
+    }, [markerId]);
 
     useEffect(() => {
-        const handleResize = ()=>{
-            setIsMobile(window.innerWidth <= 480);
+        const handleResize = () => {
+            const windowState = window.innerWidth <= 480;
+            setIsMobile(windowState);
+            console.log(windowState ? "Mobile view" : "Desktop view");
         }
 
         window.addEventListener("resize", handleResize);
@@ -65,6 +80,20 @@ function HomeComponent() {
         console.log("Panel closed");
     }
 
+    function mapStops(stops: Stop[]) {
+        return stops.map((stop: Stop) => {
+            stop.id = stop.gtfsId;
+            return stop;
+        })
+    }
+
+    function mapBikeStations(bikeStations: BikeStation[]) {
+        return bikeStations.map((bikeStation: BikeStation) => {
+            bikeStation.id = bikeStation.stationId;
+            return bikeStation;
+        })
+    }
+
     return (
         <div className="home-page">
             {isMobile ? (
@@ -76,10 +105,9 @@ function HomeComponent() {
                             </div>
                             <div className="home-page-mobile-item">
                                 <MapComponent
-                                    stops={stops.map((stop: Stop) => stop)}
-                                    bikeStations={bikeStations.map(
-                                        (bikeStation: BikeStation) => bikeStation,
-                                    )}
+                                    stops={mapStops(stops)}
+                                    bikeStations={mapBikeStations(bikeStations)}
+                                    centerMarker={centerMarker}
                                 />
                             </div>
                         </div>
@@ -89,18 +117,15 @@ function HomeComponent() {
                                 <UserPanelComponent
                                     isMobile={isMobile}
                                     showPanel={showPanel}
-                                    stops={stops.map((stop: Stop) => stop)}
-                                    bikeStations={bikeStations.map(
-                                        (bikeStation: BikeStation) => bikeStation,
-                                    )}
+                                    stops={mapStops(stops)}
+                                    bikeStations={mapBikeStations(bikeStations)}
                                 />
                             </div>
                             <div className="home-page-mobile-item">
                                 <MapComponent
-                                    stops={stops.map((stop: Stop) => stop)}
-                                    bikeStations={bikeStations.map(
-                                        (bikeStation: BikeStation) => bikeStation,
-                                    )}
+                                    stops={mapStops(stops)}
+                                    bikeStations={mapBikeStations(bikeStations)}
+                                    centerMarker={centerMarker}
                                 />
                             </div>
                         </div>
@@ -112,18 +137,15 @@ function HomeComponent() {
                         <UserPanelComponent
                             isMobile={isMobile}
                             showPanel={showPanel}
-                            stops={stops.map((stop: Stop) => stop)}
-                            bikeStations={bikeStations.map(
-                                (bikeStation: BikeStation) => bikeStation,
-                            )}
+                            stops={mapStops(stops)}
+                            bikeStations={mapBikeStations(bikeStations)}
                         />
                     </div>
                     <div className="home-page-item">
                         <MapComponent
-                            stops={stops.map((stop: Stop) => stop)}
-                            bikeStations={bikeStations.map(
-                                (bikeStation: BikeStation) => bikeStation,
-                            )}
+                            stops={mapStops(stops)}
+                            bikeStations={mapBikeStations(bikeStations)}
+                            centerMarker={centerMarker}
                         />
                     </div>
                 </>

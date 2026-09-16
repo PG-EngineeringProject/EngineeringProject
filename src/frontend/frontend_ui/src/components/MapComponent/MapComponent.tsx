@@ -2,14 +2,14 @@ import "react-leaflet-cluster/dist/assets/MarkerCluster.css";
 import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css";
 import "leaflet/dist/leaflet.css";
 import {MapContainer, TileLayer} from "react-leaflet";
-import {useQuery} from "@tanstack/react-query";
-import {useEffect, useState} from "react";
 import type {Stop} from "../../models/Stop.ts";
 
 import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/MarkersClusterGroupComponent.tsx";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import StopComponent from "../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
 import BikeStationComponent from "../MarkerPlaceComponents/BikeStationComponent/BikeStationComponent.tsx";
+import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import MapHandler from "./MapHandler.tsx";
 
 const MAP_CONFIG = {
     DEFAULT_CENTER: [54.37181, 18.61661] as [number, number],
@@ -22,9 +22,16 @@ const MAP_CONFIG = {
 export interface MapComponentProps {
     stops: Stop[];
     bikeStations: BikeStation[];
+    centerMarker: MarkerPlace | null;
 }
 
-function MapComponent({stops, bikeStations}: MapComponentProps) {
+function MapComponent({stops, bikeStations, centerMarker}: MapComponentProps) {
+    const mapCenter: [number, number] | null = centerMarker
+            ?
+            [centerMarker.lat, centerMarker.lon] as [number, number]
+            :
+            null;
+
     return (
         <>
             <div style={{float: "right", width: "100%"}}>
@@ -40,6 +47,7 @@ function MapComponent({stops, bikeStations}: MapComponentProps) {
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
+                    <MapHandler mapCenter={mapCenter}/>
 
                     <MarkersClusterGroupComponent
                         markers={stops}
