@@ -8,7 +8,6 @@ import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/Markers
 import type {BikeStation} from "../../models/BikeStation.ts";
 import StopComponent from "../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
 import BikeStationComponent from "../MarkerPlaceComponents/BikeStationComponent/BikeStationComponent.tsx";
-import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 import MapHandler from "./MapHandler.tsx";
 
 const MAP_CONFIG = {
@@ -22,15 +21,10 @@ const MAP_CONFIG = {
 export interface MapComponentProps {
     stops: Stop[];
     bikeStations: BikeStation[];
-    centerMarker: MarkerPlace | null;
 }
 
-function MapComponent({stops, bikeStations, centerMarker}: MapComponentProps) {
-    const mapCenter: [number, number] | null = centerMarker
-            ?
-            [centerMarker.lat, centerMarker.lon] as [number, number]
-            :
-            null;
+function MapComponent({stops, bikeStations}: MapComponentProps) {
+    console.log("MAP RENDER");
 
     return (
         <>
@@ -47,7 +41,7 @@ function MapComponent({stops, bikeStations, centerMarker}: MapComponentProps) {
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
-                    <MapHandler mapCenter={mapCenter}/>
+                    <MapHandler/>
 
                     <MarkersClusterGroupComponent
                         markers={stops}

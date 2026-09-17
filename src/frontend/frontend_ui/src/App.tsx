@@ -11,7 +11,6 @@ function App() {
                 <BrowserRouter>
                     <Routes>
                         <Route path="/" element={<HomeComponent/>}/>
-                        <Route path="/:markerId" element={<HomeComponent/>}/>
                         <Route path="/test" element={<TestComponent/>}/>
                     </Routes>
                 </BrowserRouter>

@@ -1,16 +1,19 @@
 import {useMap} from "react-leaflet";
+import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
+import {useEffect} from "react";
 
-export interface MapHandlerProps {
-    mapCenter: [number, number] | null;
-}
-
-function MapHandler({mapCenter}: MapHandlerProps) {
+function MapHandler() {
+    const [selectedMarker,] = useSelectedMarkerPlaceContext();
     const map = useMap();
 
-    if (mapCenter) {
-        map.setView([mapCenter[0], mapCenter[1]]);
-        map.setZoom(map.getMaxZoom());
-    }
+    useEffect(() => {
+        if (selectedMarker && selectedMarker.lat && selectedMarker.lon) {
+            const newMapCenter: [number, number] = [selectedMarker.lat, selectedMarker.lon];
+            const targetZoom = map.getMaxZoom();
+
+            map.setView(newMapCenter, targetZoom, {animate: true, duration: 1});
+        }
+    }, [map, selectedMarker]);
 
     return null;
 }
