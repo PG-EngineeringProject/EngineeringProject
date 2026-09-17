@@ -13,9 +13,11 @@ function MarkersListComponent({
   return (
     <div className="markers-list-container">
       <div className="markers-list">
-        <div className="results-counter">420 wyników</div>
+        <div className="results-counter">{markers.length} wyników</div>
         <div>
-          {markers.map((marker: MarkerPlace) => {
+          {markers
+
+              .map((marker: MarkerPlace) => {
             return (
               <MarkerListItemComponent
                 switchView={switchView}

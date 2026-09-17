@@ -1,84 +1,74 @@
 import "./RoutesListPanelComponent.css";
+import { useQuery } from "@tanstack/react-query";
+import type {Departure} from "../../models/Departure.ts";
+import {useState, useEffect} from 'react';
+import type {CurrentStop} from "../../models/CurrentStop.ts";
 
-function RoutesListPanelComponent({ switchView }: any) {
+import axios from 'axios';
+
+async function fetchDepartures(currStop : CurrentStop | null){
+    if (currStop === null) throw new Error("currStop is null");
+    const response = await axios.get<Departure[]>(`http://localhost:8083/api/stops/${currStop.id}/upcoming-departures`);
+    if(response.status !== 200) throw new Error(`Fetching departures for ${currStop.id} failed`);
+    console.log("FETCH");
+    return response.data;
+}
+
+function RoutesListPanelComponent({ switchView, currStop }: {switchView : Function, currStop : CurrentStop | null}) {
+    const [departures, setDepartures] = useState<Departure[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [isError, setIsError] = useState(false);
+    const [enabled, setEnabled ] = useState(false);
+
+    const {
+      data: departuresData,
+      isLoading: departuresIsLoading,
+      isError: departuresIsError,
+      error: departuresError,
+    } = useQuery({
+      queryKey: ["departures"],
+      queryFn: () => fetchDepartures(currStop),
+        refetchInterval: 10000
+    });
+
+    useEffect(() => {
+        if(departuresData){
+            setDepartures(() => [...departuresData]);
+            console.log("DEPARTURES SET");
+        }else{
+            console.log("Departures not present yet...");
+        }
+    }, [departuresData, currStop]);
+
+    if (departuresIsLoading || currStop===null) return <p>Loading...</p>;
+    if (departuresIsError) return <p>{"Error message: " + departuresError.message}</p>;
+
   return (
     <div className="user-panel-routes-container">
       <div className="routes-container-item">
-        <button onClick={() => switchView()} className="return-button">
+        <button onClick={() => switchView("markers", null)} className="return-button">
           ⭠
         </button>
+          <p
+              style={currStop.name.length >= 26 ? {paddingTop: "8px"} : {paddingTop:"18px"}}
+              className="stop-name">{currStop.name}</p>
         <button className="schedule-button">Rozkład</button>
       </div>
       <div className="routes-container-item">
         <div className="routes-list">
-          <div className="routes-list-item">
-            <div className="route-info number">333</div>
-            <div className="route-info">
-              Muzeum Westerplatte - Terminal Portowy 01
-            </div>
-            <div className="route-info">1h 15 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">111</div>
-            <div className="route-info">Gdynia Karwiny Nowowiczlińska 03</div>
-            <div className="route-info">7 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">4</div>
-            <div className="route-info">Gdynia Wrzeszcz PKP 02</div>
-            <div className="route-info">13 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">333</div>
-            <div className="route-info">
-              Muzeum Westerplatte - Terminal Portowy 01
-            </div>
-            <div className="route-info">1h 15 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">111</div>
-            <div className="route-info">Gdynia Karwiny Nowowiczlińska 03</div>
-            <div className="route-info">7 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">4</div>
-            <div className="route-info">Gdynia Wrzeszcz PKP 02</div>
-            <div className="route-info">13 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">333</div>
-            <div className="route-info">
-              Muzeum Westerplatte - Terminal Portowy 01
-            </div>
-            <div className="route-info">1h 15 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">111</div>
-            <div className="route-info">Gdynia Karwiny Nowowiczlińska 03</div>
-            <div className="route-info">7 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">4</div>
-            <div className="route-info">Gdynia Wrzeszcz PKP 02</div>
-            <div className="route-info">13 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">333</div>
-            <div className="route-info">
-              Muzeum Westerplatte - Terminal Portowy 01
-            </div>
-            <div className="route-info">1h 15 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">111</div>
-            <div className="route-info">Gdynia Karwiny Nowowiczlińska 03</div>
-            <div className="route-info">7 min</div>
-          </div>
-          <div className="routes-list-item">
-            <div className="route-info number">4</div>
-            <div className="route-info">Gdynia Wrzeszcz PKP 02</div>
-            <div className="route-info">13 min</div>
-          </div>
+          {departures
+              .sort((a : Departure, b : Departure) => a.arrivesIn - b.arrivesIn)
+              .map((departure : Departure) => {
+            return (
+                <div key={departure.shortTripId} className="routes-list-item">
+                  <div className="route-info number">{departure.route}</div>
+                  <div className="route-info">{departure.headSign}</div>
+                  <div className="route-info">{departure.arrivesIn > 60 ?
+                      (`${(departure.arrivesIn/60).toFixed()} h ${departure.arrivesIn%60} min`) :
+                      (departure.arrivesIn === 0 ? `<1min` : `${departure.arrivesIn} min`)}</div>
+                </div>
+            );
+          })}
         </div>
       </div>
     </div>

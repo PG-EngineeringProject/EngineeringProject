@@ -6,9 +6,10 @@ import type { Stop } from "../../models/Stop.ts";
 import type { BikeStation } from "../../models/BikeStation.ts";
 import { Views } from "../../utils/Views.ts";
 import { useState } from "react";
+import type {CurrentStop} from '../../models/CurrentStop.ts';
 
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
-import { View } from "lucide-react";
+
 
 export interface UserPanelComponentProps {
   isMobile: boolean;
@@ -23,14 +24,16 @@ function UserPanelComponent({
   stops,
   bikeStations,
 }: UserPanelComponentProps) {
-  const [view, setView] = useState<Views>(Views.ROUTES);
-
+  const [view, setView] = useState<Views>(Views.MARKERS);
+  const [currStop, setCurrStop] = useState<CurrentStop | null>({id: '', name: ''});
   function renderView() {
     switch (view) {
       case Views.ROUTES:
         return (
           <>
-            <RoutesListPanelComponent switchView={switchView} />;
+            <RoutesListPanelComponent switchView={switchView}
+                                      currStop={currStop}
+            />;
           </>
         );
       default:
@@ -46,12 +49,15 @@ function UserPanelComponent({
     }
   }
 
-  function switchView(name: string) {
+  function switchView(name: string, currStop : CurrentStop) {
     if (name === "routes") {
       setView(Views.ROUTES);
+      setCurrStop(currStop);
     } else {
       setView(Views.MARKERS);
+      setCurrStop(null);
     }
+    console.log("Stop of id: " + currStop.id);
   }
 
   return (

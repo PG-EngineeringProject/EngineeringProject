@@ -2,7 +2,7 @@ import "./MarkerListItemComponent.css";
 import type { MarkerPlace } from "../../models/MarkerPlace.ts";
 import type { Stop } from "../../models/Stop.ts";
 import type { BikeStation } from "../../models/BikeStation.ts";
-
+import { BusFront, TramFront, Bike } from "lucide-react";
 export interface MarkerListComponentProps {
   marker: MarkerPlace;
   switchView: Function;
@@ -19,16 +19,16 @@ function MarkerListItemComponent({
 
     return (
       <>
-        <div
-          onClick={() => switchView("routes")}
+        <div key={stop.gtfsId}
+          onClick={() => switchView("routes", {id: stop.gtfsId, name:stop.name})}
           className={"marker-list-item"}
         >
           <div className={"ellipse"} />
           <span className={"marker-title"}>{stop.name}</span>
           <div className={"vehicle-type"}>
             {isBusStop && isTramStop && "Autobus / Tramwaj"}
-            {isBusStop && !isTramStop && "Autobus"}
-            {!isBusStop && isTramStop && "Tramwaj"}
+            {isBusStop && !isTramStop && <BusFront />}
+            {!isBusStop && isTramStop && <TramFront />}
           </div>
         </div>
       </>
@@ -39,12 +39,15 @@ function MarkerListItemComponent({
     return (
       <>
         <div
-          onClick={() => switchView("routes")}
+            key={bikeStation.stationId}
+          onClick={() => switchView("routes", null)}
           className={"marker-list-item"}
         >
           <div className={"ellipse"} />
           <span className={"marker-title"}>{bikeStation.name}</span>
-          <div className={"vehicle-type"}>Rower</div>
+          <div className={"vehicle-type"}>
+            <Bike />
+          </div>
         </div>
       </>
     );
