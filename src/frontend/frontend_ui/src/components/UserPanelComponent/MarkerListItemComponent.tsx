@@ -2,6 +2,7 @@ import './MarkerListItemComponent.css'
 import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
+import {Bike, BusFront, TramFront} from 'lucide-react';
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
@@ -16,12 +17,21 @@ function MarkerListItemComponent({marker}: MarkerListComponentProps) {
         return (
             <>
                 <div className={'marker-list-item'}>
-                    <div className={"ellipse"}/>
+                    <>
+                        {isBusStop && isTramStop && <div className={"ellipse bus-tram-background"}/>}
+                        {isBusStop && !isTramStop && <div className={"ellipse bus-background"}/>}
+                        {!isBusStop && isTramStop && <div className={"ellipse tram-background"}/>}
+                    </>
                     <span className={'marker-title'}>{stop.name}</span>
                     <div className={'vehicle-type'}>
-                        {isBusStop && isTramStop && "Autobus / Tramwaj"}
-                        {isBusStop && !isTramStop && "Autobus"}
-                        {!isBusStop && isTramStop && "Tramwaj"}
+                        {isBusStop && isTramStop &&
+                            <>
+                                <BusFront className={'bus'}/>
+                                <span style={{marginRight: '5px'}}/>
+                                <TramFront className={'tram'}/>
+                            </>}
+                        {isBusStop && !isTramStop && <BusFront className={'bus'}/>}
+                        {!isBusStop && isTramStop && <TramFront className={'tram'}/>}
                     </div>
                 </div>
             </>
@@ -32,9 +42,11 @@ function MarkerListItemComponent({marker}: MarkerListComponentProps) {
         return (
             <>
                 <div className={'marker-list-item'}>
-                    <div className={"ellipse"}/>
+                    <div className={"ellipse bike-background"}/>
                     <span className={'marker-title'}>{bikeStation.name}</span>
-                    <div className={'vehicle-type'}>Rower</div>
+                    <div className={'vehicle-type'}>
+                        <Bike className={'bike'}/>
+                    </div>
                 </div>
             </>
         );

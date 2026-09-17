@@ -2,8 +2,6 @@ import "react-leaflet-cluster/dist/assets/MarkerCluster.css";
 import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css";
 import "leaflet/dist/leaflet.css";
 import {MapContainer, TileLayer} from "react-leaflet";
-import {useQuery} from "@tanstack/react-query";
-import {useEffect, useState} from "react";
 import type {Stop} from "../../models/Stop.ts";
 
 import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/MarkersClusterGroupComponent.tsx";
