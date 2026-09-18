@@ -12,12 +12,13 @@
     margin-top: 10px;
 }
 
-.user-panel-search-container{
+.user-panel-search-container {
     display: flex;
     align-items: center;
     min-width: 100%;
-    margin:0px;
+    margin: 0px;
 }
+
 .search-bar-input {
     background-color: transparent;
     box-sizing: border-box;
@@ -41,7 +42,7 @@
     background: #983a22;
 }
 
-.ellipse {
+.search-ellipse {
     flex-shrink: 0;
     height: 40%;
     aspect-ratio: 1 / 1;
@@ -61,8 +62,8 @@
     margin: 15px;
 }
 
-@media(max-width:412px){
-    .button{
+@media (max-width: 412px) {
+    .button {
         margin: 0px;
     }
 }

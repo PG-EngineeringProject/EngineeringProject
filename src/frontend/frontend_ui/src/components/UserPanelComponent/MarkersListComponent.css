@@ -1,4 +1,4 @@
-.results-counter{
+.results-counter {
     font-family: Lato, sans-serif;
     font-size: 1.2em;
     text-align: center;
@@ -6,26 +6,28 @@
     margin-bottom: 5px;
 }
 
-.markers-list-container{
+.markers-list-container {
     display: flex;
     flex-direction: column;
     max-height: 100%;
     position: relative;
-    height: 1;
 }
-.markers-list-container:nth-child(1){
+
+.markers-list-container:nth-child(1) {
     flex: 1;
 }
-.markers-list-container:nth-child(2){
+
+.markers-list-container:nth-child(2) {
     flex: 8;
 }
-.markers-list{
+
+.markers-list {
     position: absolute;
     display: flex;
     flex-direction: column;
-    overflow:scroll;
+    overflow: scroll;
     min-height: 0;
-    width: 100%;
+    width: 95%;
 }
 
 /* @media(max-width: 412px){
