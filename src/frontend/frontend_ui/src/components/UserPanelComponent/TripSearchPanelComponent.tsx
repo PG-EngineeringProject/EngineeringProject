@@ -1,6 +1,6 @@
 import "./TripSearchPanelComponent.css";
 
-function TripSearchPanelComponent({ show }: { show: boolean }) {
+function TripSearchPanelComponent() {
   return (
     <>
       <div className="user-panel-search-container">
@@ -12,7 +12,7 @@ function TripSearchPanelComponent({ show }: { show: boolean }) {
           }}
         >
           <div className="user-panel-search-bar">
-            <div id={"source-ellipse-icon"} className={"ellipse"} />
+            <div id={"source-ellipse-icon"} className={"search-ellipse"} />
             <input
               className="search-bar-input"
               placeholder="Przystanek startowy..."
@@ -20,7 +20,7 @@ function TripSearchPanelComponent({ show }: { show: boolean }) {
           </div>
 
           <div className="user-panel-search-bar">
-            <div id={"destination-ellipse-icon"} className={"ellipse"} />
+            <div id={"destination-ellipse-icon"} className={"search-ellipse"} />
             <input
               className="search-bar-input"
               placeholder="Przystanek końcowy..."

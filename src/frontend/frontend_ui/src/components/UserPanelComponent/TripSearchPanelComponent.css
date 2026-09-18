@@ -41,7 +41,7 @@
     background: #983a22;
 }
 
-.ellipse {
+.search-ellipse {
     flex-shrink: 0;
     height: 40%;
     aspect-ratio: 1 / 1;

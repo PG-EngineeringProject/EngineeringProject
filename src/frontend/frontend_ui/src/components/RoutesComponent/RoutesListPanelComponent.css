@@ -6,8 +6,9 @@
     width: 100%;
 }
 .routes-container-item{
-    margin: 4px;
+    margin: 2px;
     overflow: scroll;
+    overflow-x: hidden;
 }
 
 .routes-container-item:nth-child(1){

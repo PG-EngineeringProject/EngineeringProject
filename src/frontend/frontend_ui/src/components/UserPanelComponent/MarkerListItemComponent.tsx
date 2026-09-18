@@ -12,6 +12,7 @@ function MarkerListItemComponent({
   marker,
   switchView,
 }: MarkerListComponentProps) {
+
   if ("routes" in marker) {
     const stop = marker as Stop;
     const isBusStop = stop.routes.some((route) => route.mode == "BUS");
@@ -24,7 +25,9 @@ function MarkerListItemComponent({
           className={"marker-list-item"}
         >
           <div className={"ellipse"} />
-          <span className={"marker-title"}>{stop.name}</span>
+          <div
+              style={stop.name.length <= 28 ? {paddingTop: "12px"} : {}}
+              className={"marker-title"}>{stop.name}</div>
           <div className={"vehicle-type"}>
             {isBusStop && isTramStop && "Autobus / Tramwaj"}
             {isBusStop && !isTramStop && <BusFront />}

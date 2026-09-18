@@ -56,20 +56,33 @@ function HomeComponent() {
 
     if (stopsData && bikeStationsData) {
       console.log("DATA FETCHED");
-      setStops(stopsData);
-      setBikeStations(bikeStationsData);
+      setStops(stopsData.map((stop : Stop) => stop));
+      setBikeStations(bikeStationsData.map((bikeStation : BikeStation) => bikeStation));
     }
   }, [isMobile, stopsData, bikeStationsData]);
 
   if (stopsIsLoading || bikeStationsIsLoading) return <p>Loading...</p>;
   if (stopsIsError) return <p>Error fetching stops {stopsError.message}</p>;
-  if (bikeStationsIsError)
-    return <p>Error fetching bike stations {bikeStationsError.message}</p>;
+  if (bikeStationsIsError) return <p>Error fetching bike stations {bikeStationsError.message}</p>;
 
   function showPanel(visible: boolean) {
     setPanelActive(visible);
     console.log("Panel " + visible);
   }
+
+  function mapStops(stops: Stop[]) {
+    return stops.map((stop: Stop) => {
+      stop.gtfsId = stop.gtfsId;
+      return stop;
+    })
+  }
+  function mapStops(stops: Stop[]) {
+    return stops.map((stop: Stop) => {
+      stop.gtfsId = stop.gtfsId;
+      return stop;
+    })
+  }
+
 
   return (
     <div className="home-page">
@@ -82,10 +95,8 @@ function HomeComponent() {
               </div>
               <div className="home-page-mobile-item">
                 <MapComponent
-                  stops={stops.map((stop: Stop) => stop)}
-                  bikeStations={bikeStations.map(
-                    (bikeStation: BikeStation) => bikeStation,
-                  )}
+                  stops={stops}
+                  bikeStations={bikeStations}
                 />
               </div>
             </div>
@@ -95,18 +106,14 @@ function HomeComponent() {
                 <UserPanelComponent
                   isMobile={isMobile}
                   showPanel={showPanel}
-                  stops={stops.map((stop: Stop) => stop)}
-                  bikeStations={bikeStations.map(
-                    (bikeStation: BikeStation) => bikeStation,
-                  )}
+                  stops={stops}
+                  bikeStations={bikeStations}
                 />
               </div>
               <div style={panelActive && { display: "none" }}>
                 <MapComponent
-                  stops={stops.map((stop: Stop) => stop)}
-                  bikeStations={bikeStations.map(
-                    (bikeStation: BikeStation) => bikeStation,
-                  )}
+                  stops={stops}
+                  bikeStations={bikeStations}
                 />
               </div>
             </>
@@ -118,18 +125,14 @@ function HomeComponent() {
             <UserPanelComponent
               isMobile={isMobile}
               showPanel={showPanel}
-              stops={stops.map((stop: Stop) => stop)}
-              bikeStations={bikeStations.map(
-                (bikeStation: BikeStation) => bikeStation,
-              )}
+              stops={stops}
+              bikeStations={bikeStations}
             />
           </div>
           <div className="home-page-item">
             <MapComponent
-              stops={stops.map((stop: Stop) => stop)}
-              bikeStations={bikeStations.map(
-                (bikeStation: BikeStation) => bikeStation,
-              )}
+              stops={stops}
+              bikeStations={bikeStations}
             />
           </div>
         </>
