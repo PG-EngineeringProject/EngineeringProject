@@ -76,9 +76,7 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
             );
           })}
         </div>
-      </div>
-    </div>
-  );
+    );
 }
 
 export default RoutesListPanelComponent;

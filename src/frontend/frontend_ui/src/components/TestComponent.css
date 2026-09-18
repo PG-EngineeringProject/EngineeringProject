@@ -1,10 +1,10 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.parent{
+.parent {
     position: relative;
     height: 40px;
     background-color: #1f1f1f;
@@ -14,11 +14,11 @@
     padding: 10px;
 }
 
-.parent:hover{
+.parent:hover {
     height: 60px;
 }
 
-.dash{
+.dash {
     position: absolute;
     width: 100dvw;
     left: 50%;
@@ -28,11 +28,11 @@
     bottom: 10px;
 }
 
-.dash:hover{
+.dash:hover {
     cursor: pointer;
 }
 
-.child{
+.child {
     position: absolute;
     padding: 2px;
     width: 100%;
@@ -41,15 +41,15 @@
     height: 100%;
 }
 
-.search-panel-container{
+.search-panel-container {
     padding: 0px;
 }
 
-.markers-list-container{
+.markers-list-container {
     max-height: 100%;
     overflow: scroll;
 }
 
-.button{
+.button {
     cursor: pointer;
 }

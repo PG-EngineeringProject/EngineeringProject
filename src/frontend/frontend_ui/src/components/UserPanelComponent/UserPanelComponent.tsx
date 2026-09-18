@@ -12,10 +12,10 @@ import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponen
 
 
 export interface UserPanelComponentProps {
-  isMobile: boolean;
-  showPanel: any;
-  stops: Stop[];
-  bikeStations: BikeStation[];
+    isMobile: boolean;
+    showPanel: any;
+    stops: Stop[];
+    bikeStations: BikeStation[];
 }
 export const ViewContext = createContext<Views>(Views.MARKERS);
 
