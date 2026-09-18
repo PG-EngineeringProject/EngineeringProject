@@ -19,25 +19,23 @@ function MarkerListItemComponent({marker}: MarkerListComponentProps) {
 
         return (
             <>
-                <div className={'marker-list-item'}>
+                <div className={'marker-list-item'}
+                     onClick={() => setSelectedMarker(marker)}>
                     <>
                         {isBusStop && isTramStop && <div className={"ellipse bus-tram-background"}/>}
                         {isBusStop && !isTramStop && <div className={"ellipse bus-background"}/>}
                         {!isBusStop && isTramStop && <div className={"ellipse tram-background"}/>}
                     </>
-                    <div className={'marker-list-item'}
-                         onClick={() => setSelectedMarker(marker)}>
-                        <span className={'marker-title'}>{stop.name}</span>
-                        <div className={'vehicle-type'}>
-                            {isBusStop && isTramStop &&
-                                <>
-                                    <BusFront className={'bus'}/>
-                                    <span style={{marginRight: '5px'}}/>
-                                    <TramFront className={'tram'}/>
-                                </>}
-                            {isBusStop && !isTramStop && <BusFront className={'bus'}/>}
-                            {!isBusStop && isTramStop && <TramFront className={'tram'}/>}
-                        </div>
+                    <span className={'marker-title'}>{stop.name}</span>
+                    <div className={'vehicle-type'}>
+                        {isBusStop && isTramStop &&
+                            <>
+                                <BusFront className={'bus'}/>
+                                <span style={{marginRight: '5px'}}/>
+                                <TramFront className={'tram'}/>
+                            </>}
+                        {isBusStop && !isTramStop && <BusFront className={'bus'}/>}
+                        {!isBusStop && isTramStop && <TramFront className={'tram'}/>}
                     </div>
                 </div>
             </>
