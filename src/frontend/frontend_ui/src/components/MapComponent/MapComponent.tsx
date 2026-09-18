@@ -19,8 +19,8 @@ const MAP_CONFIG = {
 } as const;
 
 export interface MapComponentProps {
-    stops: Stop[];
-    bikeStations: BikeStation[];
+  stops: Stop[];
+  bikeStations: BikeStation[];
 }
 
 function MapComponent({stops, bikeStations}: MapComponentProps) {
@@ -43,19 +43,23 @@ function MapComponent({stops, bikeStations}: MapComponentProps) {
                     />
                     <MapHandler/>
 
-                    <MarkersClusterGroupComponent
-                        markers={stops}
-                        component={StopComponent}
-                        markerFill={'white'} markerBorder={'black'}/>
+          <MarkersClusterGroupComponent
+            markers={stops}
+            component={StopComponent}
+            markerFill={"white"}
+            markerBorder={"black"}
+          />
 
-                    <MarkersClusterGroupComponent
-                        markers={bikeStations}
-                        component={BikeStationComponent}
-                        markerFill={'black'} markerBorder={'white'}/>
-                </MapContainer>
-            </div>
-        </>
-    );
+          <MarkersClusterGroupComponent
+            markers={bikeStations}
+            component={BikeStationComponent}
+            markerFill={"black"}
+            markerBorder={"white"}
+          />
+        </MapContainer>
+      </div>
+    </>
+  );
 }
 
 export default MapComponent;

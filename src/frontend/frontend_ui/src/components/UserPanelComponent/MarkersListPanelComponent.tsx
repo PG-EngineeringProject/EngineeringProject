@@ -9,15 +9,17 @@ import type {Route} from "../../models/Route.ts";
 import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 
 export interface MarkersListPanelComponentProps {
-    stops: Stop[];
-    bikeStations: BikeStation[];
+  stops: Stop[];
+  bikeStations: BikeStation[];
+  switchView: Function;
 }
 
 function MarkersListPanelComponent({
-                                       stops,
-                                       bikeStations,
-                                   }: MarkersListPanelComponentProps) {
-    const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
+  stops,
+  bikeStations,
+  switchView,
+}: MarkersListPanelComponentProps) {
+  const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
 
     const markers = useMemo(() => {
         if (filter == MarkerFilter.BIKE) {
@@ -35,16 +37,16 @@ function MarkersListPanelComponent({
         }
     }, [bikeStations, filter, stops]);
 
-    return (
-        <div className="user-panel-markers-list">
-            <div className="markers-list-item">
-                <FilterPanelComponent setFilter={setFilter}/>
-            </div>
-            <div className="markers-list-item">
-                <MarkersListComponent markers={markers}/>
-            </div>
-        </div>
-    );
+  return (
+    <div className="user-panel-markers-list">
+      <div className="markers-list-item">
+        <FilterPanelComponent setFilter={setFilter} />
+      </div>
+      <div className="markers-list-item">
+        <MarkersListComponent markers={markers} switchView={switchView} />
+      </div>
+    </div>
+  );
 }
 
 export default MarkersListPanelComponent;

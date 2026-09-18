@@ -6,7 +6,8 @@ import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceC
 import type {BikeStation} from "../../models/BikeStation.ts";
 
 export interface MarkerListComponentProps {
-    marker: MarkerPlace;
+  marker: MarkerPlace;
+  switchView: Function;
 }
 
 function MarkerListItemComponent({marker}: MarkerListComponentProps) {
@@ -19,14 +20,22 @@ function MarkerListItemComponent({marker}: MarkerListComponentProps) {
 
         return (
             <>
-                <div className={'marker-list-item'}
-                     onClick={() => setSelectedMarker(marker)}>
+                <div
+                  key={stop.gtfsId}
+                  className={'marker-list-item'}
+                     onClick={() => {
+                                setSelectedMarker(marker)
+                                switchView("routes", {id: stop.gtfsId, name:stop.name})
+                      }
+                             }>
                     <>
                         {isBusStop && isTramStop && <div className={"ellipse bus-tram-background"}/>}
                         {isBusStop && !isTramStop && <div className={"ellipse bus-background"}/>}
                         {!isBusStop && isTramStop && <div className={"ellipse tram-background"}/>}
                     </>
-                    <span className={'marker-title'}>{stop.name}</span>
+                     <div
+              style={stop.name.length <= 28 ? {paddingTop: "12px"} : {}}
+              className={"marker-title"}>{stop.name}</div>
                     <div className={'vehicle-type'}>
                         {isBusStop && isTramStop &&
                             <>
@@ -46,8 +55,13 @@ function MarkerListItemComponent({marker}: MarkerListComponentProps) {
         return (
             <>
                 <div className={'marker-list-item'}
-                     onClick={() => setSelectedMarker(marker)}>
-                    <div className={"ellipse bike-background"}/>
+                     onClick={() =>{
+                setSelectedMarker(marker)}
+                switchView("routes", null)
+                             }>
+                  
+                            
+                  <div className={"ellipse bike-background"}/>
                     <span className={'marker-title'}>{bikeStation.name}</span>
                     <div className={'vehicle-type'}>
                         <Bike className={'bike'}/>

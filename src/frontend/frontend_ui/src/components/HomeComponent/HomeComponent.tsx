@@ -23,7 +23,11 @@ async function fetchBikeStations() {
 }
 
 function HomeComponent() {
-    const [selectedMarker, setSelectedMarker] = useState<MarkerPlace | null>(null);
+  const [selectedMarker, setSelectedMarker] = useState<MarkerPlace | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [panelActive, setPanelActive] = useState(false);
+  const [stops, setStops] = useState([]);
+  const [bikeStations, setBikeStations] = useState([]);
 
     const {
         data: stopsData,
@@ -45,21 +49,21 @@ function HomeComponent() {
         queryFn: fetchBikeStations,
     });
 
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= 480);
-    const [panelActive, setPanelActive] = useState(true);
-    const stops: Stop[] = stopsData ?? [];
-    const bikeStations: BikeStation[] = bikeStationsData ?? [];
-
     useEffect(() => {
         const handleResize = () => {
             const windowState = window.innerWidth <= 480;
             setIsMobile(windowState);
             console.log(windowState ? "Mobile view" : "Desktop view");
         }
-
+        if (stopsData && bikeStationsData) {
+          console.log("DATA FETCHED");
+          setStops(stopsData.map((stop : Stop) => stop));
+          setBikeStations(bikeStationsData.map((bikeStation : BikeStation) => bikeStation));
+        }
+        
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
-    }, []);
+    }, [isMobile, stopsData, bikeStationsData]);
 
     if (stopsIsLoading || bikeStationsIsLoading) return <p>Loading...</p>;
     if (stopsIsError) return <p>Error fetching stops {stopsError.message}</p>;
@@ -78,10 +82,10 @@ function HomeComponent() {
         })
     }
 
-    function mapBikeStations(bikeStations: BikeStation[]) {
-        return bikeStations.map((bikeStation: BikeStation) => {
-            bikeStation.id = bikeStation.stationId;
-            return bikeStation;
+    function mapStops(stops: Stop[]) {
+        return stops.map((stop: Stop) => {
+            stop.id = stop.gtfsId;
+            return stop;
         })
     }
 
