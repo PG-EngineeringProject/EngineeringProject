@@ -10,7 +10,7 @@ import {Views} from "../../utils/Views.ts";
 
 async function fetchDepartures(currStop : CurrentStop | null){
     if (currStop === null) throw new Error("currStop is null");
-    const response = await axios.get<Departure[]>(`http://localhost:8083/api/stops/${currStop.id}/upcoming-departures`, {
+    const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${currStop.id}/upcoming-departures`, {
         params: {
             numberOfDepartures: 10
         }
@@ -76,7 +76,9 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
             );
           })}
         </div>
-    );
+      </div>
+    </div>
+  );
 }
 
 export default RoutesListPanelComponent;

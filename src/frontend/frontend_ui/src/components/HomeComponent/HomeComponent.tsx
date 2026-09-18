@@ -82,11 +82,8 @@ function HomeComponent() {
         })
     }
 
-    function mapStops(stops: Stop[]) {
-        return stops.map((stop: Stop) => {
-            stop.id = stop.gtfsId;
-            return stop;
-        })
+    function mapBikeStations(bikeStations: BikeStation[]) {
+        return bikeStations.map((bikeStation: BikeStation) => bikeStation)
     }
 
     return (

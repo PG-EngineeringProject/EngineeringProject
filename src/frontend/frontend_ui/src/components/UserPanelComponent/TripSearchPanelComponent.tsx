@@ -1,6 +1,6 @@
 import "./TripSearchPanelComponent.css";
 
-function TripSearchPanelComponent({show}: { show: boolean }) {
+function TripSearchPanelComponent() {
     return (
         <>
             <div className="user-panel-search-container">

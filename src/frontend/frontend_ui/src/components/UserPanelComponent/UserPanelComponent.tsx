@@ -7,7 +7,6 @@ import type { BikeStation } from "../../models/BikeStation.ts";
 import { Views } from "../../utils/Views.ts";
 import {useState, createContext} from "react";
 import type {CurrentStop} from '../../models/CurrentStop.ts';
-
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 
 

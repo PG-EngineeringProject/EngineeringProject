@@ -33,7 +33,12 @@ function MarkersListPanelComponent({
                 stop.routes.some((route: Route) => route.mode === "TRAM"),
             ) as MarkerPlace[];
         } else {
-            return [...stops, ...bikeStations];
+            return [...stops.sort((a,b) => a.name.charCodeAt(0) - b.name.charCodeAt(0)),
+                ...bikeStations.sort((a,b) => {
+                    const numA = a.name.slice(3)
+                    const numB = b.name.slice(3)
+                    return Number(numA) - Number(numB)
+                }).sort((a,b) => a.name.charCodeAt(0) - b.name.charCodeAt(0))];
         }
     }, [bikeStations, filter, stops]);
 

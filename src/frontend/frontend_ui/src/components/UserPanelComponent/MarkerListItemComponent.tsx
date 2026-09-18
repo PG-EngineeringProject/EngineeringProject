@@ -10,7 +10,7 @@ export interface MarkerListComponentProps {
   switchView: Function;
 }
 
-function MarkerListItemComponent({marker}: MarkerListComponentProps) {
+function MarkerListItemComponent({marker, switchView}: MarkerListComponentProps) {
     const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
 
     if ('routes' in marker) {
@@ -56,11 +56,9 @@ function MarkerListItemComponent({marker}: MarkerListComponentProps) {
             <>
                 <div className={'marker-list-item'}
                      onClick={() =>{
-                setSelectedMarker(marker)}
+                setSelectedMarker(marker)
                 switchView("routes", null)
-                             }>
-                  
-                            
+                             }}>
                   <div className={"ellipse bike-background"}/>
                     <span className={'marker-title'}>{bikeStation.name}</span>
                     <div className={'vehicle-type'}>
