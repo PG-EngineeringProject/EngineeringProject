@@ -1,4 +1,4 @@
-.user-panel-routes-container{
+.user-panel-routes-container {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -15,7 +15,8 @@
     display: flex;
     justify-content: space-evenly;
 }
-.routes-container-item:nth-child(2){
+
+.routes-container-item:nth-child(2) {
     flex: 13;
     position: relative;
 }
@@ -40,7 +41,7 @@
     aspect-ratio: 5/1;
 }
 
-.routes-list-item:hover{
+.routes-list-item:hover {
     cursor: pointer;
     background-color: #4e4e4e;
     transition: 1s;
@@ -69,7 +70,7 @@
     text-align: center;
 }
 
-.return-button{
+.return-button {
     background-color: #3f3f3f;
     color: #fcfcfc;
     margin-left: 4px;
@@ -80,7 +81,7 @@
     align-self: center;
 }
 
-.return-button:hover{
+.return-button:hover {
     cursor: pointer;
     transition: 1s;
 }

@@ -7,8 +7,8 @@
     flex-wrap: wrap;
 }
 
-.filter-button{
-    background: #3f3f3fFF;
+.filter-button {
+    background: #3f3f3f;
     border-radius: 99999px;
     min-width: 90px;
     aspect-ratio: 2.85 / 1;
@@ -17,29 +17,30 @@
     transition: 0.7s;
 }
 
-.filter-button:hover{
+.filter-button:hover {
     outline: none;
     cursor: pointer;
     transition: 0.7s;
+    background-color: #4f4f4f;
 }
 
-.all:hover{
-    background-color: #9e0031;
-    transition: 0.1s;
-}
+/*.all:hover {*/
+/*    background-color: #9e0031;*/
+/*    transition: 0.1s;*/
+/*}*/
 
-.bus:hover {
-    background-color: #8e0045;
-    transition: 0.1s;
-}
+/*.bus:hover {*/
+/*    background-color: #8e0045;*/
+/*    transition: 0.1s;*/
+/*}*/
 
-.tram:hover{
-    background-color: #770058;
-    transition: 0.1s;
-}
+/*.tram:hover {*/
+/*    background-color: #770058;*/
+/*    transition: 0.1s;*/
+/*}*/
 
-.bike:hover{
-    background-color: #44001a;
-    border-color: 4px solid #7c0030;
-    transition: 0.1s;
-}
+/*.bike:hover {*/
+/*    background-color: #44001a;*/
+/*    border-color: 4px solid #7c0030;*/
+/*    transition: 0.1s;*/
+/*}*/

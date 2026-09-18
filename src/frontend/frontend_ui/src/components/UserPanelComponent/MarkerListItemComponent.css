@@ -1,15 +1,14 @@
 .marker-list-item {
-    margin: 4px;
     aspect-ratio: 10 / 1;
     background: #3f3f3f;
     border-radius: 9999px;
     display: flex;
     align-items: center;
-    margin-bottom: 15px;
+    margin: 4px 4px 15px;
     transition: 1s;
 }
 
-.marker-list-item:hover{
+.marker-list-item:hover {
     cursor: pointer;
     background-color: #575656;
     aspect-ratio: 8 /1;
@@ -18,7 +17,7 @@
 
 .ellipse {
     float: left;
-    background: #d6d800;
+    /*background: #d6d800;*/
     height: 40%;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
@@ -41,4 +40,38 @@
     margin-left: auto;
     margin-right: 10px;
     padding: 5px;
+}
+
+:root {
+    --bus-color: #ff0505;
+    --tram-color: #25efe7;
+    --bike-color: #eeea12;
+}
+
+.bus {
+    color: var(--bus-color);
+}
+
+.bus-background {
+    background: var(--bus-color);
+}
+
+.tram {
+    color: var(--tram-color);
+}
+
+.tram-background {
+    background: var(--tram-color);
+}
+
+.bike {
+    color: var(--bike-color);
+}
+
+.bike-background {
+    background: var(--bike-color);
+}
+
+.bus-tram-background {
+    background: linear-gradient(90deg, var(--bus-color) 0 50%, var(--tram-color) 50% 100%);
 }

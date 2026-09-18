@@ -1,6 +1,6 @@
 import "./MarkersListComponent.css";
 import MarkerListItemComponent from "./MarkerListItemComponent.tsx";
-import type { MarkerPlace } from "../../models/MarkerPlace.ts";
+import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 
 export interface MarkersListComponentProps {
   markers: MarkerPlace[];
@@ -26,9 +26,7 @@ function MarkersListComponent({
             );
           })}
         </div>
-      </div>
-    </div>
-  );
+    );
 }
 
 export default MarkersListComponent;
