@@ -5,6 +5,8 @@ import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {useState, useEffect} from "react";
 import "./HomeComponent.css";
+import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import {SelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
 
 async function fetchStops() {
     const res = await fetch("http://localhost:8080/api/stops");
@@ -21,6 +23,8 @@ async function fetchBikeStations() {
 }
 
 function HomeComponent() {
+    const [selectedMarker, setSelectedMarker] = useState<MarkerPlace | null>(null);
+
     const {
         data: stopsData,
         isLoading: stopsIsLoading,
@@ -43,12 +47,14 @@ function HomeComponent() {
 
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 480);
     const [panelActive, setPanelActive] = useState(true);
-    const stops = stopsData ?? []
-    const bikeStations = bikeStationsData ?? []
+    const stops: Stop[] = stopsData ?? [];
+    const bikeStations: BikeStation[] = bikeStationsData ?? [];
 
     useEffect(() => {
-        const handleResize = ()=>{
-            setIsMobile(window.innerWidth <= 480);
+        const handleResize = () => {
+            const windowState = window.innerWidth <= 480;
+            setIsMobile(windowState);
+            console.log(windowState ? "Mobile view" : "Desktop view");
         }
 
         window.addEventListener("resize", handleResize);
@@ -65,70 +71,76 @@ function HomeComponent() {
         console.log("Panel closed");
     }
 
+    function mapStops(stops: Stop[]) {
+        return stops.map((stop: Stop) => {
+            stop.id = stop.gtfsId;
+            return stop;
+        })
+    }
+
+    function mapBikeStations(bikeStations: BikeStation[]) {
+        return bikeStations.map((bikeStation: BikeStation) => {
+            bikeStation.id = bikeStation.stationId;
+            return bikeStation;
+        })
+    }
+
     return (
-        <div className="home-page">
-            {isMobile ? (
-                <>
-                    {!panelActive ? (
-                        <div className="home-page-mobile">
-                            <div onClick={() => showPanel(true)} className="panel-activation">
-                                Show Panel
+        <SelectedMarkerPlaceContext.Provider value={{selectedMarker, setSelectedMarker}}>
+            <div className="home-page">
+                {isMobile ? (
+                    <>
+                        {!panelActive ? (
+                            <div className="home-page-mobile">
+                                <div onClick={() => showPanel(true)} className="panel-activation">
+                                    Show Panel
+                                </div>
+                                <div className="home-page-mobile-item">
+                                    <MapComponent
+                                        stops={mapStops(stops)}
+                                        bikeStations={mapBikeStations(bikeStations)}
+                                    />
+                                </div>
                             </div>
-                            <div className="home-page-mobile-item">
-                                <MapComponent
-                                    stops={stops.map((stop: Stop) => stop)}
-                                    bikeStations={bikeStations.map(
-                                        (bikeStation: BikeStation) => bikeStation,
-                                    )}
-                                />
+                        ) : (
+                            <div>
+                                <div className="home-page-item">
+                                    <UserPanelComponent
+                                        isMobile={isMobile}
+                                        showPanel={showPanel}
+                                        stops={mapStops(stops)}
+                                        bikeStations={mapBikeStations(bikeStations)}
+                                    />
+                                </div>
+                                <div className="home-page-mobile-item">
+                                    <MapComponent
+                                        stops={mapStops(stops)}
+                                        bikeStations={mapBikeStations(bikeStations)}
+                                    />
+                                </div>
                             </div>
+                        )}
+                    </>
+                ) : (
+                    <>
+                        <div className="home-page-item">
+                            <UserPanelComponent
+                                isMobile={isMobile}
+                                showPanel={showPanel}
+                                stops={mapStops(stops)}
+                                bikeStations={mapBikeStations(bikeStations)}
+                            />
                         </div>
-                    ) : (
-                        <div>
-                            <div className="home-page-item">
-                                <UserPanelComponent
-                                    isMobile={isMobile}
-                                    showPanel={showPanel}
-                                    stops={stops.map((stop: Stop) => stop)}
-                                    bikeStations={bikeStations.map(
-                                        (bikeStation: BikeStation) => bikeStation,
-                                    )}
-                                />
-                            </div>
-                            <div className="home-page-mobile-item">
-                                <MapComponent
-                                    stops={stops.map((stop: Stop) => stop)}
-                                    bikeStations={bikeStations.map(
-                                        (bikeStation: BikeStation) => bikeStation,
-                                    )}
-                                />
-                            </div>
+                        <div className="home-page-item">
+                            <MapComponent
+                                stops={mapStops(stops)}
+                                bikeStations={mapBikeStations(bikeStations)}
+                            />
                         </div>
-                    )}
-                </>
-            ) : (
-                <>
-                    <div className="home-page-item">
-                        <UserPanelComponent
-                            isMobile={isMobile}
-                            showPanel={showPanel}
-                            stops={stops.map((stop: Stop) => stop)}
-                            bikeStations={bikeStations.map(
-                                (bikeStation: BikeStation) => bikeStation,
-                            )}
-                        />
-                    </div>
-                    <div className="home-page-item">
-                        <MapComponent
-                            stops={stops.map((stop: Stop) => stop)}
-                            bikeStations={bikeStations.map(
-                                (bikeStation: BikeStation) => bikeStation,
-                            )}
-                        />
-                    </div>
-                </>
-            )}
-        </div>
+                    </>
+                )}
+            </div>
+        </SelectedMarkerPlaceContext.Provider>
     );
 }
 

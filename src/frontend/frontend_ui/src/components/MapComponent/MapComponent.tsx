@@ -8,6 +8,7 @@ import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/Markers
 import type {BikeStation} from "../../models/BikeStation.ts";
 import StopComponent from "../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
 import BikeStationComponent from "../MarkerPlaceComponents/BikeStationComponent/BikeStationComponent.tsx";
+import MapHandler from "./MapHandler.tsx";
 
 const MAP_CONFIG = {
     DEFAULT_CENTER: [54.37181, 18.61661] as [number, number],
@@ -23,6 +24,8 @@ export interface MapComponentProps {
 }
 
 function MapComponent({stops, bikeStations}: MapComponentProps) {
+    console.log("MAP RENDER");
+
     return (
         <>
             <div style={{float: "right", width: "100%"}}>
@@ -38,6 +41,7 @@ function MapComponent({stops, bikeStations}: MapComponentProps) {
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
+                    <MapHandler/>
 
                     <MarkersClusterGroupComponent
                         markers={stops}
