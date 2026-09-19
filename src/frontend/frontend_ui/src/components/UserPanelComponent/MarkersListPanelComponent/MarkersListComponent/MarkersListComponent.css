@@ -2,7 +2,7 @@
     font-family: Lato, sans-serif;
     font-size: 1.2em;
     text-align: center;
-    color: #989898;
+    color: var(--primary-front-color);
     margin-bottom: 5px;
 }
 

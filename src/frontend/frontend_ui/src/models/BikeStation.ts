@@ -46,3 +46,7 @@ export interface BikeStation extends MarkerPlace {
     realtime: boolean
     rentalUri: RentalUris
 }
+
+export function isBikeStation(marker: MarkerPlace) {
+    return 'rentalNetwork' in marker;
+}

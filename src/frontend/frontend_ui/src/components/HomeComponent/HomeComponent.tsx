@@ -23,11 +23,11 @@ async function fetchBikeStations() {
 }
 
 function HomeComponent() {
-  const [selectedMarker, setSelectedMarker] = useState<MarkerPlace | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
-  const [panelActive, setPanelActive] = useState(false);
-  const [stops, setStops] = useState([]);
-  const [bikeStations, setBikeStations] = useState([]);
+    const [selectedMarker, setSelectedMarker] = useState<MarkerPlace | null>(null);
+    const [isMobile, setIsMobile] = useState(false);
+    const [panelActive, setPanelActive] = useState(false);
+    const [stops, setStops] = useState([]);
+    const [bikeStations, setBikeStations] = useState([]);
 
     const {
         data: stopsData,
@@ -56,11 +56,11 @@ function HomeComponent() {
             console.log(windowState ? "Mobile view" : "Desktop view");
         }
         if (stopsData && bikeStationsData) {
-          console.log("DATA FETCHED");
-          setStops(stopsData.map((stop : Stop) => stop));
-          setBikeStations(bikeStationsData.map((bikeStation : BikeStation) => bikeStation));
+            console.log("DATA FETCHED");
+            setStops(stopsData.map((stop: Stop) => stop));
+            setBikeStations(bikeStationsData.map((bikeStation: BikeStation) => bikeStation));
         }
-        
+
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
     }, [isMobile, stopsData, bikeStationsData]);
@@ -83,7 +83,10 @@ function HomeComponent() {
     }
 
     function mapBikeStations(bikeStations: BikeStation[]) {
-        return bikeStations.map((bikeStation: BikeStation) => bikeStation)
+        return bikeStations.map((bikeStation: BikeStation) => {
+            bikeStation.id = bikeStation.stationId;
+            return bikeStation;
+        })
     }
 
     return (
@@ -97,10 +100,7 @@ function HomeComponent() {
                                     Show Panel
                                 </div>
                                 <div className="home-page-mobile-item">
-                                    <MapComponent
-                                        stops={mapStops(stops)}
-                                        bikeStations={mapBikeStations(bikeStations)}
-                                    />
+                                    <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>
                                 </div>
                             </div>
                         ) : (
@@ -114,10 +114,7 @@ function HomeComponent() {
                                     />
                                 </div>
                                 <div className="home-page-mobile-item">
-                                    <MapComponent
-                                        stops={mapStops(stops)}
-                                        bikeStations={mapBikeStations(bikeStations)}
-                                    />
+                                    <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>
                                 </div>
                             </div>
                         )}
@@ -133,10 +130,7 @@ function HomeComponent() {
                             />
                         </div>
                         <div className="home-page-item">
-                            <MapComponent
-                                stops={mapStops(stops)}
-                                bikeStations={mapBikeStations(bikeStations)}
-                            />
+                            <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>
                         </div>
                     </>
                 )}

@@ -5,7 +5,7 @@
     width: 100%;
     min-height: 35px;
     aspect-ratio: 10 / 1;
-    background: #3f3f3f;
+    background: var(--primary-background-color);
     border-radius: 99999px;
     font-family: "Lato", sans-serif;
     margin-bottom: 10px;
@@ -16,7 +16,7 @@
     display: flex;
     align-items: center;
     min-width: 100%;
-    margin: 0px;
+    margin: 0;
 }
 
 .search-bar-input {
@@ -24,7 +24,7 @@
     box-sizing: border-box;
     border: none;
     font-size: 1.2em;
-    color: #a7a7a7;
+    color: var(--primary-front-color);
     width: 100%;
     flex: 1;
     padding-right: 20px;
@@ -35,11 +35,11 @@
 }
 
 #source-ellipse-icon {
-    background: #459822;
+    background: var(--source-input-ellipse-color);
 }
 
 #destination-ellipse-icon {
-    background: #983a22;
+    background: var(--destination-input-ellipse-color)
 }
 
 .search-ellipse {
@@ -55,16 +55,16 @@
     float: right;
     min-width: 40px;
     aspect-ratio: 1 / 1;
-    background: #3f3f3f;
+    background: var(--primary-background-color);
     border-radius: 12px;
     font-size: 1.5em;
-    color: #fff;
+    color: var(--primary-front-color);
     margin: 15px;
 }
 
 @media (max-width: 412px) {
     .button {
-        margin: 0px;
+        margin: 0;
     }
 }
 

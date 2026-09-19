@@ -5,12 +5,11 @@ import BikeStationPopup from "./BikeStationPopup.tsx";
 
 export interface BikeStationComponentProps {
     markerPlace: BikeStation;
-    markerFill: string;
-    markerBorder: string;
 }
 
-function BikeStationComponent({markerPlace, markerFill, markerBorder}: BikeStationComponentProps) {
+function BikeStationComponent({markerPlace}: BikeStationComponentProps) {
     const bikeStation = markerPlace;
+
     const markerRef = useRef<L.CircleMarker>(null);
 
     const eventHandlers = useMemo(
@@ -29,8 +28,8 @@ function BikeStationComponent({markerPlace, markerFill, markerBorder}: BikeStati
             center={[bikeStation.lat, bikeStation.lon]}
             radius={6}
             pathOptions={{
-                color: markerBorder,
-                fillColor: markerFill,
+                color: "white",
+                fillColor: "black",
                 fillOpacity: 1,
                 weight: 3
             }}>

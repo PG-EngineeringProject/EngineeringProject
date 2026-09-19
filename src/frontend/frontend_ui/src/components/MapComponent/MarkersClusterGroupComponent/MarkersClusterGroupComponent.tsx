@@ -4,20 +4,16 @@ import "leaflet.markercluster";
 import type {MarkerCluster} from "leaflet";
 import MarkerClusterGroup from "react-leaflet-markercluster";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
+import {isStop, type Stop} from "../../../models/Stop.ts";
+import StopComponent from "../../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
+import {type BikeStation, isBikeStation} from "../../../models/BikeStation.ts";
+import BikeStationComponent from "../../MarkerPlaceComponents/BikeStationComponent/BikeStationComponent.tsx";
 
-interface MarkersComponentProps<T extends MarkerPlace> {
-    markers: T[];
-    component: React.ComponentType<{ markerPlace: T, markerFill: string, markerBorder: string }>;
-    markerFill: string;
-    markerBorder: string;
+interface MarkersComponentProps {
+    markers: MarkerPlace[];
 }
 
-function MarkersClusterGroupComponent<T extends MarkerPlace>({
-                                                                 markers,
-                                                                 component: Component,
-                                                                 markerFill,
-                                                                 markerBorder
-                                                             }: MarkersComponentProps<T>) {
+function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
     const map = useMap();
 
     const createClusterCustomIcon = (cluster: MarkerCluster) => {
@@ -25,8 +21,8 @@ function MarkersClusterGroupComponent<T extends MarkerPlace>({
 
         return L.divIcon({
             html: `<div style="
-      background: ${markerFill};
-      color: ${markerBorder};
+      background: #888888;
+      color: #ffffff;
       border-radius: 50%;
       width: 32px;
       height: 32px;
@@ -35,7 +31,7 @@ function MarkersClusterGroupComponent<T extends MarkerPlace>({
       justify-content: center;
       font-weight: 700;
       font-size: 13px;
-      border: 2px solid ${markerBorder};
+      border: 2px solid #000000;
     ">${count}</div>`,
             className: "custom-cluster-icon",
             iconSize: L.point(32, 32, true)
@@ -51,9 +47,13 @@ function MarkersClusterGroupComponent<T extends MarkerPlace>({
                 showCoverageOnHover={false}
                 chunkedLoading={true}
             >
-                {markers.map((marker) => (
-                    <Component markerPlace={marker} markerBorder={markerBorder} markerFill={markerFill}/>
-                ))}
+                {markers.map((marker) =>
+                    isStop(marker) ? (
+                        <StopComponent markerPlace={marker as Stop} />
+                    ) : isBikeStation(marker) ? (
+                        <BikeStationComponent markerPlace={marker as BikeStation} />
+                    ) : null
+                )}
             </MarkerClusterGroup></>
     );
 }

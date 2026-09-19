@@ -5,3 +5,17 @@
 body {
     margin: 0;
 }
+
+:root {
+    --bus-color: #ff0505;
+    --tram-color: #25efe7;
+    --bike-color: #eeea12;
+
+    --source-input-ellipse-color: #459822;
+    --destination-input-ellipse-color: #983a22;
+
+    --primary-front-color: #a7a7a7;
+    --primary-background-color: #3f3f3f;
+    --primary-background-hover-color: #565656;
+    --icon-background-color: #676767;
+}

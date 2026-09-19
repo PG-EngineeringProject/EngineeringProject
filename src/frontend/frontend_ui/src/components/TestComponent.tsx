@@ -1,6 +1,6 @@
-import AppHeader from "../components/UserPanelComponent/AppHeader.tsx";
-import TripSearchPanelComponent from "../components/UserPanelComponent/TripSearchPanelComponent.tsx";
-import MarkersListPanelComponent from "./UserPanelComponent/MarkersListPanelComponent.tsx";
+import AppHeader from "./UserPanelComponent/HeaderComponent/AppHeader.tsx";
+import TripSearchPanelComponent from "./UserPanelComponent/TripSearchComponent/TripSearchPanelComponent.tsx";
+import MarkersListPanelComponent from "./UserPanelComponent/MarkersListPanelComponent/MarkersListPanelComponent.tsx";
 import "./TestComponent.css";
 
 import {useState} from "react";

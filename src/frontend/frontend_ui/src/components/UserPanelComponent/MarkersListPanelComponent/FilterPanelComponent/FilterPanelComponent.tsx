@@ -1,5 +1,5 @@
 import "./FilterPanelComponent.css";
-import {MarkerFilter} from "../../utils/MarkerFilter.ts";
+import {MarkerFilter} from "../../../../utils/MarkerFilter.ts";
 
 export interface FilterPanelComponentProps {
     setFilter: React.Dispatch<React.SetStateAction<MarkerFilter>>;

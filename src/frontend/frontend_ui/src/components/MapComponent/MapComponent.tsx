@@ -2,13 +2,10 @@ import "react-leaflet-cluster/dist/assets/MarkerCluster.css";
 import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css";
 import "leaflet/dist/leaflet.css";
 import {MapContainer, TileLayer} from "react-leaflet";
-import type {Stop} from "../../models/Stop.ts";
 
 import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/MarkersClusterGroupComponent.tsx";
-import type {BikeStation} from "../../models/BikeStation.ts";
-import StopComponent from "../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
-import BikeStationComponent from "../MarkerPlaceComponents/BikeStationComponent/BikeStationComponent.tsx";
 import MapHandler from "./MapHandler.tsx";
+import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 
 const MAP_CONFIG = {
     DEFAULT_CENTER: [54.37181, 18.61661] as [number, number],
@@ -19,11 +16,10 @@ const MAP_CONFIG = {
 } as const;
 
 export interface MapComponentProps {
-  stops: Stop[];
-  bikeStations: BikeStation[];
+    markers: MarkerPlace[];
 }
 
-function MapComponent({stops, bikeStations}: MapComponentProps) {
+function MapComponent({markers}: MapComponentProps) {
     console.log("MAP RENDER");
 
     return (
@@ -43,23 +39,13 @@ function MapComponent({stops, bikeStations}: MapComponentProps) {
                     />
                     <MapHandler/>
 
-          <MarkersClusterGroupComponent
-            markers={stops}
-            component={StopComponent}
-            markerFill={"white"}
-            markerBorder={"black"}
-          />
-
-          <MarkersClusterGroupComponent
-            markers={bikeStations}
-            component={BikeStationComponent}
-            markerFill={"black"}
-            markerBorder={"white"}
-          />
-        </MapContainer>
-      </div>
-    </>
-  );
+                    <MarkersClusterGroupComponent
+                        markers={markers}
+                    />
+                </MapContainer>
+            </div>
+        </>
+    );
 }
 
 export default MapComponent;
