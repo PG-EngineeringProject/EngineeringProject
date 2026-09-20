@@ -21,8 +21,8 @@ function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
 
         return L.divIcon({
             html: `<div style="
-      background: #888888;
-      color: #ffffff;
+      background: white;
+      color: black;
       border-radius: 50%;
       width: 32px;
       height: 32px;
@@ -31,7 +31,7 @@ function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
       justify-content: center;
       font-weight: 700;
       font-size: 13px;
-      border: 2px solid #000000;
+      border: 2px solid black;
     ">${count}</div>`,
             className: "custom-cluster-icon",
             iconSize: L.point(32, 32, true)

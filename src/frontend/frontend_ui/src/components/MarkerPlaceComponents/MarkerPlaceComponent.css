@@ -1,0 +1,16 @@
+.bus-marker{
+    fill: var(--bus-color);
+    stroke: var(--bus-color-background);
+    stroke-width: 1.5;
+}
+
+.tram-marker{
+    fill: var(--tram-color);
+    stroke: var(--tram-color-background);
+    stroke-width: 1.5;
+}
+.bike-marker{
+    stroke: var(--bike-color-background);
+    fill: var(--bike-color);
+    stroke-width: 1.5;
+}

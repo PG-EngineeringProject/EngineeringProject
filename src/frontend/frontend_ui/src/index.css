@@ -5,11 +5,14 @@
 body {
     margin: 0;
 }
-
 :root {
     --bus-color: #ff0505;
+    --bus-color-background: #880000;
     --tram-color: #25efe7;
-    --bike-color: #eeea12;
+    --tram-color-background: #007870;
+    --bus-tram-color: linear-gradient(90deg, var(--bus-color) 0 50%, var(--tram-color) 50% 100%);
+    --bike-color: #f600ff;
+    --bike-color-background: #a000aa;
 
     --source-input-ellipse-color: #459822;
     --destination-input-ellipse-color: #983a22;
@@ -19,3 +22,4 @@ body {
     --primary-background-hover-color: #565656;
     --icon-background-color: #676767;
 }
+

@@ -48,5 +48,42 @@
     flex: 7;
 }
 
+.ellipse {
+    float: left;
+    height: 40%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.bus {
+    color: var(--bus-color);
+}
+
+.bus-background {
+    background: var(--bus-color);
+}
+
+.tram {
+    color: var(--tram-color);
+}
+
+.tram-background {
+    background: var(--tram-color);
+}
+
+.bike {
+    color: var(--bike-color);
+}
+
+.bike-background {
+    background: var(--bike-color);
+}
+
+.bus-tram-background {
+    background: var(--bus-tram-color);
+}
+
 
 

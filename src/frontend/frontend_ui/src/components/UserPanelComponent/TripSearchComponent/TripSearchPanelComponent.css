@@ -53,11 +53,13 @@
 
 .button {
     float: right;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-width: 40px;
     aspect-ratio: 1 / 1;
     background: var(--primary-background-color);
     border-radius: 12px;
-    font-size: 1.5em;
     color: var(--primary-front-color);
     margin: 15px;
 }

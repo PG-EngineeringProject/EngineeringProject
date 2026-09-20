@@ -1,4 +1,5 @@
 import "./TripSearchPanelComponent.css";
+import {ArrowDownUp} from "lucide-react";
 
 function TripSearchPanelComponent() {
     return (
@@ -33,9 +34,10 @@ function TripSearchPanelComponent() {
                         display: "flex",
                         justifyContent: "center",
                         alignItems: "center",
-                    }}
-                >
-                    <button className={"button"}>⇅</button>
+                    }}>
+                    <button className={"button"}>
+                        <ArrowDownUp/>
+                    </button>
                 </div>
             </div>
         </>

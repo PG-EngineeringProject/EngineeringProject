@@ -11,13 +11,13 @@ import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
 export interface MarkersListPanelComponentProps {
     stops: Stop[];
     bikeStations: BikeStation[];
-    switchView: Function;
+    // switchView: Function;
 }
 
 function MarkersListPanelComponent({
                                        stops,
                                        bikeStations,
-                                       switchView,
+                                       // switchView,
                                    }: MarkersListPanelComponentProps) {
     const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
 
@@ -48,7 +48,9 @@ function MarkersListPanelComponent({
                 <FilterPanelComponent setFilter={setFilter}/>
             </div>
             <div className="markers-list-item">
-                <MarkersListComponent markers={markers} switchView={switchView}/>
+                <MarkersListComponent markers={markers}
+                                      // switchView={switchView}
+                />
             </div>
         </div>
     );

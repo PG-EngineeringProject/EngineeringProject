@@ -1,18 +1,21 @@
-import type {Stop} from "../../../models/Stop.ts";
-import {CircleMarker} from "react-leaflet";
+import "../MarkerPlaceComponent.css";
+import {isBusStop, isTramStop, type Stop} from "../../../models/Stop.ts";
+import {Marker} from "react-leaflet";
 import {useEffect, useMemo, useRef} from "react";
 import type {Route} from "../../../models/Route.ts";
 import StopPopup from "./StopPopup.tsx";
 import {useSelectedMarkerPlaceContext} from "../../../contexts/SelectedMarkerPlaceContext.ts";
 import L from "leaflet";
+import {renderToStaticMarkup} from "react-dom/server";
+import {BusFront, TramFront} from "lucide-react";
 
 export interface StopComponentProps {
     markerPlace: Stop;
 }
 
 function StopComponent({markerPlace}: StopComponentProps) {
-    const [selectedMarker, ] = useSelectedMarkerPlaceContext();
-    const markerRef = useRef<L.CircleMarker>(null);
+    const [selectedMarker,] = useSelectedMarkerPlaceContext();
+    const markerRef = useRef<L.Marker>(null);
 
     const sortedRoutes = useMemo(() => {
         return [...markerPlace.routes].sort((a: Route, b: Route) => {
@@ -28,12 +31,46 @@ function StopComponent({markerPlace}: StopComponentProps) {
         });
     }, [markerPlace.routes]);
 
+    const getCustomIcon = (marker: Stop, size: number) => {
+
+        const iconMarkup = renderToStaticMarkup(
+            <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
+                {isBusStop(marker) && <BusFront className="bus-marker" size={size}/>}
+                {isTramStop(marker) && <TramFront className="tram-marker" size={size}/>}
+            </div>
+        );
+
+        const isBothTypeStop = isBusStop(marker) && isTramStop(marker);
+
+        const width = isBothTypeStop ? 2 * size : size;
+
+        const iconSize: [number, number] = [width, size];
+        const iconAnchor: [number, number] = [width / 2, size];
+        const popupAnchor: [number, number] = [0, -size];
+
+        return L.divIcon({
+            html: iconMarkup,
+            className: 'custom-leaflet-icon',
+            iconSize: iconSize,
+            iconAnchor: iconAnchor,
+            popupAnchor: popupAnchor
+        });
+    }
+
     const stop: Stop = useMemo(() => ({
         ...markerPlace,
         routes: sortedRoutes
     }), [markerPlace, sortedRoutes]);
 
+    const handleMarkerFocus = () => {
+        if (markerRef.current) {
+            console.log("Setting focus icon");
+            markerRef.current.setIcon(getCustomIcon(stop, 60));
+        }
+    }
+
     const handleOpenPopup = () => {
+        console.log("Opening popup...");
         if (markerRef.current) {
             markerRef.current.openPopup();
         }
@@ -41,38 +78,35 @@ function StopComponent({markerPlace}: StopComponentProps) {
 
     useEffect(() => {
         if (selectedMarker && selectedMarker.id === markerPlace.id) {
-            console.log("Opening popup...");
-            const timer = setTimeout(() => {
-                handleOpenPopup();
-            }, 1000);
+            handleMarkerFocus();
 
-            return () => clearTimeout(timer);
+            // const timer = setTimeout(() => {
+            //     handleOpenPopup();
+            // }, 1000);
+            //
+            // return () => clearTimeout(timer);
         }
     }, [selectedMarker, markerPlace.id]);
 
     const eventHandlers = useMemo(
         () => ({
             mouseover() {
-                handleOpenPopup();
+                if (markerRef.current){
+                    markerRef.current.openPopup();
+                }
             }
         }),
         []
     );
 
     return (
-        <CircleMarker
+        <Marker
             ref={markerRef}
             eventHandlers={eventHandlers}
-            center={[stop.lat, stop.lon]}
-            radius={6}
-            pathOptions={{
-                color: "black",
-                fillColor: "white",
-                fillOpacity: 1,
-                weight: 3
-            }}>
+            icon={getCustomIcon(stop, 36)}
+            position={[stop.lat, stop.lon]}>
             <StopPopup stop={stop}/>
-        </CircleMarker>
+        </Marker>
     );
 }
 
