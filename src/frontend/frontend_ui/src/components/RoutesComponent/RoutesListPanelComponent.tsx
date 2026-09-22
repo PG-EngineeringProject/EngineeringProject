@@ -10,20 +10,21 @@ import {Views} from "../../utils/Views.ts";
 
 async function fetchDepartures(currStop : CurrentStop | null) : Promise<Departure[]> {
     if (currStop === null) throw new Error("currStop is null");
-    const response = await axios.get<Departure[]>(`http://localhost:8083/api/stops/${currStop.id}/upcoming-departures`, {
+    const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${currStop.id}/upcoming-departures`, {
         params: {
             numberOfDepartures: 10
         }
     });
     if(response.status === 204) return [];
     if(response.status !== 200) throw new Error(`Fetching departures for ${currStop.id} failed`);
+    console.log("FETCH")
     return response.data;
 }
 
 function RoutesListPanelComponent({ switchView, currStop }: {switchView : Function, currStop : CurrentStop | null}) {
     const [departures, setDepartures] = useState<Departure[]>([]);
     const view = useContext(ViewContext);
-
+    const [active, setActive] = useState<boolean>(false);
     const {
       data: departuresData,
       isLoading: departuresIsLoading,
@@ -32,13 +33,16 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
     } = useQuery({
       queryKey: ["departures"],
       queryFn: () => fetchDepartures(currStop),
-        refetchInterval: 20000 //TODO RECONSIDER TIME INTERVAL
+        refetchInterval: 20000, //TODO RECONSIDER TIME INTERVAL,
+        enabled: active
     });
 
     useEffect(() => {
         if(departuresData){
             setDepartures(() => [...departuresData]);
+            setActive(false);
         }else{
+            setActive(true);
             console.log("Departures not present yet...");
         }
     }, [departuresData, currStop]);

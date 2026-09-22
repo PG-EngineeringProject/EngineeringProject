@@ -13,7 +13,8 @@ commands = {
 }
 
 def build_image(args : str):
-    command = commands.get(args.build)
+    option = args.build if args.build != None else "all"
+    command = commands.get(option)
     #Building images
     process = subprocess.Popen(command, shell=True)
     process.wait()

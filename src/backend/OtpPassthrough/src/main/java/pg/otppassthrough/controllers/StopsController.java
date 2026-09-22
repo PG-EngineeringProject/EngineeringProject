@@ -1,14 +1,16 @@
-package pg.otppassthrough.controller;
+package pg.otppassthrough.controllers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.graphql.client.HttpGraphQlClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pg.otppassthrough.dto.otp.Stop;
+import pg.otppassthrough.dto.otp.StopDepartures.PaginatedStops;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesForPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesWithoutPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopExtractedDepartures;
-import pg.otppassthrough.service.DeparturesService;
+import pg.otppassthrough.exceptions.DeparturesEmptyException;
+import pg.otppassthrough.services.DeparturesService;
 
 import java.util.Collection;
 import java.util.Map;
@@ -47,6 +49,7 @@ public class StopsController {
         }
     }
 
+
     @GetMapping("{id}")
     public ResponseEntity<Stop> getStopById(@PathVariable String id) {
         try {
@@ -81,7 +84,10 @@ public class StopsController {
                     .block();
             var result = departuresService.getExtractedDepartures(stopDepartures);
             return ResponseEntity.ok(result);
-        } catch (Exception e) {
+        }catch(DeparturesEmptyException e){
+            return ResponseEntity.noContent().build();
+        }
+        catch (Exception e) {
             log.error("Error fetching stop upcoming departures by id: {}", id, e);
             return ResponseEntity.notFound().build();
         }
