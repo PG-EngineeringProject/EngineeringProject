@@ -1,5 +1,5 @@
 .results-counter {
-    font-family: Lato, sans-serif;
+    font: var(--main-font);
     font-size: 1.2em;
     text-align: center;
     color: var(--primary-front-color);

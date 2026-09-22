@@ -1,4 +1,4 @@
-package pg.otppassthrough.controller;
+package pg.otppassthrough.controllers;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -8,10 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pg.otppassthrough.dto.otp.Agency;
-import reactor.core.publisher.Mono;
 
 import java.util.Collection;
-import java.util.List;
 
 @RequestMapping("/api/agencies")
 @RestController

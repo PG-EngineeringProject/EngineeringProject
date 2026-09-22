@@ -1,30 +1,42 @@
-package pg.otppassthrough.controller;
-
+package pg.otppassthrough.controllers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.graphql.client.HttpGraphQlClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pg.otppassthrough.dto.otp.Stop;
+import pg.otppassthrough.dto.otp.StopDepartures.PaginatedStops;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesForPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesWithoutPattern;
+import pg.otppassthrough.dto.otp.StopDepartures.StopExtractedDepartures;
+import pg.otppassthrough.exceptions.DeparturesEmptyException;
+import pg.otppassthrough.services.DeparturesService;
 
 import java.util.Collection;
 import java.util.Map;
+import java.util.List;
 
 @RequestMapping("/api/stops")
 @RestController
 public class StopsController {
+    private final DeparturesService departuresService;
     private final HttpGraphQlClient graphQlClient;
     private static final Logger log = LoggerFactory.getLogger(StopsController.class);
 
-    public StopsController(HttpGraphQlClient graphQlClient) {
+    public StopsController(HttpGraphQlClient graphQlClient, DeparturesService departuresService)
+    {
+        this.departuresService = departuresService;
         this.graphQlClient = graphQlClient;
     }
 
     @GetMapping
     public ResponseEntity<Collection<Stop>> getStops() {
         try {
+            List<Stop> departures = graphQlClient
+                    .documentName("stops")
+                    .retrieve("stops")
+                    .toEntityList(Stop.class)
+                    .block();
             return ResponseEntity.ok(
                     graphQlClient
                             .documentName("stops")
@@ -36,6 +48,7 @@ public class StopsController {
             return ResponseEntity.notFound().build();
         }
     }
+
 
     @GetMapping("{id}")
     public ResponseEntity<Stop> getStopById(@PathVariable String id) {
@@ -54,7 +67,7 @@ public class StopsController {
     }
 
     @GetMapping("{id}/upcoming-departures")
-    public ResponseEntity<StopDeparturesWithoutPattern> getStopUpcomingDeparturesById(
+    public ResponseEntity<List<StopExtractedDepartures>> getStopUpcomingDeparturesById(
             @PathVariable String id,
             @RequestParam(required = false) Integer numberOfDepartures
     ) {
@@ -63,15 +76,18 @@ public class StopsController {
                     "stopId", id,
                     "numberOfDepartures", numberOfDepartures == null ? 5 : numberOfDepartures
             );
-
-            return ResponseEntity.ok(
-                    graphQlClient
-                            .documentName("upcoming_departures_by_stop_id")
-                            .variables(variables)
-                            .retrieve("stop")
-                            .toEntity(StopDeparturesWithoutPattern.class)
-                            .block());
-        } catch (Exception e) {
+            var stopDepartures = graphQlClient
+                    .documentName("upcoming_departures_by_stop_id")
+                    .variables(variables)
+                    .retrieve("stop")
+                    .toEntity(StopDeparturesWithoutPattern.class)
+                    .block();
+            var result = departuresService.getExtractedDepartures(stopDepartures);
+            return ResponseEntity.ok(result);
+        }catch(DeparturesEmptyException e){
+            return ResponseEntity.noContent().build();
+        }
+        catch (Exception e) {
             log.error("Error fetching stop upcoming departures by id: {}", id, e);
             return ResponseEntity.notFound().build();
         }

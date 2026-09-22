@@ -1,4 +1,4 @@
-package pg.otppassthrough.controller;
+package pg.otppassthrough.controllers;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,12 +40,12 @@ public class BikesController {
     @GetMapping("/stations")
     public ResponseEntity<Collection<VehicleRentalStation>> getBikesStations() {
         try {
-            return ResponseEntity.ok(
-                    graphQlClient
+             var result =        graphQlClient
                             .documentName("bike_stations")
                             .retrieve("vehicleRentalStations")
                             .toEntityList(VehicleRentalStation.class)
-                            .block());
+                            .block();
+             return ResponseEntity.ok(result);
         } catch (Exception e) {
             log.error("Error fetching bike stations", e);
             return ResponseEntity.notFound().build();

@@ -10,5 +10,4 @@ public record Stop(
         float lat,
         float lon,
         List<Route> routes
-) {
-}
+) {}

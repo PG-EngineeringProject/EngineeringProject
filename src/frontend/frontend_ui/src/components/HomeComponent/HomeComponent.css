@@ -1,7 +1,16 @@
+:root{
+    --main-font-family: Arial, Helvetica, sans-serif;
+    --main-font-color: #a7a7a7;
+    --main-bg-color: #1f1f1f;
+    --main-bg-hover-color: #4e4e4e;
+    --main-element-bg-color: #3f3f3f;
+}
+
 .home-page {
+    font-family: var(--main-font-family);
     box-sizing: border-box;
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: row;
     overflow: hidden;
@@ -48,7 +57,7 @@
     }
 
     .panel-activation {
-        background-color: #1f1f1f;
+        background-color: var(--main-bg-color);
         color: white;
         text-align: center;
         padding: 15px;

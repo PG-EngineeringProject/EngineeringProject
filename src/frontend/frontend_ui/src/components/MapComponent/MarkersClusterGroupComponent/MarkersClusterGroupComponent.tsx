@@ -8,6 +8,7 @@ import {isStop, type Stop} from "../../../models/Stop.ts";
 import StopComponent from "../../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
 import {type BikeStation, isBikeStation} from "../../../models/BikeStation.ts";
 import BikeStationComponent from "../../MarkerPlaceComponents/BikeStationComponent/BikeStationComponent.tsx";
+import {useMemo} from "react";
 
 interface MarkersComponentProps {
     markers: MarkerPlace[];
@@ -15,7 +16,15 @@ interface MarkersComponentProps {
 
 function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
     const map = useMap();
-
+    const markersList = useMemo(() => {
+        return markers.map((marker) =>
+            isStop(marker) ? (
+                <StopComponent markerPlace={marker as Stop} />
+            ) : isBikeStation(marker) ? (
+                <BikeStationComponent markerPlace={marker as BikeStation} />
+            ) : null
+        )
+    },[markers]);
     const createClusterCustomIcon = (cluster: MarkerCluster) => {
         const count = cluster.getChildCount();
 
@@ -47,13 +56,7 @@ function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
                 showCoverageOnHover={false}
                 chunkedLoading={true}
             >
-                {markers.map((marker) =>
-                    isStop(marker) ? (
-                        <StopComponent markerPlace={marker as Stop} />
-                    ) : isBikeStation(marker) ? (
-                        <BikeStationComponent markerPlace={marker as BikeStation} />
-                    ) : null
-                )}
+            {markersList}
             </MarkerClusterGroup></>
     );
 }

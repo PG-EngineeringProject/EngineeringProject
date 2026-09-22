@@ -50,6 +50,7 @@ function HomeComponent() {
     });
 
     useEffect(() => {
+        console.log("USE EFFECT")
         const handleResize = () => {
             const windowState = window.innerWidth <= 480;
             setIsMobile(windowState);
