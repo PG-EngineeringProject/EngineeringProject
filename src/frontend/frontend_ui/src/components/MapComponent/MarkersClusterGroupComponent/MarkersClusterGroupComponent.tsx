@@ -16,15 +16,17 @@ interface MarkersComponentProps {
 
 function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
     const map = useMap();
+
     const markersList = useMemo(() => {
-        return markers.map((marker) =>
+        return markers.map((marker: MarkerPlace) =>
             isStop(marker) ? (
-                <StopComponent markerPlace={marker as Stop} />
+                <StopComponent markerPlace={marker as Stop}/>
             ) : isBikeStation(marker) ? (
-                <BikeStationComponent markerPlace={marker as BikeStation} />
+                <BikeStationComponent markerPlace={marker as BikeStation}/>
             ) : null
         )
-    },[markers]);
+    }, [markers]);
+
     const createClusterCustomIcon = (cluster: MarkerCluster) => {
         const count = cluster.getChildCount();
 
@@ -56,7 +58,7 @@ function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
                 showCoverageOnHover={false}
                 chunkedLoading={true}
             >
-            {markersList}
+                {markersList}
             </MarkerClusterGroup></>
     );
 }

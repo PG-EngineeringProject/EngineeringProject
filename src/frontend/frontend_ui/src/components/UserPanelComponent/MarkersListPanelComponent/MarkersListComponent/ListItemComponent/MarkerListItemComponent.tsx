@@ -4,16 +4,17 @@ import {isBusStop, isStop, isTramStop, type Stop} from "../../../../../models/St
 import {Bike, BusFront, TramFront} from "lucide-react";
 import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
 import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation.ts";
+import {useViewContext} from "../../../../../contexts/ViewContext.ts";
+import {Views} from "../../../../../utils/Views.ts";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
-    switchView: Function;
 }
 
 function MarkerListItemComponent({
                                      marker,
-                                     switchView
                                  }: MarkerListComponentProps) {
+    const [,setView]= useViewContext();
     const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
 
     if (isStop(marker)) {
@@ -28,7 +29,7 @@ function MarkerListItemComponent({
                     className={'marker-list-item'}
                     onClick={() => {
                         setSelectedMarker(marker)
-                        switchView("routes", {id: stop.gtfsId, name:stop.name})
+                        setView(Views.ROUTES)
                     }
                     }>
                     <>
@@ -60,7 +61,7 @@ function MarkerListItemComponent({
                 <div className={'marker-list-item'}
                      onClick={() => {
                          setSelectedMarker(marker)
-                         switchView("routes", null)
+                         setView(Views.ROUTES)
                      }}>
                     <div className={"ellipse bike-background"}/>
                     <span className={'marker-title'}>{bikeStation.name}</span>

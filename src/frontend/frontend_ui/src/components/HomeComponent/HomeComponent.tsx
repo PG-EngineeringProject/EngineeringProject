@@ -24,6 +24,7 @@ async function fetchBikeStations() {
 
 function HomeComponent() {
     const [selectedMarker, setSelectedMarker] = useState<MarkerPlace | null>(null);
+
     const [isMobile, setIsMobile] = useState(false);
     const [panelActive, setPanelActive] = useState(false);
     const [stops, setStops] = useState([]);

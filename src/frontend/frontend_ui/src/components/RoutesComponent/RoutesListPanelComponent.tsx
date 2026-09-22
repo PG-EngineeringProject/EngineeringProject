@@ -1,30 +1,32 @@
 import "./RoutesListPanelComponent.css";
 import { useQuery } from "@tanstack/react-query";
 import type {Departure} from "../../models/Departure.ts";
-import {useState, useEffect, useContext} from 'react';
-import type {CurrentStop} from "../../models/CurrentStop.ts";
+import {useState, useEffect} from 'react';
 
 import axios from 'axios';
-import {ViewContext} from "../UserPanelComponent/UserPanelComponent.tsx";
 import {Views} from "../../utils/Views.ts";
+import {useViewContext} from "../../contexts/ViewContext.ts";
+import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
 
-async function fetchDepartures(currStop : CurrentStop | null) : Promise<Departure[]> {
-    if (currStop === null) throw new Error("currStop is null");
-    const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${currStop.id}/upcoming-departures`, {
+async function fetchDepartures(selectedMarkerId: string | undefined) : Promise<Departure[]> {
+    if (!selectedMarkerId) throw new Error("currStop is null");
+    const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`, {
         params: {
             numberOfDepartures: 10
         }
     });
     if(response.status === 204) return [];
-    if(response.status !== 200) throw new Error(`Fetching departures for ${currStop.id} failed`);
+    if(response.status !== 200) throw new Error(`Fetching departures for ${selectedMarkerId} failed`);
     console.log("FETCH")
     return response.data;
 }
 
-function RoutesListPanelComponent({ switchView, currStop }: {switchView : Function, currStop : CurrentStop | null}) {
+function RoutesListPanelComponent() {
+    const [view, setView] = useViewContext();
+    const [selectedMarker, setSelectedMarker] = useSelectedMarkerPlaceContext();
     const [departures, setDepartures] = useState<Departure[]>([]);
-    const view = useContext(ViewContext);
     const [active, setActive] = useState<boolean>(false);
+
     const {
       data: departuresData,
       isLoading: departuresIsLoading,
@@ -32,7 +34,7 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
       error: departuresError,
     } = useQuery({
       queryKey: ["departures"],
-      queryFn: () => fetchDepartures(currStop),
+      queryFn: () => fetchDepartures(selectedMarker?.id),
         refetchInterval: 20000, //TODO RECONSIDER TIME INTERVAL,
         enabled: active
     });
@@ -45,9 +47,9 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
             setActive(true);
             console.log("Departures not present yet...");
         }
-    }, [departuresData, currStop]);
+    }, [departuresData, selectedMarker]);
 
-    if (departuresIsLoading || currStop === null) return <p>Loading...</p>;
+    if (departuresIsLoading || selectedMarker?.id === null) return <p>Loading...</p>;
     if (departuresIsError) return <p>{"Error message: " + departuresError.message}</p>;
 
 
@@ -56,11 +58,14 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
         style={view === Views.MARKERS ? {display:"none"} :{}}
         className="user-panel-routes-container">
       <div className="routes-container-item">
-        <button onClick={() => switchView("markers", null)} className="return-button">
+        <button onClick={() =>{
+            setView(Views.MARKERS);
+            setSelectedMarker(null);}
+        } className="return-button">
           ⭠
         </button>
           <div className="stop-name">
-              <p>{currStop.name}</p>
+              <p>{selectedMarker?.name}</p>
           </div>
         <button className="schedule-button">Rozkład</button>
       </div>

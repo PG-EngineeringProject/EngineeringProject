@@ -7,12 +7,10 @@ import type {MarkerPlace} from "../../../../models/MarkerPlace.ts";
 
 export interface MarkersListComponentProps {
     markers: MarkerPlace[];
-    switchView: Function;
 }
 
 function MarkersListComponent({
                                   markers,
-                                  switchView,
                               }: MarkersListComponentProps) {
 
     const [markersCount, setMarkersCount] = useState(1);
@@ -35,7 +33,6 @@ function MarkersListComponent({
                         .map((marker: MarkerPlace) => {
                             return (
                                 <MarkerListItemComponent
-                                    switchView={switchView}
                                     marker={marker}
                                 />
                             );
