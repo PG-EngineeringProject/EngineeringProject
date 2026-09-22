@@ -8,11 +8,11 @@
 }
 
 .filter-button {
-    background: #3f3f3f;
+    background: var(--main-element-bg-color);
     border-radius: 99999px;
     min-width: 90px;
     aspect-ratio: 2.85 / 1;
-    color: #a7a7a7;
+    color: var(--main-font-color);
     font-size: 1em;
     transition: 0.7s;
 }
@@ -21,7 +21,7 @@
     outline: none;
     cursor: pointer;
     transition: 0.7s;
-    background-color: #4f4f4f;
+    background-color: var(--main-bg-hover-color);
 }
 
 /*.all:hover {*/

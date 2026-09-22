@@ -50,6 +50,7 @@ function HomeComponent() {
     });
 
     useEffect(() => {
+        console.log("USE EFFECT")
         const handleResize = () => {
             const windowState = window.innerWidth <= 480;
             setIsMobile(windowState);
@@ -75,16 +76,17 @@ function HomeComponent() {
         console.log("Panel closed");
     }
 
-    function mapStops(stops: Stop[]) {
-        return stops.map((stop: Stop) => {
-            stop.id = stop.gtfsId;
-            return stop;
-        })
-    }
+    // function mapStops(stops: Stop[]) {
+    //     return stops.map((stop: Stop) => {
+    //         stop.id = stop.gtfsId;
+    //         return stop;
+    //     })
+    // }
+    //
+    // function mapBikeStations(bikeStations: BikeStation[]) {
+    //     return bikeStations.map((bikeStation: BikeStation) => bikeStation)
+    // }
 
-    function mapBikeStations(bikeStations: BikeStation[]) {
-        return bikeStations.map((bikeStation: BikeStation) => bikeStation)
-    }
 
     return (
         <SelectedMarkerPlaceContext.Provider value={{selectedMarker, setSelectedMarker}}>
@@ -98,8 +100,8 @@ function HomeComponent() {
                                 </div>
                                 <div className="home-page-mobile-item">
                                     <MapComponent
-                                        stops={mapStops(stops)}
-                                        bikeStations={mapBikeStations(bikeStations)}
+                                        stops={stops}
+                                        bikeStations={bikeStations}
                                     />
                                 </div>
                             </div>
@@ -109,14 +111,14 @@ function HomeComponent() {
                                     <UserPanelComponent
                                         isMobile={isMobile}
                                         showPanel={showPanel}
-                                        stops={mapStops(stops)}
-                                        bikeStations={mapBikeStations(bikeStations)}
+                                        stops={stops}
+                                        bikeStations={bikeStations}
                                     />
                                 </div>
                                 <div className="home-page-mobile-item">
                                     <MapComponent
-                                        stops={mapStops(stops)}
-                                        bikeStations={mapBikeStations(bikeStations)}
+                                        stops={stops}
+                                        bikeStations={bikeStations}
                                     />
                                 </div>
                             </div>
@@ -128,14 +130,14 @@ function HomeComponent() {
                             <UserPanelComponent
                                 isMobile={isMobile}
                                 showPanel={showPanel}
-                                stops={mapStops(stops)}
-                                bikeStations={mapBikeStations(bikeStations)}
+                                stops={stops}
+                                bikeStations={bikeStations}
                             />
                         </div>
                         <div className="home-page-item">
                             <MapComponent
-                                stops={mapStops(stops)}
-                                bikeStations={mapBikeStations(bikeStations)}
+                                stops={stops}
+                                bikeStations={bikeStations}
                             />
                         </div>
                     </>

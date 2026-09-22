@@ -8,15 +8,15 @@ import axios from 'axios';
 import {ViewContext} from "../UserPanelComponent/UserPanelComponent.tsx";
 import {Views} from "../../utils/Views.ts";
 
-async function fetchDepartures(currStop : CurrentStop | null){
+async function fetchDepartures(currStop : CurrentStop | null) : Promise<Departure[]> {
     if (currStop === null) throw new Error("currStop is null");
-    const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${currStop.id}/upcoming-departures`, {
+    const response = await axios.get<Departure[]>(`http://localhost:8083/api/stops/${currStop.id}/upcoming-departures`, {
         params: {
             numberOfDepartures: 10
         }
     });
+    if(response.status === 204) return [];
     if(response.status !== 200) throw new Error(`Fetching departures for ${currStop.id} failed`);
-    console.log("FETCH");
     return response.data;
 }
 
@@ -32,13 +32,12 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
     } = useQuery({
       queryKey: ["departures"],
       queryFn: () => fetchDepartures(currStop),
-        refetchInterval: 5000
+        refetchInterval: 20000 //TODO RECONSIDER TIME INTERVAL
     });
 
     useEffect(() => {
         if(departuresData){
             setDepartures(() => [...departuresData]);
-            console.log("DEPARTURES SET");
         }else{
             console.log("Departures not present yet...");
         }
@@ -46,6 +45,7 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
 
     if (departuresIsLoading || currStop === null) return <p>Loading...</p>;
     if (departuresIsError) return <p>{"Error message: " + departuresError.message}</p>;
+
 
   return (
     <div
@@ -55,30 +55,31 @@ function RoutesListPanelComponent({ switchView, currStop }: {switchView : Functi
         <button onClick={() => switchView("markers", null)} className="return-button">
           ⭠
         </button>
-          <p
-              style={currStop.name.length >= 26 ? {paddingTop: "8px"} : {paddingTop:"20px"}}
-              className="stop-name">{currStop.name}</p>
+          <div className="stop-name">
+              <p>{currStop.name}</p>
+          </div>
         <button className="schedule-button">Rozkład</button>
       </div>
       <div className="routes-container-item">
-        <div className="routes-list">
-          {departures
-              .sort((a : Departure, b : Departure) => a.arrivesIn - b.arrivesIn)
-              .map((departure : Departure) => {
-            return (
-                <div key={departure.shortTripId} className="routes-list-item">
-                  <div className="route-info number">{departure.route}</div>
-                  <div className="route-info">{departure.headSign}</div>
-                  <div className="route-info">{departure.arrivesIn > 60 ?
-                      (`${(departure.arrivesIn/60).toFixed()} h ${departure.arrivesIn%60} min`) :
-                      (departure.arrivesIn === 0 ? `<1min` : `${departure.arrivesIn} min`)}</div>
-                </div>
-            );
-          })}
-        </div>
+          {departures.length === 0 ?
+          <div style={{color:"white", textAlign:"center", margin:"16px"}}>Brak planowanych odjazdów</div> :
+            <div className="routes-list">
+              {departures
+                  .sort((a : Departure, b : Departure) => a.arrivesIn - b.arrivesIn)
+                  .map((departure : Departure) => {
+                return (
+                    <div key={departure.shortTripId} className="routes-list-item">
+                      <div className="route-info number">{departure.route}</div>
+                      <div className="route-info">{departure.headSign}</div>
+                      <div className="route-info">{departure.arrivesIn}</div>
+                    </div>
+                )
+              })}
+            </div>
+        }
       </div>
     </div>
-  );
+  )
 }
 
 export default RoutesListPanelComponent;

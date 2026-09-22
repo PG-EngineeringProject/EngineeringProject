@@ -34,8 +34,9 @@ function MarkerListItemComponent({marker, switchView}: MarkerListComponentProps)
                         {!isBusStop && isTramStop && <div className={"ellipse tram-background"}/>}
                     </>
                      <div
-              style={stop.name.length <= 28 ? {paddingTop: "12px"} : {}}
-              className={"marker-title"}>{stop.name}</div>
+                          className={"marker-title"}>
+                         <div className="content">{stop.name}</div>
+                     </div>
                     <div className={'vehicle-type'}>
                         {isBusStop && isTramStop &&
                             <>

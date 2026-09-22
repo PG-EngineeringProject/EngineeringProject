@@ -1,4 +1,5 @@
 import {useMap} from "react-leaflet";
+import {useMemo} from 'react';
 import L from "leaflet";
 import "leaflet.markercluster";
 import type {MarkerCluster} from "leaflet";
@@ -19,10 +20,13 @@ function MarkersClusterGroupComponent<T extends MarkerPlace>({
                                                                  markerBorder
                                                              }: MarkersComponentProps<T>) {
     const map = useMap();
-
+    const markersList = useMemo(() => {
+        return markers.map((marker) => {
+            return <Component markerPlace={marker} markerBorder={markerBorder} markerFill={markerFill}/>
+        })
+    },[markers, markerBorder, markerFill]);
     const createClusterCustomIcon = (cluster: MarkerCluster) => {
         const count = cluster.getChildCount();
-
         return L.divIcon({
             html: `<div style="
       background: ${markerFill};
@@ -51,9 +55,7 @@ function MarkersClusterGroupComponent<T extends MarkerPlace>({
                 showCoverageOnHover={false}
                 chunkedLoading={true}
             >
-                {markers.map((marker) => (
-                    <Component markerPlace={marker} markerBorder={markerBorder} markerFill={markerFill}/>
-                ))}
+            {markersList}
             </MarkerClusterGroup></>
     );
 }

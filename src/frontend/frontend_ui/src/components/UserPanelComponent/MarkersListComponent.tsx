@@ -1,6 +1,9 @@
 import "./MarkersListComponent.css";
 import MarkerListItemComponent from "./MarkerListItemComponent.tsx";
 import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import {useEffect, useState} from 'react';
+import {useInView} from 'react-intersection-observer';
+
 
 export interface MarkersListComponentProps {
   markers: MarkerPlace[];
@@ -10,13 +13,24 @@ function MarkersListComponent({
   markers,
   switchView,
 }: MarkersListComponentProps) {
+
+  const [markersCount, setMarkersCount] = useState(1);
+  const { ref, inView } = useInView();
+
+  useEffect(() => {
+    if(inView){
+      console.log("INVIEW");
+      setMarkersCount((prev) => prev + 1)
+    }
+  }, [inView, setMarkersCount]);
+
   return (
     <div className="markers-list-container">
       <div className="markers-list">
         <div className="results-counter">{markers.length} wyników</div>
         <div>
           {markers
-
+              .slice(0, Math.min(markersCount*100, markers.length-1))
               .map((marker: MarkerPlace) => {
             return (
               <MarkerListItemComponent
@@ -25,7 +39,9 @@ function MarkersListComponent({
               />
             );
           })}
+          <div ref={ref}>Loading...</div>
         </div>
+
       </div>
     </div>
     );

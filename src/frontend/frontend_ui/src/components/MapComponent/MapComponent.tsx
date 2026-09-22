@@ -3,7 +3,6 @@ import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css";
 import "leaflet/dist/leaflet.css";
 import {MapContainer, TileLayer} from "react-leaflet";
 import type {Stop} from "../../models/Stop.ts";
-
 import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/MarkersClusterGroupComponent.tsx";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import StopComponent from "../MarkerPlaceComponents/StopComponent/StopComponent.tsx";
@@ -24,8 +23,7 @@ export interface MapComponentProps {
 }
 
 function MapComponent({stops, bikeStations}: MapComponentProps) {
-    console.log("MAP RENDER");
-
+    console.log("RENDER")
     return (
         <>
             <div style={{float: "right", width: "100%"}}>
