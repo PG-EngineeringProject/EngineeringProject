@@ -7,12 +7,12 @@ import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
-    // switchView: Function;
+    switchView: Function;
 }
 
 function MarkerListItemComponent({
                                      marker,
-                                     // switchView
+                                     switchView
                                  }: MarkerListComponentProps) {
     const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
 
@@ -28,7 +28,7 @@ function MarkerListItemComponent({
                     className={'marker-list-item'}
                     onClick={() => {
                         setSelectedMarker(marker)
-                        // switchView("routes", {id: stop.gtfsId, name:stop.name})
+                        switchView("routes", {id: stop.gtfsId, name:stop.name})
                     }
                     }>
                     <>
@@ -60,7 +60,7 @@ function MarkerListItemComponent({
                 <div className={'marker-list-item'}
                      onClick={() => {
                          setSelectedMarker(marker)
-                         // switchView("routes", null)
+                         switchView("routes", null)
                      }}>
                     <div className={"ellipse bike-background"}/>
                     <span className={'marker-title'}>{bikeStation.name}</span>

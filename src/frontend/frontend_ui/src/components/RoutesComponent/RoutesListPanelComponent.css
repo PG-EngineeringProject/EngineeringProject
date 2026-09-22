@@ -32,7 +32,7 @@
 }
 
 .routes-list-item{
-    background-color: #3f3f3f;
+    background-color: var(--primary-background-color);
     margin: 4px;
     border-radius: 10px;
     transition: 1s;
@@ -45,7 +45,7 @@
 
 .routes-list-item:hover {
     cursor: pointer;
-    background-color: #4e4e4e;
+    background-color: var(--secondary-background-hover-color);
     transition: 1s;
 }
 
@@ -73,8 +73,8 @@
 }
 
 .return-button {
-    background-color: #3f3f3f;
-    color: #fcfcfc;
+    background-color: var(--primary-background-color);
+    color: white;
     margin-left: 4px;
     border-radius: 12px;
     font-size: 1.5em;
@@ -89,7 +89,7 @@
 }
 
 .stop-name{
-    border: 1px solid #fcfcfc;
+    border: 1px solid white;
     border-radius: 12px;
     font-size: 1.2em;
     text-align: center;
@@ -106,8 +106,8 @@
 }
 
 .schedule-button {
-    background-color: #3f3f3f;
-    color: #fcfcfc;
+    background-color: var(--primary-background-color);
+    color: white;
     margin-right: 4px;
     border-radius: 12px;
     font-size: 1rem;
