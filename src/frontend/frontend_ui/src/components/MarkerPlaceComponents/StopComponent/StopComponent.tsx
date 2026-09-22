@@ -80,11 +80,11 @@ function StopComponent({markerPlace}: StopComponentProps) {
         if (selectedMarker && selectedMarker.id === markerPlace.id) {
             handleMarkerFocus();
 
-            const timer = setTimeout(() => {
-                handleOpenPopup();
-            }, 1000);
-
-            return () => clearTimeout(timer);
+            // const timer = setTimeout(() => {
+            //     handleOpenPopup();
+            // }, 1000);
+            //
+            // return () => clearTimeout(timer);
         }
     }, [selectedMarker, markerPlace.id]);
 
