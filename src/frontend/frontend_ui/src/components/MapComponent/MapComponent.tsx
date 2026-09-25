@@ -12,7 +12,7 @@ const MAP_CONFIG = {
     DEFAULT_CENTER: [54.37181, 18.61661] as [number, number],
     DEFAULT_ZOOM: 14,
     MIN_ZOOM: 12,
-    MAX_ZOOM: 17,
+    MAX_ZOOM: 18,
     MAX_CLUSTER_RADIUS: 80,
 } as const;
 
@@ -20,7 +20,7 @@ export interface MapComponentProps {
     markers: MarkerPlace[];
 }
 
-const MAPBOX_MAP_URL = "https://api.mapbox.com/styles/v1/x0j3m/cmub37k5t004o01sj8w78853x/draft/tiles/256/{z}/{x}/{y}@2x";
+const MAPBOX_MAP_URL = "https://api.mapbox.com/styles/v1/x0j3m/cmub37k5t004o01sj8w78853x/tiles/256/{z}/{x}/{y}@2x";
 const MAPBOX_API_KEY = import.meta.env.VITE_MAPBOX_API_KEY;
 
 function MapComponent({markers}: MapComponentProps) {

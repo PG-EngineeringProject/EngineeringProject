@@ -31,12 +31,15 @@ function StopComponent({markerPlace}: StopComponentProps) {
         });
     }, [markerPlace.routes]);
 
-    const getCustomIcon = (marker: Stop, size: number) => {
+    const getCustomIcon = (marker: Stop, size: number, focus: boolean = false) => {
+
+        const busStop = isBusStop(marker);
+        const tramStop = isTramStop(marker);
 
         const iconMarkup = renderToStaticMarkup(
             <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
-                {isBusStop(marker) && <BusFront className="bus-marker" size={size}/>}
-                {isTramStop(marker) && <TramFront className="tram-marker" size={size}/>}
+                {busStop && <BusFront className="bus-marker" size={size}/>}
+                {tramStop && <TramFront className="tram-marker" size={size}/>}
             </div>
         );
 
@@ -48,9 +51,22 @@ function StopComponent({markerPlace}: StopComponentProps) {
         const iconAnchor: [number, number] = [width / 2, size];
         const popupAnchor: [number, number] = [0, -size];
 
+        const className = focus
+            ?
+            ('marker-focus-icon ' +
+                (busStop
+                        ?
+                        'bus-marker-focus'
+                        :
+                        'tram-marker-focus'
+                )
+            )
+            :
+            'custom-leaflet-icon';
+
         return L.divIcon({
             html: iconMarkup,
-            className: 'custom-leaflet-icon',
+            className: className,
             iconSize: iconSize,
             iconAnchor: iconAnchor,
             popupAnchor: popupAnchor
@@ -65,7 +81,7 @@ function StopComponent({markerPlace}: StopComponentProps) {
     const handleMarkerFocus = () => {
         if (markerRef.current) {
             console.log("Setting focus icon");
-            markerRef.current.setIcon(getCustomIcon(stop, 60));
+            markerRef.current.setIcon(getCustomIcon(stop, 64, true));
         }
     }
 
@@ -91,7 +107,7 @@ function StopComponent({markerPlace}: StopComponentProps) {
     const eventHandlers = useMemo(
         () => ({
             mouseover() {
-                if (markerRef.current){
+                if (markerRef.current) {
                     markerRef.current.openPopup();
                 }
             }

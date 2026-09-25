@@ -1,16 +1,41 @@
 .bus-marker{
-    fill: var(--bus-color);
-    stroke: var(--bus-color-background);
+    height: 100%;
+    fill: var(--bus-color-background);
+    stroke: var(--bus-color);
     stroke-width: 1.5;
 }
 
+.bus-marker-focus{
+    background: var(--bus-color-background);
+    border: 4px solid var(--bus-color);
+}
+
 .tram-marker{
-    fill: var(--tram-color);
-    stroke: var(--tram-color-background);
+    height: 100%;
+    fill: var(--tram-color-background);
+    stroke: var(--tram-color);
     stroke-width: 1.5;
 }
+
+.tram-marker-focus{
+    background: var(--tram-color-background);
+    border: 4px solid var(--tram-color);
+}
+
 .bike-marker{
-    stroke: var(--bike-color-background);
-    fill: var(--bike-color);
+    height: 100%;
+    stroke: var(--bike-color);
+    fill: var(--bike-color-background);
     stroke-width: 1.5;
+}
+
+.bike-marker-focus{
+    border: 4px solid var(--bike-color);
+    background: var(--bike-color-background);
+}
+
+.marker-focus-icon {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    padding: 2px;
 }
