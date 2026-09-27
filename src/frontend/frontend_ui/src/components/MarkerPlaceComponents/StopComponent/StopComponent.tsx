@@ -8,6 +8,7 @@ import {useSelectedMarkerPlaceContext} from "../../../contexts/SelectedMarkerPla
 import L from "leaflet";
 import {renderToStaticMarkup} from "react-dom/server";
 import {BusFront, TramFront} from "lucide-react";
+import BusTramIcon from "../../BusTramMarkerIcon/BusTramIcon.tsx";
 
 export interface StopComponentProps {
     markerPlace: Stop;
@@ -38,27 +39,28 @@ function StopComponent({markerPlace}: StopComponentProps) {
 
         const iconMarkup = renderToStaticMarkup(
             <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
-                {busStop && <BusFront className="bus-marker" size={size}/>}
-                {tramStop && <TramFront className="tram-marker" size={size}/>}
+                {busStop && !tramStop && <BusFront className="bus-marker" size={size}/>}
+                {tramStop && !busStop && <TramFront className="tram-marker" size={size}/>}
+                {busStop && tramStop && <BusTramIcon size={size}/>}
             </div>
         );
 
-        const isBothTypeStop = isBusStop(marker) && isTramStop(marker);
-
-        const width = isBothTypeStop ? 2 * size : size;
-
-        const iconSize: [number, number] = [width, size];
-        const iconAnchor: [number, number] = [width / 2, size];
+        const iconSize: [number, number] = [size, size];
+        const iconAnchor: [number, number] = [size / 2, size];
         const popupAnchor: [number, number] = [0, -size];
 
         const className = focus
             ?
             ('marker-focus-icon ' +
-                (busStop
+                (busStop && !tramStop
                         ?
                         'bus-marker-focus'
                         :
-                        'tram-marker-focus'
+                        tramStop && !busStop
+                            ?
+                            'tram-marker-focus'
+                            :
+                            'bus-tram-marker-focus'
                 )
             )
             :

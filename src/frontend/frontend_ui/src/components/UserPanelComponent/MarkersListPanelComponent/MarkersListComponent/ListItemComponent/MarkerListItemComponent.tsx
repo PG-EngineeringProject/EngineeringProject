@@ -6,6 +6,7 @@ import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMar
 import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation.ts";
 import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
+import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
@@ -43,9 +44,10 @@ function MarkerListItemComponent({
                     <div className={'vehicle-type'}>
                         {busStop && tramStop &&
                             <>
-                                <BusFront className={'bus'}/>
-                                <span style={{marginRight: '5px'}}/>
-                                <TramFront className={'tram'}/>
+                                <BusTramIcon/>
+                                {/*<BusFront className={'bus'}/>*/}
+                                {/*<span style={{marginRight: '5px'}}/>*/}
+                                {/*<TramFront className={'tram'}/>*/}
                             </>}
                         {busStop && !tramStop && <BusFront className={'bus'}/>}
                         {!busStop && tramStop && <TramFront className={'tram'}/>}

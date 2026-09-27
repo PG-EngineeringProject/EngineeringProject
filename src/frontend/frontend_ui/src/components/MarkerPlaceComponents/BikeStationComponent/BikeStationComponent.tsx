@@ -18,27 +18,36 @@ function BikeStationComponent({markerPlace}: BikeStationComponentProps) {
 
     const markerRef = useRef<L.Marker>(null);
 
-    const getCustomIcon = (size: number) => {
+    const getCustomIcon = (size: number, focus: boolean = false) => {
 
         const iconMarkup = renderToStaticMarkup(
-            <div>
+            <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
                 <Bike className="bike-marker" size={size}/>
             </div>
         );
+        const iconSize: [number, number] = [size, size];
+        const iconAnchor: [number, number] = [size / 2, size];
+        const popupAnchor: [number, number] = [0, -size];
+
+        const className = focus
+            ?
+            'marker-focus-icon bike-marker-focus'
+            :
+            'custom-leaflet-icon';
 
         return L.divIcon({
             html: iconMarkup,
-            className: 'custom-leaflet-icon',
-            iconSize: [size, size],
-            iconAnchor: [size / 2, size],
-            popupAnchor: [0, -size]
+            className: className,
+            iconSize: iconSize,
+            iconAnchor: iconAnchor,
+            popupAnchor: popupAnchor
         });
     }
 
     const handleMarkerFocus = () => {
         if (markerRef.current) {
             console.log("Setting focus icon");
-            markerRef.current.setIcon(getCustomIcon(60));
+            markerRef.current.setIcon(getCustomIcon(60, true));
         }
     }
 
