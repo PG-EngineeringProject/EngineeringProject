@@ -29,7 +29,7 @@ function MarkersListComponent({
                 <div className="results-counter">{markers.length} wyników</div>
                 <div>
                     {markers
-                        .slice(0, Math.min(markersCount*100, markers.length-1))
+                        .slice(0, Math.min(markersCount*100, markers.length))
                         .map((marker: MarkerPlace) => {
                             return (
                                 <MarkerListItemComponent

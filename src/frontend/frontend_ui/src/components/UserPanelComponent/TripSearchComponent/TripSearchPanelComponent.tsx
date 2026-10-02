@@ -1,7 +1,13 @@
 import "./TripSearchPanelComponent.css";
 import {ArrowDownUp} from "lucide-react";
+import {useState} from "react";
 
-function TripSearchPanelComponent() {
+function TripSearchPanelComponent({setInputText} : {setInputText :  React.Dispatch<React.SetStateAction<string>>}) {
+
+    function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
+        console.log(e.target.value);
+        setInputText(e.target.value);
+    }
     return (
         <>
             <div className="user-panel-search-container">
@@ -17,6 +23,7 @@ function TripSearchPanelComponent() {
                         <input
                             className="search-bar-input"
                             placeholder="Przystanek startowy..."
+                            onChange={(e) => handleInputChange(e)}
                         />
                     </div>
 

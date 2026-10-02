@@ -24,6 +24,8 @@ function UserPanelComponent({
                                 bikeStations,
                             }: UserPanelComponentProps) {
     const [view, setView] = useState<Views>(Views.MARKERS);
+    const [inputText, setInputText] = useState<string>("");
+
 
     function renderView() {
         switch (view) {
@@ -34,6 +36,7 @@ function UserPanelComponent({
             default:
                 return (
                     <MarkersListPanelComponent
+                        inputText={inputText}
                         stops={stops}
                         bikeStations={bikeStations}/>
                 );
@@ -48,7 +51,7 @@ function UserPanelComponent({
                         <AppHeader show={true}/>
                     </div>
                     <div className="user-panel-item">
-                        <TripSearchPanelComponent/>
+                        <TripSearchPanelComponent setInputText={setInputText}/>
                     </div>
                     <div className="user-panel-item">{renderView()}
                     </div>

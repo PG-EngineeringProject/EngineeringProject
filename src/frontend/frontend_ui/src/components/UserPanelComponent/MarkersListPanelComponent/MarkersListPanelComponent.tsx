@@ -9,36 +9,61 @@ import type {Route} from "../../../models/Route.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
 
 export interface MarkersListPanelComponentProps {
+    inputText: string;
     stops: Stop[];
     bikeStations: BikeStation[];
 }
 
-function MarkersListPanelComponent({
+function MarkersListPanelComponent({inputText,
                                        stops,
                                        bikeStations,
                                    }: MarkersListPanelComponentProps) {
     const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
 
+    const stopMarkers = useMemo(() => {
+       return stops
+            .sort((a, b) => a.name.charCodeAt(0) - b.name.charCodeAt(0))
+            .sort((a, b) => {
+                const numA = a.name.split(" ");
+                const numB = b.name.split(" ");
+                return Number(numA[numA.length - 1]) - Number(numB[numB.length - 1]);
+            });
+    }, [stops])
+
+    const bikeStationsMarkers = useMemo(() => {
+        console.log("bikes MEMO")
+        const sortedBikeStations= bikeStations
+            .sort((a, b) => a.name.charCodeAt(0) - b.name.charCodeAt(0))
+            .sort((a, b) => {
+                const numA = a.name.split(" ");
+                const numB = b.name.split(" ");
+                return Number(numA[numA.length - 1]) - Number(numB[numB.length - 1]);
+            });
+        return sortedBikeStations;
+    }, [bikeStations])
+
+
     const markers = useMemo(() => {
+        console.log("Filter memo")
+        let result : MarkerPlace[];
         if (filter == MarkerFilter.BIKE) {
-            return bikeStations;
+            result =  bikeStationsMarkers;
         } else if (filter == MarkerFilter.BUS) {
-            return stops.filter((stop: Stop) =>
+            result = stopMarkers.filter((stop: Stop) =>
                 stop.routes.some((route: Route) => route.mode === "BUS"),
             ) as MarkerPlace[];
         } else if (filter == MarkerFilter.TRAM) {
-            return stops.filter((stop: Stop) =>
+            result = stopMarkers.filter((stop: Stop) =>
                 stop.routes.some((route: Route) => route.mode === "TRAM"),
             ) as MarkerPlace[];
         } else {
-            return [...stops.sort((a, b) => a.name.charCodeAt(0) - b.name.charCodeAt(0)),
-                ...bikeStations.sort((a, b) => {
-                    const numA = a.name.slice(3)
-                    const numB = b.name.slice(3)
-                    return Number(numA) - Number(numB)
-                }).sort((a, b) => a.name.charCodeAt(0) - b.name.charCodeAt(0))];
+            result = [...stopMarkers,
+                ...bikeStationsMarkers];
         }
-    }, [bikeStations, filter, stops]);
+        return result.filter((marker : MarkerPlace) =>
+            ((inputText==="") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //consider removing lowerCases
+    }, [filter, inputText, stopMarkers, bikeStationsMarkers]);
+
 
     return (
         <div className="user-panel-markers-list">
