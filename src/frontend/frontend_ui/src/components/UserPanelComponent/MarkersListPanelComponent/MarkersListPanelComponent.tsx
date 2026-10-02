@@ -20,6 +20,7 @@ function MarkersListPanelComponent({inputText,
                                    }: MarkersListPanelComponentProps) {
     const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
 
+    //Sorting markers
     const stopMarkers = useMemo(() => {
        return stops
             .sort((a, b) => a.name.charCodeAt(0) - b.name.charCodeAt(0))
@@ -42,7 +43,7 @@ function MarkersListPanelComponent({inputText,
         return sortedBikeStations;
     }, [bikeStations])
 
-
+    //Filtering markers
     const markers = useMemo(() => {
         console.log("Filter memo")
         let result : MarkerPlace[];
@@ -61,7 +62,7 @@ function MarkersListPanelComponent({inputText,
                 ...bikeStationsMarkers];
         }
         return result.filter((marker : MarkerPlace) =>
-            ((inputText==="") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //consider removing lowerCases
+            ((inputText==="") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //TODO consider removing lowerCase handling for better performance
     }, [filter, inputText, stopMarkers, bikeStationsMarkers]);
 
 

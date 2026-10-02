@@ -5,6 +5,7 @@ import MarkersListPanelComponent from "./MarkersListPanelComponent/MarkersListPa
 import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {Views} from "../../utils/Views.ts";
+import {MarkerAction} from '../../utils/MarkerAction.ts'
 import {useState} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
@@ -25,7 +26,7 @@ function UserPanelComponent({
                             }: UserPanelComponentProps) {
     const [view, setView] = useState<Views>(Views.MARKERS);
     const [inputText, setInputText] = useState<string>("");
-
+    const [currentSearch, setCurrentSearch] = useState<string>("");
 
     function renderView() {
         switch (view) {
@@ -43,6 +44,21 @@ function UserPanelComponent({
         }
     }
 
+    function chooseClickAction(action : string){ //TODO Implement logic
+        switch(action){
+            case MarkerAction.START:
+                //handle search for starting point
+                break;
+            case MarkerAction.STOP:
+                //handle search for destination point
+                break;
+            default:
+                //switch to Route View
+        }
+    }
+
+
+
     return (
         <div>
             <ViewContext.Provider value={{view, setView}}>
@@ -51,7 +67,9 @@ function UserPanelComponent({
                         <AppHeader show={true}/>
                     </div>
                     <div className="user-panel-item">
-                        <TripSearchPanelComponent setInputText={setInputText}/>
+                        <TripSearchPanelComponent
+                            chooseClickAction={chooseClickAction}
+                            setInputText={setInputText}/>
                     </div>
                     <div className="user-panel-item">{renderView()}
                     </div>
