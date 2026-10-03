@@ -60,6 +60,7 @@ function MarkersListPanelComponent({   inputText,
             ((inputText==="") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //TODO consider removing lowerCase handling for better performance
     }, [filter, inputText, stopMarkers, bikeStationsMarkers]);
 
+    console.log("MarkersList RENDER")
     return (
         <div className="user-panel-markers-list">
             <div className="markers-list-item">

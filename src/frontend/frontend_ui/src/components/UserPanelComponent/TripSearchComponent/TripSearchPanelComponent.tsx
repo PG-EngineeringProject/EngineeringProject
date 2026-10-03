@@ -32,7 +32,7 @@ function TripSearchPanelComponent({startInput, destinationInput, activeElement, 
     //If there is an "focus", gather the inputText
     //While the handleMarkerOnClick is triggered, the focus is no longer on the bar so set the MarkerValue as the bar value
     //If none of the marker is selected then -> placeholder
-
+    console.log("ActiveElement: "+activeElement);
     return (
         <>
             <div className="user-panel-search-container">
@@ -43,7 +43,9 @@ function TripSearchPanelComponent({startInput, destinationInput, activeElement, 
                         flexDirection: "column",
                     }}
                 >
-                    <div className="user-panel-search-bar">
+                    <div className="user-panel-search-bar"
+                         style={activeElement === MarkerAction.START ? {border:"2px solid #767676"} : {}}
+                    >
                         <div id={"source-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="start"
@@ -51,10 +53,13 @@ function TripSearchPanelComponent({startInput, destinationInput, activeElement, 
                             className="search-bar-input"
                             placeholder="Przystanek startowy..."
                             onChange={(e) => handleInputChange(e)}
+                            onClick={() => setActiveElement(MarkerAction.START)}
                         />
                     </div>
 
-                    <div className="user-panel-search-bar">
+                    <div className="user-panel-search-bar"
+                         style={activeElement === MarkerAction.DESTINATION ? {border:"2px solid #767676"} : {}}
+                    >
                         <div id={"destination-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="destination"
@@ -65,6 +70,7 @@ function TripSearchPanelComponent({startInput, destinationInput, activeElement, 
                             className="search-bar-input"
                             placeholder="Przystanek końcowy..."
                             onChange={(e) => handleInputChange(e)}
+                            onClick={() => setActiveElement(MarkerAction.DESTINATION)}
                         />
                     </div>
                 </div>

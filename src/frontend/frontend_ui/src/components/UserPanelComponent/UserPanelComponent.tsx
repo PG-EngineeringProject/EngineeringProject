@@ -69,8 +69,10 @@ function UserPanelComponent({
                 if(startInput.length !== 0){
                     setStartInput(marker.name)
                     setTrip(prev => [marker.name, prev[1]]);
+                    setActiveElement(MarkerAction.DESTINATION)
+                }else{
+                    setActiveElement(MarkerAction.NONE)
                 }
-                setActiveElement(MarkerAction.DESTINATION)
                 break;
             case MarkerAction.DESTINATION:
                 if(destinationInput.length !== 0){
@@ -85,8 +87,18 @@ function UserPanelComponent({
         }
     }
 
+    function onClickHandle(e : any){
+        console.log(e)
+        if(e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title"){
+            console.log("ActiveElement reset")
+            setActiveElement(MarkerAction.NONE)
+        }
+    }
+
     return (
-        <div>
+        <div
+            onClick = {(e) => onClickHandle(e)}
+        >
             <ViewContext.Provider value={{view, setView}}>
                 <div className="user-panel">
                     <div className="user-panel-item">
