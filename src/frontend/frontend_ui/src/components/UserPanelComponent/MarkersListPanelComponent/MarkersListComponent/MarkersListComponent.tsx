@@ -25,6 +25,7 @@ function MarkersListComponent({
         }
     }, [inView, setMarkersCount]);
 
+    //TODO add transition styling to display of the MarkersList
     return (
         <div className="markers-list-container">
             <div className="markers-list">
@@ -40,9 +41,8 @@ function MarkersListComponent({
                                 />
                             );
                         })}
-                    <div ref={ref}>Loading...</div>
+                    <div style={{color:"#1f1f1f"}} ref={ref}>.</div>
                 </div>
-
             </div>
         </div>
     );

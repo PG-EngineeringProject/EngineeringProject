@@ -66,7 +66,8 @@ function MarkersListPanelComponent({   inputText,
                 <FilterPanelComponent setFilter={setFilter}/>
             </div>
             <div className="markers-list-item">
-                <MarkersListComponent markers={markers} handleMarkerOnClick={handleMarkerOnClick}
+                <MarkersListComponent markers={markers}
+                                      handleMarkerOnClick={handleMarkerOnClick}
                 />
             </div>
         </div>

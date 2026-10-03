@@ -28,21 +28,18 @@ function UserPanelComponent({
                             }: UserPanelComponentProps) {
     const [view, setView] = useState<Views>(Views.MARKERS);
     const [trip, setTrip] = useState<[string,string]>(["",""]); //For future map logic
-    const [selectedMarker, setSelectedMarker] = useSelectedMarkerPlaceContext();
+    const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
     const [startInput, setStartInput] = useState<string>("");
     const [destinationInput, setDestinationInput] = useState<string>("");
-    const [activeElement, setActiveElement] = useState<string>("");
+    const [activeElement, setActiveElement] = useState<MarkerAction>(MarkerAction.NONE);
 
     const inputText = useMemo(() => { //Used for MarkerListFiltering
         switch (activeElement) {
-            case "start":
-                console.log("START INPUT ACTIVE")
+            case MarkerAction.START:
                 return startInput;
-            case "destination":
-                console.log("DESTINATION INPUT ACTIVE")
+            case MarkerAction.DESTINATION:
                 return destinationInput;
             default:
-                console.log("DEFAULT INPUT ACTIVE")
                 return "";
         }
     }, [startInput, destinationInput, activeElement]);
@@ -67,20 +64,20 @@ function UserPanelComponent({
     function handleMarkerOnClick(marker : MarkerPlace){ //triggered when Marker is selected
         setSelectedMarker(marker);
         switch(activeElement){
-            case "start":
+            case MarkerAction.START:
                 //Set Start value to selectedMarker
                 if(startInput.length !== 0){
                     setStartInput(marker.name)
                     setTrip(prev => [marker.name, prev[1]]);
                 }
-                setActiveElement("destination")
+                setActiveElement(MarkerAction.DESTINATION)
                 break;
-            case "destination":
+            case MarkerAction.DESTINATION:
                 if(destinationInput.length !== 0){
                     setDestinationInput(marker.name);
                     setTrip(prev => [prev[0], marker.name]);
                 }
-                setActiveElement("")
+                setActiveElement(MarkerAction.NONE)
                 break;
             default:
                 setView(Views.ROUTES);

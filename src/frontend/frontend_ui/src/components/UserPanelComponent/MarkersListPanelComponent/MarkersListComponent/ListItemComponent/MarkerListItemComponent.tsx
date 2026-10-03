@@ -27,10 +27,6 @@ function MarkerListItemComponent({
                 <div
                     key={stop.gtfsId}
                     className={'marker-list-item'}
-                    // onClick={() => {
-                    //     setSelectedMarker(marker)
-                    //     setView(Views.ROUTES)
-                    // }
                     onClick={() => handleMarkerOnClick(marker)}
                     >
                     <>

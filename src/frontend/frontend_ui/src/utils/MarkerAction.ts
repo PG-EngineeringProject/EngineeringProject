@@ -1,7 +1,7 @@
 export const MarkerAction = {
-    START: 'START',
-    STOP: 'STOP',
-    NONE: 'NONE',
+    START: 'start',
+    DESTINATION: 'destination',
+    NONE: ''
 } as const;
 
 export type MarkerAction = typeof MarkerAction[keyof typeof MarkerAction];

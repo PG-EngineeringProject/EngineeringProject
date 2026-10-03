@@ -1,12 +1,13 @@
 import "./TripSearchPanelComponent.css";
 import {ArrowDownUp} from "lucide-react";
-import {type SetStateAction, useEffect, useRef} from "react";
+import {type SetStateAction} from "react";
+import {MarkerAction} from "../../../utils/MarkerAction.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
     destinationInput: string;
     activeElement: string;
-    setActiveElement: React.Dispatch<SetStateAction<string>>;
+    setActiveElement: React.Dispatch<SetStateAction<MarkerAction | "">>;
     setStartInput: React.Dispatch<SetStateAction<string>>
     setDestinationInput: React.Dispatch<SetStateAction<string>>
 };
@@ -15,16 +16,16 @@ function TripSearchPanelComponent({startInput, destinationInput, activeElement, 
 
     function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
         switch (e.target.id) {
-            case "start":
-                setActiveElement("start");
+            case MarkerAction.START:
+                setActiveElement(MarkerAction.START);
                 setStartInput(e.target.value);
                 break;
-            case "destination":
-                setActiveElement("destination");
+            case MarkerAction.DESTINATION:
+                setActiveElement(MarkerAction.DESTINATION);
                 setDestinationInput(e.target.value);
                 break;
             default:
-                setActiveElement("");
+                setActiveElement(MarkerAction.NONE);
                 break;
         }
     }
