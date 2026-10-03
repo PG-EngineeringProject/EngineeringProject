@@ -1,20 +1,36 @@
 import "./TripSearchPanelComponent.css";
 import {ArrowDownUp} from "lucide-react";
+import {type SetStateAction, useEffect, useRef} from "react";
 
-function TripSearchPanelComponent({setInputText, chooseClickAction} : {setInputText :  React.Dispatch<React.SetStateAction<string>>, chooseClickAction : Function}) {
+export interface TripSearchPanelComponentProps {
+    startInput: string;
+    destinationInput: string;
+    activeElement: string;
+    setActiveElement: React.Dispatch<SetStateAction<string>>;
+    setStartInput: React.Dispatch<SetStateAction<string>>
+    setDestinationInput: React.Dispatch<SetStateAction<string>>
+};
+
+function TripSearchPanelComponent({startInput, destinationInput, activeElement, setActiveElement, setStartInput, setDestinationInput} : TripSearchPanelComponentProps) {
 
     function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
-        console.log(e.target.value);
-        setInputText(e.target.value);
+        switch (e.target.id) {
+            case "start":
+                setActiveElement("start");
+                setStartInput(e.target.value);
+                break;
+            case "destination":
+                setActiveElement("destination");
+                setDestinationInput(e.target.value);
+                break;
+            default:
+                setActiveElement("");
+                break;
+        }
     }
-
-    function onSubmit(e : React.SubmitEvent<HTMLInputElement>) {
-        console.log("Submit! "+e.target.value);
-    }
-
-    function handleOnClick(e) {
-        chooseClickAction(e.target.id);
-    }
+    //If there is an "focus", gather the inputText
+    //While the handleMarkerOnClick is triggered, the focus is no longer on the bar so set the MarkerValue as the bar value
+    //If none of the marker is selected then -> placeholder
 
     return (
         <>
@@ -30,11 +46,10 @@ function TripSearchPanelComponent({setInputText, chooseClickAction} : {setInputT
                         <div id={"source-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="start"
+                            value={(startInput !== "" ? startInput : "")}
                             className="search-bar-input"
                             placeholder="Przystanek startowy..."
-                            onClick={e => handleOnClick(e)}
                             onChange={(e) => handleInputChange(e)}
-                            onSubmit={(e) => onSubmit(e)}
                         />
                     </div>
 
@@ -42,6 +57,10 @@ function TripSearchPanelComponent({setInputText, chooseClickAction} : {setInputT
                         <div id={"destination-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="destination"
+                            ref={(input) =>{
+                                if (activeElement === input?.id) input?.focus()
+                            }}
+                            value={(destinationInput !== "" ? destinationInput : "")}
                             className="search-bar-input"
                             placeholder="Przystanek końcowy..."
                             onChange={(e) => handleInputChange(e)}

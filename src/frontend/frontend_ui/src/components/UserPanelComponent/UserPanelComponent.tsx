@@ -9,7 +9,8 @@ import {MarkerAction} from '../../utils/MarkerAction.ts'
 import {useMemo, useState} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
-import {useActiveElement} from "@reactuses/core";
+import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
 
 
 export interface UserPanelComponentProps {
@@ -26,16 +27,27 @@ function UserPanelComponent({
                                 bikeStations,
                             }: UserPanelComponentProps) {
     const [view, setView] = useState<Views>(Views.MARKERS);
-    const [inputText, setInputText] = useState<string>("");
-    const [currentSearch, setCurrentSearch] = useState<string>("");
+    const [trip, setTrip] = useState<[string,string]>(["",""]); //For future map logic
+    const [selectedMarker, setSelectedMarker] = useSelectedMarkerPlaceContext();
+    const [startInput, setStartInput] = useState<string>("");
+    const [destinationInput, setDestinationInput] = useState<string>("");
+    const [activeElement, setActiveElement] = useState<string>("");
 
-    const [trip, setTrip] = useState<[string,string]>(["",""]);
-    const activeElement = useActiveElement<HTMLElement>();
-    const activeElementId = useMemo(() => {
-        return activeElement?.id;
-    }, [activeElement]);
+    const inputText = useMemo(() => { //Used for MarkerListFiltering
+        switch (activeElement) {
+            case "start":
+                console.log("START INPUT ACTIVE")
+                return startInput;
+            case "destination":
+                console.log("DESTINATION INPUT ACTIVE")
+                return destinationInput;
+            default:
+                console.log("DEFAULT INPUT ACTIVE")
+                return "";
+        }
+    }, [startInput, destinationInput, activeElement]);
 
-    function renderView() {
+    function renderView(){
         switch (view) {
             case Views.ROUTES:
                 return (
@@ -46,25 +58,35 @@ function UserPanelComponent({
                     <MarkersListPanelComponent
                         inputText={inputText}
                         stops={stops}
-                        bikeStations={bikeStations}/>
+                        bikeStations={bikeStations}
+                        handleMarkerOnClick={handleMarkerOnClick}
+                    />
                 );
         }
     }
-
-    function chooseClickAction(action : string){ //TODO Implement logic
-        switch(action){
-            case MarkerAction.START:
-                //handle search for starting point
+    function handleMarkerOnClick(marker : MarkerPlace){ //triggered when Marker is selected
+        setSelectedMarker(marker);
+        switch(activeElement){
+            case "start":
+                //Set Start value to selectedMarker
+                if(startInput.length !== 0){
+                    setStartInput(marker.name)
+                    setTrip(prev => [marker.name, prev[1]]);
+                }
+                setActiveElement("destination")
                 break;
-            case MarkerAction.STOP:
-                //handle search for destination point
+            case "destination":
+                if(destinationInput.length !== 0){
+                    setDestinationInput(marker.name);
+                    setTrip(prev => [prev[0], marker.name]);
+                }
+                setActiveElement("")
                 break;
             default:
-                //switch to Route View
+                setView(Views.ROUTES);
+                break;
         }
     }
-
-
 
     return (
         <div>
@@ -75,8 +97,13 @@ function UserPanelComponent({
                     </div>
                     <div className="user-panel-item">
                         <TripSearchPanelComponent
-                            chooseClickAction={chooseClickAction}
-                            setInputText={setInputText}/>
+                            startInput={startInput}
+                            destinationInput={destinationInput}
+                            activeElement={activeElement}
+                            setStartInput={setStartInput}
+                            setDestinationInput={setDestinationInput}
+                            setActiveElement={setActiveElement}
+                        />
                     </div>
                     <div className="user-panel-item">{renderView()}
                     </div>

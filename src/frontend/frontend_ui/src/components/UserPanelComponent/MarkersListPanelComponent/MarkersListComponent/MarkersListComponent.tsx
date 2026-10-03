@@ -7,10 +7,12 @@ import type {MarkerPlace} from "../../../../models/MarkerPlace.ts";
 
 export interface MarkersListComponentProps {
     markers: MarkerPlace[];
+    handleMarkerOnClick: any;
 }
 
 function MarkersListComponent({
                                   markers,
+                                  handleMarkerOnClick
                               }: MarkersListComponentProps) {
 
     const [markersCount, setMarkersCount] = useState(1);
@@ -33,6 +35,7 @@ function MarkersListComponent({
                         .map((marker: MarkerPlace) => {
                             return (
                                 <MarkerListItemComponent
+                                    handleMarkerOnClick={handleMarkerOnClick}
                                     marker={marker}
                                 />
                             );

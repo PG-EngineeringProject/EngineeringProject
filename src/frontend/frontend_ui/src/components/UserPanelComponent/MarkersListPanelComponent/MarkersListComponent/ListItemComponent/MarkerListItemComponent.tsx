@@ -2,7 +2,6 @@ import './MarkerListItemComponent.css'
 import type {MarkerPlace} from "../../../../../models/MarkerPlace.ts";
 import {isBusStop, isStop, isTramStop, type Stop} from "../../../../../models/Stop.ts";
 import {Bike, BusFront, TramFront} from "lucide-react";
-import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
 import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation.ts";
 import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
@@ -10,14 +9,14 @@ import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
+    handleMarkerOnClick: any;
 }
 
 function MarkerListItemComponent({
                                      marker,
+                                     handleMarkerOnClick
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
-    const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
-
     if (isStop(marker)) {
         const stop = marker as Stop;
         const busStop = isBusStop(stop);
@@ -28,11 +27,12 @@ function MarkerListItemComponent({
                 <div
                     key={stop.gtfsId}
                     className={'marker-list-item'}
-                    onClick={() => {
-                        setSelectedMarker(marker)
-                        setView(Views.ROUTES)
-                    }
-                    }>
+                    // onClick={() => {
+                    //     setSelectedMarker(marker)
+                    //     setView(Views.ROUTES)
+                    // }
+                    onClick={() => handleMarkerOnClick(marker)}
+                    >
                     <>
                         {busStop && tramStop && <div className={"ellipse bus-tram-background"}/>}
                         {busStop && !tramStop && <div className={"ellipse bus-background"}/>}
@@ -62,7 +62,7 @@ function MarkerListItemComponent({
             <>
                 <div className={'marker-list-item'}
                      onClick={() => {
-                         setSelectedMarker(marker)
+                         handleMarkerOnClick(marker)
                          setView(Views.ROUTES)
                      }}>
                     <div className={"ellipse bike-background"}/>
