@@ -20,32 +20,25 @@ function MarkersListPanelComponent({inputText,
                                    }: MarkersListPanelComponentProps) {
     const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
 
+    function compareNames(a : string, b : string): number {
+        let index = 0;
+        while((a.charCodeAt(index) === b.charCodeAt(index))) index++;
+        return a.charCodeAt(index) - b.charCodeAt(index);
+    }
+
     //Sorting markers
     const stopMarkers = useMemo(() => {
        return stops
-            .sort((a, b) => a.name.charCodeAt(0) - b.name.charCodeAt(0))
-            .sort((a, b) => {
-                const numA = a.name.split(" ");
-                const numB = b.name.split(" ");
-                return Number(numA[numA.length - 1]) - Number(numB[numB.length - 1]);
-            });
+            .sort((a, b) => compareNames(a.name.toLowerCase(), b.name.toLowerCase()))
     }, [stops])
 
     const bikeStationsMarkers = useMemo(() => {
-        console.log("bikes MEMO")
-        const sortedBikeStations= bikeStations
-            .sort((a, b) => a.name.charCodeAt(0) - b.name.charCodeAt(0))
-            .sort((a, b) => {
-                const numA = a.name.split(" ");
-                const numB = b.name.split(" ");
-                return Number(numA[numA.length - 1]) - Number(numB[numB.length - 1]);
-            });
-        return sortedBikeStations;
+        return bikeStations
+            .sort((a, b) => compareNames(a.name.toLowerCase(), b.name.toLowerCase()))
     }, [bikeStations])
 
     //Filtering markers
     const markers = useMemo(() => {
-        console.log("Filter memo")
         let result : MarkerPlace[];
         if (filter == MarkerFilter.BIKE) {
             result =  bikeStationsMarkers;
@@ -65,7 +58,7 @@ function MarkersListPanelComponent({inputText,
             ((inputText==="") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //TODO consider removing lowerCase handling for better performance
     }, [filter, inputText, stopMarkers, bikeStationsMarkers]);
 
-
+    console.log(stopMarkers)
     return (
         <div className="user-panel-markers-list">
             <div className="markers-list-item">

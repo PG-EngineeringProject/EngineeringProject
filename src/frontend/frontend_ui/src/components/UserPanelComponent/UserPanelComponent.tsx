@@ -6,9 +6,10 @@ import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {Views} from "../../utils/Views.ts";
 import {MarkerAction} from '../../utils/MarkerAction.ts'
-import {useState} from "react";
+import {useMemo, useState} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
+import {useActiveElement} from "@reactuses/core";
 
 
 export interface UserPanelComponentProps {
@@ -27,6 +28,12 @@ function UserPanelComponent({
     const [view, setView] = useState<Views>(Views.MARKERS);
     const [inputText, setInputText] = useState<string>("");
     const [currentSearch, setCurrentSearch] = useState<string>("");
+
+    const [trip, setTrip] = useState<[string,string]>(["",""]);
+    const activeElement = useActiveElement<HTMLElement>();
+    const activeElementId = useMemo(() => {
+        return activeElement?.id;
+    }, [activeElement]);
 
     function renderView() {
         switch (view) {
