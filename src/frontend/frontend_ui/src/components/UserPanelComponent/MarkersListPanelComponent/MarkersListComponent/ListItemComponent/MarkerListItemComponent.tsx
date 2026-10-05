@@ -8,7 +8,6 @@ import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
 import {useSyncExternalStore} from "react";
 import {selectedMarkerStore} from "../../../../MarkerPlaceComponents/SelectedMarkerStore.ts";
-import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
@@ -18,7 +17,6 @@ function MarkerListItemComponent({
                                      marker,
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
-    const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
     useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
 
     if (isStop(marker)) {
@@ -33,7 +31,6 @@ function MarkerListItemComponent({
                     className={'marker-list-item'}
                     onClick={() => {
                         selectedMarkerStore.setSelectedMarker(marker)
-                        setSelectedMarker(marker)
                         setView(Views.ROUTES)
                     }
                     }>
@@ -67,7 +64,6 @@ function MarkerListItemComponent({
                 <div className={'marker-list-item'}
                      onClick={() => {
                          selectedMarkerStore.setSelectedMarker(marker)
-                         setSelectedMarker(marker)
                          setView(Views.ROUTES)
                      }}>
                     <div className={"ellipse bike-background"}/>

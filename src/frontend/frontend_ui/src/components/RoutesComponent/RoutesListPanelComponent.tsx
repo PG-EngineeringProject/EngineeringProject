@@ -6,7 +6,6 @@ import {useState, useEffect, useSyncExternalStore} from 'react';
 import axios from 'axios';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
-import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
 import {selectedMarkerStore} from "../MarkerPlaceComponents/SelectedMarkerStore.ts";
 
 async function fetchDepartures(selectedMarkerId: string | undefined) : Promise<Departure[]> {
@@ -24,10 +23,12 @@ async function fetchDepartures(selectedMarkerId: string | undefined) : Promise<D
 
 function RoutesListPanelComponent() {
     const [view, setView] = useViewContext();
-    const [selectedMarker, setSelectedMarker] = useSelectedMarkerPlaceContext();
+    const selectedMarker = useSyncExternalStore(
+        selectedMarkerStore.subscribe,
+        selectedMarkerStore.getSnapshot
+    );
     const [departures, setDepartures] = useState<Departure[]>([]);
     const [active, setActive] = useState<boolean>(false);
-    useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
 
     const {
       data: departuresData,
@@ -63,7 +64,7 @@ function RoutesListPanelComponent() {
         <button onClick={() =>{
             setView(Views.MARKERS);
             selectedMarkerStore.setSelectedMarker(null);
-            setSelectedMarker(null);}
+            }
         } className="return-button">
           ⭠
         </button>
