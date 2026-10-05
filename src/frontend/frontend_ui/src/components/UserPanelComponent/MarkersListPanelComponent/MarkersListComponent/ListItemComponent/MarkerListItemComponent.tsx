@@ -2,11 +2,13 @@ import './MarkerListItemComponent.css'
 import type {MarkerPlace} from "../../../../../models/MarkerPlace.ts";
 import {isBusStop, isStop, isTramStop, type Stop} from "../../../../../models/Stop.ts";
 import {Bike, BusFront, TramFront} from "lucide-react";
-import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
 import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation.ts";
 import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
+import {useSyncExternalStore} from "react";
+import {selectedMarkerStore} from "../../../../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
@@ -17,6 +19,7 @@ function MarkerListItemComponent({
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
     const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
+    useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
 
     if (isStop(marker)) {
         const stop = marker as Stop;
@@ -29,6 +32,7 @@ function MarkerListItemComponent({
                     key={stop.gtfsId}
                     className={'marker-list-item'}
                     onClick={() => {
+                        selectedMarkerStore.setSelectedMarker(marker)
                         setSelectedMarker(marker)
                         setView(Views.ROUTES)
                     }
@@ -62,6 +66,7 @@ function MarkerListItemComponent({
             <>
                 <div className={'marker-list-item'}
                      onClick={() => {
+                         selectedMarkerStore.setSelectedMarker(marker)
                          setSelectedMarker(marker)
                          setView(Views.ROUTES)
                      }}>

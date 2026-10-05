@@ -1,12 +1,13 @@
 import "./RoutesListPanelComponent.css";
 import { useQuery } from "@tanstack/react-query";
 import type {Departure} from "../../models/Departure.ts";
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useSyncExternalStore} from 'react';
 
 import axios from 'axios';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
+import {selectedMarkerStore} from "../MarkerPlaceComponents/SelectedMarkerStore.ts";
 
 async function fetchDepartures(selectedMarkerId: string | undefined) : Promise<Departure[]> {
     if (!selectedMarkerId) throw new Error("currStop is null");
@@ -26,6 +27,7 @@ function RoutesListPanelComponent() {
     const [selectedMarker, setSelectedMarker] = useSelectedMarkerPlaceContext();
     const [departures, setDepartures] = useState<Departure[]>([]);
     const [active, setActive] = useState<boolean>(false);
+    useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
 
     const {
       data: departuresData,
@@ -60,6 +62,7 @@ function RoutesListPanelComponent() {
       <div className="routes-container-item">
         <button onClick={() =>{
             setView(Views.MARKERS);
+            selectedMarkerStore.setSelectedMarker(null);
             setSelectedMarker(null);}
         } className="return-button">
           ⭠

@@ -1,21 +1,29 @@
 import "../MarkerPlaceComponent.css";
 import {isBusStop, isTramStop, type Stop} from "../../../models/Stop.ts";
 import {Marker} from "react-leaflet";
-import {useEffect, useMemo, useRef} from "react";
+import {memo, useEffect, useMemo, useRef, useSyncExternalStore} from "react";
 import type {Route} from "../../../models/Route.ts";
 import StopPopup from "./StopPopup.tsx";
-import {useSelectedMarkerPlaceContext} from "../../../contexts/SelectedMarkerPlaceContext.ts";
 import L from "leaflet";
 import {renderToStaticMarkup} from "react-dom/server";
 import {BusFront, TramFront} from "lucide-react";
 import BusTramIcon from "../../BusTramMarkerIcon/BusTramIcon.tsx";
+import {selectedMarkerStore} from "../SelectedMarkerStore.ts";
+
+const ICON_CONFIG = {
+    NORMAL_SIZE: 36,
+    FOCUS_SIZE: 64,
+} as const;
 
 export interface StopComponentProps {
     markerPlace: Stop;
 }
 
-function StopComponent({markerPlace}: StopComponentProps) {
-    const [selectedMarker,] = useSelectedMarkerPlaceContext();
+export const StopComponent = memo(function StopComponent({markerPlace}: StopComponentProps) {
+    const isSelected = useSyncExternalStore(
+        selectedMarkerStore.subscribe,
+        () => selectedMarkerStore.getSnapshot() != null && selectedMarkerStore.getSnapshot()?.id === markerPlace.id
+    );
     const markerRef = useRef<L.Marker>(null);
 
     const sortedRoutes = useMemo(() => {
@@ -83,28 +91,15 @@ function StopComponent({markerPlace}: StopComponentProps) {
     const handleMarkerFocus = () => {
         if (markerRef.current) {
             console.log("Setting focus icon");
-            markerRef.current.setIcon(getCustomIcon(stop, 64, true));
+            markerRef.current.setIcon(getCustomIcon(stop, ICON_CONFIG.FOCUS_SIZE, true));
         }
     }
 
-    const handleOpenPopup = () => {
-        console.log("Opening popup...");
-        if (markerRef.current) {
-            markerRef.current.openPopup();
-        }
-    };
-
     useEffect(() => {
-        if (selectedMarker && selectedMarker.id === markerPlace.id) {
+        if (isSelected) {
             handleMarkerFocus();
-
-            // const timer = setTimeout(() => {
-            //     handleOpenPopup();
-            // }, 1000);
-            //
-            // return () => clearTimeout(timer);
         }
-    }, [selectedMarker, markerPlace.id]);
+    }, [isSelected]);
 
     const eventHandlers = useMemo(
         () => ({
@@ -117,15 +112,18 @@ function StopComponent({markerPlace}: StopComponentProps) {
         []
     );
 
+    console.log(`Rendering marker ID=${markerPlace.id}`);
+
     return (
         <Marker
             ref={markerRef}
             eventHandlers={eventHandlers}
-            icon={getCustomIcon(stop, 36)}
+            icon={getCustomIcon(stop, ICON_CONFIG.NORMAL_SIZE)}
             position={[stop.lat, stop.lon]}>
             <StopPopup stop={stop}/>
         </Marker>
     );
-}
+
+});
 
 export default StopComponent;
