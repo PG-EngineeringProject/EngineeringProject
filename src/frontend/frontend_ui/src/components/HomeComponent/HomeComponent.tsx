@@ -51,14 +51,12 @@ function HomeComponent() {
     });
 
     useEffect(() => {
-        console.log("USE EFFECT")
         const handleResize = () => {
             const windowState = window.innerWidth <= 480;
             setIsMobile(windowState);
             console.log(windowState ? "Mobile view" : "Desktop view");
         }
         if (stopsData && bikeStationsData) {
-            console.log("DATA FETCHED");
             setStops(stopsData.map((stop: Stop) => stop));
             setBikeStations(bikeStationsData.map((bikeStation: BikeStation) => bikeStation));
         }
@@ -90,7 +88,6 @@ function HomeComponent() {
             return bikeStation;
         })
     }
-
     return (
         <SelectedMarkerPlaceContext.Provider value={{selectedMarker, setSelectedMarker}}>
             <div className="home-page">
@@ -132,8 +129,7 @@ function HomeComponent() {
                             />
                         </div>
                         <div className="home-page-item">
-                            {/*<MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>*/}
-                            <MapComponent markers={[]} />
+                            <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>
                         </div>
                     </>
                 )}

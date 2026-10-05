@@ -1,7 +1,11 @@
 import "./TripSearchPanelComponent.css";
 import {ArrowDownUp} from "lucide-react";
-import {type SetStateAction} from "react";
+import {type SetStateAction, useEffect, useState} from "react";
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
+import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
+import {Views} from "../../../utils/Views.ts";
+import {useSelectedMarkerPlaceContext} from "../../../contexts/SelectedMarkerPlaceContext.ts";
+import {useViewContext} from "../../../contexts/ViewContext.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -12,30 +16,44 @@ export interface TripSearchPanelComponentProps {
     setDestinationInput: React.Dispatch<SetStateAction<string>>
 };
 
-function TripSearchPanelComponent({startInput, destinationInput, activeElement, setActiveElement, setStartInput, setDestinationInput} : TripSearchPanelComponentProps) {
+function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch<SetStateAction<string>>}) {
+
+    const [startInput, setStartInput] = useState<string>("");
+    const [destinationInput, setDestinationInput] = useState<string>("");
+    const [activeElement, setActiveElement] = useState<MarkerAction>(MarkerAction.NONE);
+    const [selectedMarker,] = useSelectedMarkerPlaceContext();
 
     function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
         switch (e.target.id) {
             case MarkerAction.START:
-                setActiveElement(MarkerAction.START);
                 setStartInput(e.target.value);
+                if (activeElement === MarkerAction.START) {
+                    setInputText(e.target.value);
+                }
                 break;
             case MarkerAction.DESTINATION:
-                setActiveElement(MarkerAction.DESTINATION);
                 setDestinationInput(e.target.value);
+                if (activeElement === MarkerAction.DESTINATION) {
+                    setInputText(e.target.value);
+                }
                 break;
             default:
-                setActiveElement(MarkerAction.NONE);
                 break;
         }
     }
-    //If there is an "focus", gather the inputText
-    //While the handleMarkerOnClick is triggered, the focus is no longer on the bar so set the MarkerValue as the bar value
-    //If none of the marker is selected then -> placeholder
-    console.log("ActiveElement: "+activeElement);
+
+    function onClickActiveElementReset(e : any){
+        if(e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title"){
+            console.log("ActiveElement reset")
+            setActiveElement(MarkerAction.NONE)
+        }
+    }
+
     return (
         <>
-            <div className="user-panel-search-container">
+            <div className="user-panel-search-container"
+                onClick = {((e)=>onClickActiveElementReset(e))}
+            >
                 <div
                     style={{
                         flex: 1,
@@ -44,12 +62,11 @@ function TripSearchPanelComponent({startInput, destinationInput, activeElement, 
                     }}
                 >
                     <div className="user-panel-search-bar"
-                         style={activeElement === MarkerAction.START ? {border:"2px solid #767676"} : {}}
+                         style={activeElement === MarkerAction.START ? {border:"2px solid #767676", transition: "0.5s"} : {}}
                     >
                         <div id={"source-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="start"
-                            value={(startInput !== "" ? startInput : "")}
                             className="search-bar-input"
                             placeholder="Przystanek startowy..."
                             onChange={(e) => handleInputChange(e)}
@@ -58,7 +75,7 @@ function TripSearchPanelComponent({startInput, destinationInput, activeElement, 
                     </div>
 
                     <div className="user-panel-search-bar"
-                         style={activeElement === MarkerAction.DESTINATION ? {border:"2px solid #767676"} : {}}
+                         style={activeElement === MarkerAction.DESTINATION ? {border:"2px solid #767676", transition: "0.5s"} : {}}
                     >
                         <div id={"destination-ellipse-icon"} className={"ellipse"}/>
                         <input
@@ -66,7 +83,6 @@ function TripSearchPanelComponent({startInput, destinationInput, activeElement, 
                             ref={(input) =>{
                                 if (activeElement === input?.id) input?.focus()
                             }}
-                            value={(destinationInput !== "" ? destinationInput : "")}
                             className="search-bar-input"
                             placeholder="Przystanek końcowy..."
                             onChange={(e) => handleInputChange(e)}

@@ -5,13 +5,9 @@ import MarkersListPanelComponent from "./MarkersListPanelComponent/MarkersListPa
 import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {Views} from "../../utils/Views.ts";
-import {MarkerAction} from '../../utils/MarkerAction.ts'
-import {useMemo, useState} from "react";
+import {useDeferredValue, useState} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
-import type {MarkerPlace} from "../../models/MarkerPlace.ts";
-import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
-
 
 export interface UserPanelComponentProps {
     isMobile: boolean;
@@ -27,22 +23,16 @@ function UserPanelComponent({
                                 bikeStations,
                             }: UserPanelComponentProps) {
     const [view, setView] = useState<Views>(Views.MARKERS);
-    const [trip, setTrip] = useState<[string,string]>(["",""]); //For future map logic
-    const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
-    const [startInput, setStartInput] = useState<string>("");
-    const [destinationInput, setDestinationInput] = useState<string>("");
-    const [activeElement, setActiveElement] = useState<MarkerAction>(MarkerAction.NONE);
 
-    const inputText = useMemo(() => { //Used for MarkerListFiltering
-        switch (activeElement) {
-            case MarkerAction.START:
-                return startInput;
-            case MarkerAction.DESTINATION:
-                return destinationInput;
-            default:
-                return "";
-        }
-    }, [startInput, destinationInput, activeElement]);
+    /*TODO
+    * Currently focusing each bar causes whole MarkersList rerender
+    * which is not acceptable as it causing freezes. Logic of start/destination Inputs
+    *  must be relocated to TripSearchPanelComponent, ?activeElement aswell? Then
+    * setting the MarkerAction.NONE should be moved too. UserPanel must be only
+    * aware of inputText which should be passed as a state to TripSearchPanelComponent
+    * */
+    const [inputText, setInputText] = useState<string>("");
+    const deferredInput = useDeferredValue(inputText);
 
     function renderView(){
         switch (view) {
@@ -53,52 +43,16 @@ function UserPanelComponent({
             default:
                 return (
                     <MarkersListPanelComponent
-                        inputText={inputText}
+                        inputText={deferredInput}
                         stops={stops}
                         bikeStations={bikeStations}
-                        handleMarkerOnClick={handleMarkerOnClick}
                     />
                 );
         }
     }
-    function handleMarkerOnClick(marker : MarkerPlace){ //triggered when Marker is selected
-        setSelectedMarker(marker);
-        switch(activeElement){
-            case MarkerAction.START:
-                //Set Start value to selectedMarker
-                if(startInput.length !== 0){
-                    setStartInput(marker.name)
-                    setTrip(prev => [marker.name, prev[1]]);
-                    setActiveElement(MarkerAction.DESTINATION)
-                }else{
-                    setActiveElement(MarkerAction.NONE)
-                }
-                break;
-            case MarkerAction.DESTINATION:
-                if(destinationInput.length !== 0){
-                    setDestinationInput(marker.name);
-                    setTrip(prev => [prev[0], marker.name]);
-                }
-                setActiveElement(MarkerAction.NONE)
-                break;
-            default:
-                setView(Views.ROUTES);
-                break;
-        }
-    }
-
-    function onClickHandle(e : any){
-        console.log(e)
-        if(e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title"){
-            console.log("ActiveElement reset")
-            setActiveElement(MarkerAction.NONE)
-        }
-    }
 
     return (
-        <div
-            onClick = {(e) => onClickHandle(e)}
-        >
+        <div>
             <ViewContext.Provider value={{view, setView}}>
                 <div className="user-panel">
                     <div className="user-panel-item">
@@ -106,12 +60,7 @@ function UserPanelComponent({
                     </div>
                     <div className="user-panel-item">
                         <TripSearchPanelComponent
-                            startInput={startInput}
-                            destinationInput={destinationInput}
-                            activeElement={activeElement}
-                            setStartInput={setStartInput}
-                            setDestinationInput={setDestinationInput}
-                            setActiveElement={setActiveElement}
+                            setInputText={setInputText}
                         />
                     </div>
                     <div className="user-panel-item">{renderView()}

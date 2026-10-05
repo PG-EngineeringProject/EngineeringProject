@@ -6,6 +6,7 @@ import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation
 import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
+import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
@@ -17,6 +18,7 @@ function MarkerListItemComponent({
                                      handleMarkerOnClick
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
+    const [,setSelectedMarker] = useSelectedMarkerPlaceContext();
     if (isStop(marker)) {
         const stop = marker as Stop;
         const busStop = isBusStop(stop);
@@ -27,7 +29,7 @@ function MarkerListItemComponent({
                 <div
                     key={stop.gtfsId}
                     className={'marker-list-item'}
-                    onClick={() => handleMarkerOnClick(marker)}
+                    onClick={() => setSelectedMarker(marker)}
                     >
                     <>
                         {busStop && tramStop && <div className={"ellipse bus-tram-background"}/>}
