@@ -21,7 +21,33 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
     const [startInput, setStartInput] = useState<string>("");
     const [destinationInput, setDestinationInput] = useState<string>("");
     const [activeElement, setActiveElement] = useState<MarkerAction>(MarkerAction.NONE);
-    const [selectedMarker,] = useSelectedMarkerPlaceContext();
+    const [selectedMarker, setSelectedMarker] = useSelectedMarkerPlaceContext();
+    const [view,setView] = useViewContext();
+    const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
+
+
+    useEffect(() => {
+        if(selectedMarker !== null){ //if the marker was selected
+            switch(activeElement){
+                case MarkerAction.START:
+                    setStartInput(selectedMarker.name)
+                    setTrip((prev) => [selectedMarker, prev[1]])
+                    setSelectedMarker(null);
+                    setActiveElement(MarkerAction.DESTINATION)
+                    break;
+                case MarkerAction.DESTINATION:
+                    setDestinationInput(selectedMarker.name)
+                    setTrip((prev) => [prev[0], selectedMarker])
+                    setSelectedMarker(null);
+                    break;
+                default:
+                    setView(Views.ROUTES);
+                    break;
+            }
+        }
+    }, [selectedMarker, activeElement, setView, setSelectedMarker]);
+
+
 
     function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
         switch (e.target.id) {
@@ -49,6 +75,8 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
         }
     }
 
+    console.log("Current Trip: " + trip[0]?.name +" "+trip[1]?.name);
+
     return (
         <>
             <div className="user-panel-search-container"
@@ -68,6 +96,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
                         <input
                             id="start"
                             className="search-bar-input"
+                            value={startInput !== "" ? startInput : ""}
                             placeholder="Przystanek startowy..."
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => setActiveElement(MarkerAction.START)}
@@ -84,6 +113,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
                                 if (activeElement === input?.id) input?.focus()
                             }}
                             className="search-bar-input"
+                            value={destinationInput !== "" ? destinationInput : ""}
                             placeholder="Przystanek końcowy..."
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => setActiveElement(MarkerAction.DESTINATION)}

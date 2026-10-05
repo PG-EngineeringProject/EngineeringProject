@@ -8,6 +8,7 @@ import {Views} from "../../utils/Views.ts";
 import {useDeferredValue, useState} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
+import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
 
 export interface UserPanelComponentProps {
     isMobile: boolean;
@@ -23,14 +24,6 @@ function UserPanelComponent({
                                 bikeStations,
                             }: UserPanelComponentProps) {
     const [view, setView] = useState<Views>(Views.MARKERS);
-
-    /*TODO
-    * Currently focusing each bar causes whole MarkersList rerender
-    * which is not acceptable as it causing freezes. Logic of start/destination Inputs
-    *  must be relocated to TripSearchPanelComponent, ?activeElement aswell? Then
-    * setting the MarkerAction.NONE should be moved too. UserPanel must be only
-    * aware of inputText which should be passed as a state to TripSearchPanelComponent
-    * */
     const [inputText, setInputText] = useState<string>("");
     const deferredInput = useDeferredValue(inputText);
 

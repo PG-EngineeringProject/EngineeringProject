@@ -129,7 +129,8 @@ function HomeComponent() {
                             />
                         </div>
                         <div className="home-page-item">
-                            <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>
+                        {/*    <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>*/}
+                        <MapComponent markers = {[]}/>
                         </div>
                     </>
                 )}
