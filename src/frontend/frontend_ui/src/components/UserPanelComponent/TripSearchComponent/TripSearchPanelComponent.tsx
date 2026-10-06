@@ -1,11 +1,11 @@
 import "./TripSearchPanelComponent.css";
 import {ArrowDownUp} from "lucide-react";
-import {type SetStateAction, useEffect, useState} from "react";
+import {type SetStateAction, useEffect, useState, useSyncExternalStore} from "react";
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
 import {Views} from "../../../utils/Views.ts";
-import {useSelectedMarkerPlaceContext} from "../../../contexts/SelectedMarkerPlaceContext.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
+import {selectedMarkerStore} from "../../MarkerPlaceComponents/SelectedMarkerStore.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -21,8 +21,11 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
     const [startInput, setStartInput] = useState<string>("");
     const [destinationInput, setDestinationInput] = useState<string>("");
     const [activeElement, setActiveElement] = useState<MarkerAction>(MarkerAction.NONE);
-    const [selectedMarker, setSelectedMarker] = useSelectedMarkerPlaceContext();
-    const [view,setView] = useViewContext();
+    const selectedMarker = useSyncExternalStore(
+        selectedMarkerStore.subscribe,
+        selectedMarkerStore.getSnapshot
+    );
+    const [, setView] = useViewContext();
     const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
 
 
@@ -32,20 +35,20 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
                 case MarkerAction.START:
                     setStartInput(selectedMarker.name)
                     setTrip((prev) => [selectedMarker, prev[1]])
-                    setSelectedMarker(null);
+                    selectedMarkerStore.setSelectedMarker(null);
                     setActiveElement(MarkerAction.DESTINATION)
                     break;
                 case MarkerAction.DESTINATION:
                     setDestinationInput(selectedMarker.name)
                     setTrip((prev) => [prev[0], selectedMarker])
-                    setSelectedMarker(null);
+                    selectedMarkerStore.setSelectedMarker(null);
                     break;
                 default:
                     setView(Views.ROUTES);
                     break;
             }
         }
-    }, [selectedMarker, activeElement, setView, setSelectedMarker]);
+    }, [selectedMarker, activeElement, setView]);
 
 
 

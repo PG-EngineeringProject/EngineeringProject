@@ -6,19 +6,19 @@ import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation
 import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
-import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
+import {useSyncExternalStore} from "react";
+import {selectedMarkerStore} from "../../../../MarkerPlaceComponents/SelectedMarkerStore.ts";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
-    handleMarkerOnClick: any;
 }
 
 function MarkerListItemComponent({
                                      marker,
-                                     handleMarkerOnClick
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
-    const [,setSelectedMarker] = useSelectedMarkerPlaceContext();
+    useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
+
     if (isStop(marker)) {
         const stop = marker as Stop;
         const busStop = isBusStop(stop);
@@ -29,8 +29,11 @@ function MarkerListItemComponent({
                 <div
                     key={stop.gtfsId}
                     className={'marker-list-item'}
-                    onClick={() => setSelectedMarker(marker)}
-                    >
+                    onClick={() => {
+                        selectedMarkerStore.setSelectedMarker(marker)
+                        setView(Views.ROUTES)
+                    }
+                    }>
                     <>
                         {busStop && tramStop && <div className={"ellipse bus-tram-background"}/>}
                         {busStop && !tramStop && <div className={"ellipse bus-background"}/>}
@@ -60,7 +63,7 @@ function MarkerListItemComponent({
             <>
                 <div className={'marker-list-item'}
                      onClick={() => {
-                         handleMarkerOnClick(marker)
+                         selectedMarkerStore.setSelectedMarker(marker)
                          setView(Views.ROUTES)
                      }}>
                     <div className={"ellipse bike-background"}/>

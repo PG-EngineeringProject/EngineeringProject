@@ -5,8 +5,6 @@ import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {useState, useEffect} from "react";
 import "./HomeComponent.css";
-import type {MarkerPlace} from "../../models/MarkerPlace.ts";
-import {SelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
 
 async function fetchStops() {
     const res = await fetch("http://localhost:8080/api/stops");
@@ -23,8 +21,6 @@ async function fetchBikeStations() {
 }
 
 function HomeComponent() {
-    const [selectedMarker, setSelectedMarker] = useState<MarkerPlace | null>(null);
-
     const [isMobile, setIsMobile] = useState(false);
     const [panelActive, setPanelActive] = useState(false);
     const [stops, setStops] = useState([]);
@@ -89,7 +85,6 @@ function HomeComponent() {
         })
     }
     return (
-        <SelectedMarkerPlaceContext.Provider value={{selectedMarker, setSelectedMarker}}>
             <div className="home-page">
                 {isMobile ? (
                     <>
@@ -129,13 +124,12 @@ function HomeComponent() {
                             />
                         </div>
                         <div className="home-page-item">
-                        {/*    <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>*/}
+                            <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>
                         <MapComponent markers = {[]}/>
                         </div>
                     </>
                 )}
             </div>
-        </SelectedMarkerPlaceContext.Provider>
     );
 }
 

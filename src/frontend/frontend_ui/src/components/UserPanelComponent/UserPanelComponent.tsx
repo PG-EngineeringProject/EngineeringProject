@@ -8,7 +8,6 @@ import {Views} from "../../utils/Views.ts";
 import {useDeferredValue, useState} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
-import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
 
 export interface UserPanelComponentProps {
     isMobile: boolean;

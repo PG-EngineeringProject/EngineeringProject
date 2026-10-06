@@ -1,19 +1,27 @@
 import "../MarkerPlaceComponent.css";
 import type {BikeStation} from "../../../models/BikeStation.ts";
-import {useEffect, useMemo, useRef} from "react";
+import {memo, useEffect, useMemo, useRef, useSyncExternalStore} from "react";
 import {Marker} from "react-leaflet";
 import BikeStationPopup from "./BikeStationPopup.tsx";
 import {renderToStaticMarkup} from "react-dom/server";
 import {Bike} from "lucide-react";
 import L from "leaflet";
-import {useSelectedMarkerPlaceContext} from "../../../contexts/SelectedMarkerPlaceContext.ts";
+import {selectedMarkerStore} from "../SelectedMarkerStore.ts";
+
+const ICON_CONFIG = {
+    NORMAL_SIZE: 36,
+    FOCUS_SIZE: 64,
+} as const;
 
 export interface BikeStationComponentProps {
     markerPlace: BikeStation;
 }
 
-function BikeStationComponent({markerPlace}: BikeStationComponentProps) {
-    const [selectedMarker,] = useSelectedMarkerPlaceContext();
+export const BikeStationComponent = memo(function BikeStationComponent({markerPlace}: BikeStationComponentProps) {
+    const isSelected = useSyncExternalStore(
+        selectedMarkerStore.subscribe,
+        () => selectedMarkerStore.getSnapshot() != null && selectedMarkerStore.getSnapshot()?.id === markerPlace.id
+    );
     const bikeStation = markerPlace;
 
     const markerRef = useRef<L.Marker>(null);
@@ -47,15 +55,15 @@ function BikeStationComponent({markerPlace}: BikeStationComponentProps) {
     const handleMarkerFocus = () => {
         if (markerRef.current) {
             console.log("Setting focus icon");
-            markerRef.current.setIcon(getCustomIcon(60, true));
+            markerRef.current.setIcon(getCustomIcon(ICON_CONFIG.FOCUS_SIZE, true));
         }
     }
 
     useEffect(() => {
-        if (selectedMarker && selectedMarker.id === markerPlace.id) {
+        if (isSelected) {
             handleMarkerFocus();
         }
-    }, [selectedMarker, markerPlace.id]);
+    }, [isSelected]);
 
     const eventHandlers = useMemo(
         () => ({
@@ -72,11 +80,11 @@ function BikeStationComponent({markerPlace}: BikeStationComponentProps) {
         <Marker
             ref={markerRef}
             eventHandlers={eventHandlers}
-            icon={getCustomIcon(36)}
+            icon={getCustomIcon(ICON_CONFIG.NORMAL_SIZE)}
             position={[bikeStation.lat, bikeStation.lon]}>
             <BikeStationPopup bikeStation={bikeStation}/>
         </Marker>
     );
-}
+});
 
 export default BikeStationComponent;
