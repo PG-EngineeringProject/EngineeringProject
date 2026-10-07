@@ -58,8 +58,8 @@ public class DeparturesService {
                 .stoptimesWithoutPatterns()
                 .stream()
                 .map(departure -> {
-                     return new StopExtractedDepartures(extractTripId(
-                            departure.trip().gtfsId()),
+                     return new StopExtractedDepartures(
+                            departure.trip().gtfsId(),
                             departures.code(),
                             departure.trip()
                                     .route()

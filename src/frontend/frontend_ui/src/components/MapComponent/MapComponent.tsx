@@ -7,6 +7,7 @@ import {MapContainer, TileLayer} from "react-leaflet";
 import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/MarkersClusterGroupComponent.tsx";
 import MapHandler from "./MapHandler.tsx";
 import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import TripLineComponent from "../TripLineComponent/TripLineComponent.tsx";
 
 const MAP_CONFIG = {
     DEFAULT_CENTER: [54.37181, 18.61661] as [number, number],
@@ -59,6 +60,7 @@ function MapComponent({markers}: MapComponentProps) {
                 <MarkersClusterGroupComponent
                     markers={markers}
                 />
+                <TripLineComponent/>
             </MapContainer>
         </div>
     );

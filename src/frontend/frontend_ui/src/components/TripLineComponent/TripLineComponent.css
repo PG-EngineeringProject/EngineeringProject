@@ -1,0 +1,7 @@
+.tripLine {
+    stroke: magenta;
+    stroke-width: 6px;
+    stroke-opacity: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
