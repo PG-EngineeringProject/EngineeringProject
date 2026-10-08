@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pg.otppassthrough.dto.models.VehiclePosition;
@@ -20,7 +21,7 @@ public class VehiclePositionsController {
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<VehiclePosition> getVehiclePositionById(String id) {
+    public ResponseEntity<VehiclePosition> getVehiclePositionById(@PathVariable String id) {
         VehiclePosition vehiclePosition = vehiclePositionsService.getVehiclePositionById(id);
 
         return ResponseEntity.ok(vehiclePosition);
