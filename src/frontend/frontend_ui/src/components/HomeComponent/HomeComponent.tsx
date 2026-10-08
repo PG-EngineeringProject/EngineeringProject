@@ -9,14 +9,14 @@ import "./HomeComponent.css";
 async function fetchStops() {
     const res = await fetch("http://localhost:8080/api/stops");
     if (!res.ok) throw new Error("Error fetching stops");
-    console.log("STOPS: ", res.json);
+    // console.log("STOPS: ", res.json);
     return res.json();
 }
 
 async function fetchBikeStations() {
     const res = await fetch("http://localhost:8080/api/bikes/stations");
     if (!res.ok) throw new Error("Error fetching bike stations");
-    console.log("BIKE STATIONS: ", res.json);
+    // console.log("BIKE STATIONS: ", res.json);
     return res.json();
 }
 
@@ -50,7 +50,7 @@ function HomeComponent() {
         const handleResize = () => {
             const windowState = window.innerWidth <= 480;
             setIsMobile(windowState);
-            console.log(windowState ? "Mobile view" : "Desktop view");
+            // console.log(windowState ? "Mobile view" : "Desktop view");
         }
         if (stopsData && bikeStationsData) {
             setStops(stopsData.map((stop: Stop) => stop));
@@ -68,7 +68,7 @@ function HomeComponent() {
 
     function showPanel(visible: boolean) {
         setPanelActive(visible);
-        console.log("Panel closed");
+        // console.log("Panel closed");
     }
 
     function mapStops(stops: Stop[]) {

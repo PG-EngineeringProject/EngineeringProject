@@ -90,7 +90,7 @@ export const StopComponent = memo(function StopComponent({markerPlace}: StopComp
 
     const handleMarkerFocus = () => {
         if (markerRef.current) {
-            console.log("Setting focus icon");
+            // console.log("Setting focus icon");
             markerRef.current.setIcon(getCustomIcon(stop, ICON_CONFIG.FOCUS_SIZE, true));
         }
     }
@@ -112,7 +112,7 @@ export const StopComponent = memo(function StopComponent({markerPlace}: StopComp
         []
     );
 
-    console.log(`Rendering marker ID=${markerPlace.id}`);
+    // console.log(`Rendering marker ID=${markerPlace.id}`);
 
     return (
         <Marker

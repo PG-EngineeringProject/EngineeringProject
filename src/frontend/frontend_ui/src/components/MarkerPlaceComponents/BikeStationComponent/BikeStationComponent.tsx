@@ -54,7 +54,7 @@ export const BikeStationComponent = memo(function BikeStationComponent({markerPl
 
     const handleMarkerFocus = () => {
         if (markerRef.current) {
-            console.log("Setting focus icon");
+            // console.log("Setting focus icon");
             markerRef.current.setIcon(getCustomIcon(ICON_CONFIG.FOCUS_SIZE, true));
         }
     }

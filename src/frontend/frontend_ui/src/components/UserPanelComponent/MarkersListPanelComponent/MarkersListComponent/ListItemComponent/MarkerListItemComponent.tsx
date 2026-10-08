@@ -8,6 +8,7 @@ import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
 import {useSyncExternalStore} from "react";
 import {selectedMarkerStore} from "../../../../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {useTripContext} from "../../../../../contexts/TripContext.ts";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
@@ -17,6 +18,7 @@ function MarkerListItemComponent({
                                      marker,
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
+    const [trip, ] = useTripContext();
     useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
 
     if (isStop(marker)) {
@@ -31,7 +33,7 @@ function MarkerListItemComponent({
                     className={'marker-list-item'}
                     onClick={() => {
                         selectedMarkerStore.setSelectedMarker(marker)
-                        setView(Views.ROUTES)
+                        if(trip[0] === undefined && trip[1] === undefined) setView(Views.ROUTES)
                     }
                     }>
                     <>
@@ -40,7 +42,6 @@ function MarkerListItemComponent({
                         {!busStop && tramStop && <div className={"ellipse tram-background"}/>}
                     </>
                     <div
-                        style={stop.name.length <= 28 ? {paddingTop: "12px"} : {}}
                         className={"marker-title"}>{stop.name}</div>
                     <div className={'vehicle-type'}>
                         {busStop && tramStop &&
@@ -64,7 +65,6 @@ function MarkerListItemComponent({
                 <div className={'marker-list-item'}
                      onClick={() => {
                          selectedMarkerStore.setSelectedMarker(marker)
-                         setView(Views.ROUTES)
                      }}>
                     <div className={"ellipse bike-background"}/>
                     <span className={'marker-title'}>{bikeStation.name}</span>

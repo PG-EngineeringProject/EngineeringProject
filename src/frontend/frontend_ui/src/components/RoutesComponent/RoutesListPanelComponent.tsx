@@ -17,7 +17,7 @@ async function fetchDepartures(selectedMarkerId: string | undefined) : Promise<D
     });
     if(response.status === 204) return [];
     if(response.status !== 200) throw new Error(`Fetching departures for ${selectedMarkerId} failed`);
-    console.log("FETCH")
+    // console.log("FETCH")
     return response.data;
 }
 
@@ -48,7 +48,7 @@ function RoutesListPanelComponent() {
             setActive(false);
         }else{
             setActive(true);
-            console.log("Departures not present yet...");
+            // console.log("Departures not present yet...");
         }
     }, [departuresData, selectedMarker]);
 

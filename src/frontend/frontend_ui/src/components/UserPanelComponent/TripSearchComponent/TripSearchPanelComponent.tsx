@@ -2,10 +2,10 @@ import "./TripSearchPanelComponent.css";
 import {ArrowDownUp} from "lucide-react";
 import {type SetStateAction, useEffect, useState, useSyncExternalStore} from "react";
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
-import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
 import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {useTripContext} from "../../../contexts/TripContext.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -26,8 +26,8 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
         selectedMarkerStore.getSnapshot
     );
     const [, setView] = useViewContext();
-    const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
-
+    //const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
+    const [trip, setTrip] = useTripContext();
 
     useEffect(() => {
         if(selectedMarker !== null){ //if the marker was selected
@@ -37,20 +37,21 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
                     setTrip((prev) => [selectedMarker, prev[1]])
                     selectedMarkerStore.setSelectedMarker(null);
                     setActiveElement(MarkerAction.DESTINATION)
+                    setInputText("");
                     break;
                 case MarkerAction.DESTINATION:
                     setDestinationInput(selectedMarker.name)
                     setTrip((prev) => [prev[0], selectedMarker])
                     selectedMarkerStore.setSelectedMarker(null);
+                    setInputText("");
                     break;
                 default:
+                    // console.log("SETTING ROUTES VIEW")
                     setView(Views.ROUTES);
                     break;
             }
         }
-    }, [selectedMarker, activeElement, setView]);
-
-
+    }, [selectedMarker, activeElement, setView, setTrip, setInputText]);
 
     function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
         switch (e.target.id) {
@@ -73,12 +74,12 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
 
     function onClickActiveElementReset(e : any){
         if(e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title"){
-            console.log("ActiveElement reset")
+            // console.log("ActiveElement reset")
             setActiveElement(MarkerAction.NONE)
         }
     }
 
-    console.log("Current Trip: " + trip[0]?.name +" "+trip[1]?.name);
+    // console.log("Current Trip: " + trip[0]?.name +" "+trip[1]?.name);
 
     return (
         <>
@@ -102,7 +103,11 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
                             value={startInput !== "" ? startInput : ""}
                             placeholder="Przystanek startowy..."
                             onChange={(e) => handleInputChange(e)}
-                            onClick={() => setActiveElement(MarkerAction.START)}
+                            onClick={() => {
+                                setActiveElement(MarkerAction.START)
+                                setInputText(startInput)
+                            }
+                        }
                         />
                     </div>
 
@@ -119,7 +124,10 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
                             value={destinationInput !== "" ? destinationInput : ""}
                             placeholder="Przystanek końcowy..."
                             onChange={(e) => handleInputChange(e)}
-                            onClick={() => setActiveElement(MarkerAction.DESTINATION)}
+                            onClick={() => {
+                                setActiveElement(MarkerAction.DESTINATION)
+                                setInputText(destinationInput);
+                            }}
                         />
                     </div>
                 </div>

@@ -65,7 +65,6 @@ function MarkersListPanelComponent({   inputText,
             </div>
             <div className="markers-list-item">
                 <MarkersListComponent markers={markers}
-                                      handleMarkerOnClick={() => {}}
                 />
             </div>
         </div>
