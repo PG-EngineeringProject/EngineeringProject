@@ -20,6 +20,14 @@ services:
       JAVA_MX: "8g"
     networks:
       - app_network
+  redis:
+    image: redis:alpine
+    container_name: redis
+    hostname: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - app_network
 
 networks:
   app_network:
