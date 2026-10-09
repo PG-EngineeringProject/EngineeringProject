@@ -28,6 +28,14 @@ services:
       - "6379:6379"
     networks:
       - app_network
+  redis_insight:
+    image: redis/redisinsight:latest
+    container_name: redis_insight
+    hostname: redis_insight
+    ports:
+      - "5540:5540"
+    networks:
+      - app_network
 
 networks:
   app_network:
