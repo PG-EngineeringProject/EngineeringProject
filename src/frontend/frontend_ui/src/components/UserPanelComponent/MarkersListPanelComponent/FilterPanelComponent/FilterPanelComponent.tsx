@@ -1,11 +1,9 @@
 import "./FilterPanelComponent.css";
 import {MarkerFilter} from "../../../../utils/MarkerFilter.ts";
+import {filterStore} from "./FilterStore.ts"
 
-export interface FilterPanelComponentProps {
-    setFilter: React.Dispatch<React.SetStateAction<MarkerFilter>>;
-}
+function FilterPanelComponent() {
 
-function FilterPanelComponent({setFilter}: FilterPanelComponentProps) {
     return (
         <div
             className={"user-panel-subcomponent"}
@@ -18,7 +16,7 @@ function FilterPanelComponent({setFilter}: FilterPanelComponentProps) {
                 <div>
                     <button
                         className={"filter-button all"}
-                        onClick={() => setFilter(MarkerFilter.ALL)}
+                        onClick={() => filterStore.setFilter(MarkerFilter.ALL)}
                     >
                         Wszystkie
                     </button>
@@ -26,7 +24,7 @@ function FilterPanelComponent({setFilter}: FilterPanelComponentProps) {
                 <div>
                     <button
                         className={"filter-button bus"}
-                        onClick={() => setFilter(MarkerFilter.BUS)}
+                        onClick={() => filterStore.setFilter(MarkerFilter.BUS)}
                     >
                         Autobus
                     </button>
@@ -34,7 +32,7 @@ function FilterPanelComponent({setFilter}: FilterPanelComponentProps) {
                 <div>
                     <button
                         className={"filter-button tram"}
-                        onClick={() => setFilter(MarkerFilter.TRAM)}
+                        onClick={() => filterStore.setFilter(MarkerFilter.TRAM)}
                     >
                         Tramwaj
                     </button>
@@ -42,7 +40,7 @@ function FilterPanelComponent({setFilter}: FilterPanelComponentProps) {
                 <div>
                     <button
                         className={"filter-button bike"}
-                        onClick={() => setFilter(MarkerFilter.BIKE)}
+                        onClick={() => filterStore.setFilter(MarkerFilter.BIKE)}
                     >
                         Rower
                     </button>

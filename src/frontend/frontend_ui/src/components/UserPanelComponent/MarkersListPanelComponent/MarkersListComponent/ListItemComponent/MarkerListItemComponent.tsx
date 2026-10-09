@@ -42,7 +42,7 @@ function MarkerListItemComponent({
                         {!busStop && tramStop && <div className={"ellipse tram-background"}/>}
                     </>
                     <div
-                        style={stop.name.length <= 28 ? {paddingTop: "12px"} : {}}
+                        style={stop.name.length <= 28 ? {paddingTop: "6px"} : {}}
                         className={"marker-title"}>{stop.name}</div>
                     <div className={'vehicle-type'}>
                         {busStop && tramStop &&

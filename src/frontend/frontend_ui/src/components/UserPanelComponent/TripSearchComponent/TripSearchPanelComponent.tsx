@@ -76,6 +76,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
         if(e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title"){
             // console.log("ActiveElement reset")
             setActiveElement(MarkerAction.NONE)
+            setInputText("");
         }
     }
 
