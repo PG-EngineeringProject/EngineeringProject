@@ -1,14 +1,16 @@
 import "./RoutesListPanelComponent.css";
 import { useQuery } from "@tanstack/react-query";
 import type {Departure} from "../../models/Departure.ts";
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useSyncExternalStore} from 'react';
 
 import axios from 'axios';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
-import {useSelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
+import {selectedMarkerStore} from "../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import type {Trip} from "../../models/Trip.ts";
+import {tripStore} from "../TripLineComponent/TripStore.ts";
 
-async function fetchDepartures(selectedMarkerId: string | undefined) : Promise<Departure[]> {
+async function fetchDepartures(selectedMarkerId: string | undefined): Promise<Departure[]> {
     if (!selectedMarkerId) throw new Error("currStop is null");
     const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`, {
         params: {
@@ -17,27 +19,56 @@ async function fetchDepartures(selectedMarkerId: string | undefined) : Promise<D
     });
     if(response.status === 204) return [];
     if(response.status !== 200) throw new Error(`Fetching departures for ${selectedMarkerId} failed`);
-    console.log("FETCH")
+    // console.log("FETCH")
     return response.data;
+}
+
+async function fetchTrip(tripId: string | undefined): Promise<Trip[]> {
+    console.log(`Fetching trip http://localhost:8080/api/trips/${tripId}`);
+    if (!tripId) throw new Error("tripId is null");
+    const res = await fetch(`http://localhost:8080/api/trips/${tripId}`);
+    if (!res.ok) throw new Error("Error fetching trip");
+    return res.json();
 }
 
 function RoutesListPanelComponent() {
     const [view, setView] = useViewContext();
-    const [selectedMarker, setSelectedMarker] = useSelectedMarkerPlaceContext();
+    const selectedMarker = useSyncExternalStore(
+        selectedMarkerStore.subscribe,
+        selectedMarkerStore.getSnapshot
+    );
+    const [tripId, setTripId] = useState<string | null>(null);
     const [departures, setDepartures] = useState<Departure[]>([]);
     const [active, setActive] = useState<boolean>(false);
 
     const {
-      data: departuresData,
-      isLoading: departuresIsLoading,
-      isError: departuresIsError,
-      error: departuresError,
+        data: departuresData,
+        isLoading: departuresIsLoading,
+        isError: departuresIsError,
+        error: departuresError,
     } = useQuery({
-      queryKey: ["departures"],
-      queryFn: () => fetchDepartures(selectedMarker?.id),
+        queryKey: ["departures"],
+        queryFn: () => fetchDepartures(selectedMarker?.id),
         refetchInterval: 20000, //TODO RECONSIDER TIME INTERVAL,
         enabled: active
     });
+
+    const {
+        data: tripData,
+    } = useQuery({
+        queryKey: ["trip", tripId],
+        queryFn: () => fetchTrip(tripId!),
+        enabled: tripId != null
+    });
+
+    useEffect(() => {
+        if (tripData && !Array.isArray(tripData)) {
+            console.log(tripData);
+            const trip = tripData;
+            console.log(`Setting trip to ${trip}`);
+            tripStore.setTrip(trip);
+        }
+    }, [tripData]);
 
     useEffect(() => {
         if(departuresData){
@@ -60,7 +91,9 @@ function RoutesListPanelComponent() {
       <div className="routes-container-item">
         <button onClick={() =>{
             setView(Views.MARKERS);
-            setSelectedMarker(null);}
+            selectedMarkerStore.setSelectedMarker(null);
+            tripStore.setTrip(null);
+            }
         } className="return-button">
           ⭠
         </button>
@@ -77,7 +110,10 @@ function RoutesListPanelComponent() {
                   .sort((a : Departure, b : Departure) => a.arrivesIn - b.arrivesIn)
                   .map((departure : Departure) => {
                 return (
-                    <div key={departure.shortTripId} className="routes-list-item">
+                    <div onClick={() => {
+                        console.log(`Trip id is now: ${departure.shortTripId}`)
+                        setTripId(departure.shortTripId)
+                    }} key={departure.shortTripId} className="routes-list-item">
                       <div className="route-info number">{departure.route}</div>
                       <div className="route-info">{departure.headSign}</div>
                       <div className="route-info">{departure.arrivesIn}</div>

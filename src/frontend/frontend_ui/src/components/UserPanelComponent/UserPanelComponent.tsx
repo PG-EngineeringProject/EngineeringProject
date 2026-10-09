@@ -5,10 +5,11 @@ import MarkersListPanelComponent from "./MarkersListPanelComponent/MarkersListPa
 import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {Views} from "../../utils/Views.ts";
-import {useState} from "react";
+import {useDeferredValue, useState} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
-
+import { TripContext } from "../../contexts/TripContext.ts";
+import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 
 export interface UserPanelComponentProps {
     isMobile: boolean;
@@ -24,8 +25,11 @@ function UserPanelComponent({
                                 bikeStations,
                             }: UserPanelComponentProps) {
     const [view, setView] = useState<Views>(Views.MARKERS);
+    const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null]);
+    const [inputText, setInputText] = useState<string>("");
+    const deferredInput = useDeferredValue(inputText);
 
-    function renderView() {
+    function renderView(){
         switch (view) {
             case Views.ROUTES:
                 return (
@@ -34,8 +38,10 @@ function UserPanelComponent({
             default:
                 return (
                     <MarkersListPanelComponent
+                        inputText={deferredInput}
                         stops={stops}
-                        bikeStations={bikeStations}/>
+                        bikeStations={bikeStations}
+                    />
                 );
         }
     }
@@ -43,12 +49,15 @@ function UserPanelComponent({
     return (
         <div>
             <ViewContext.Provider value={{view, setView}}>
+            <TripContext.Provider value={{trip,setTrip}}>
                 <div className="user-panel">
                     <div className="user-panel-item">
                         <AppHeader show={true}/>
                     </div>
                     <div className="user-panel-item">
-                        <TripSearchPanelComponent/>
+                        <TripSearchPanelComponent
+                            setInputText={setInputText}
+                        />
                     </div>
                     <div className="user-panel-item">{renderView()}
                     </div>
@@ -60,6 +69,7 @@ function UserPanelComponent({
                         Show Map
                     </div>
                 </div>
+            </TripContext.Provider>
             </ViewContext.Provider>
         </div>
     );

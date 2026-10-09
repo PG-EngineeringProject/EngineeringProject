@@ -2,11 +2,13 @@ import './MarkerListItemComponent.css'
 import type {MarkerPlace} from "../../../../../models/MarkerPlace.ts";
 import {isBusStop, isStop, isTramStop, type Stop} from "../../../../../models/Stop.ts";
 import {Bike, BusFront, TramFront} from "lucide-react";
-import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
 import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation.ts";
 import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
+import {useSyncExternalStore} from "react";
+import {selectedMarkerStore} from "../../../../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {useTripContext} from "../../../../../contexts/TripContext.ts";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
@@ -16,7 +18,8 @@ function MarkerListItemComponent({
                                      marker,
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
-    const [, setSelectedMarker] = useSelectedMarkerPlaceContext();
+    const [trip, ] = useTripContext();
+    useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
 
     if (isStop(marker)) {
         const stop = marker as Stop;
@@ -29,8 +32,8 @@ function MarkerListItemComponent({
                     key={stop.gtfsId}
                     className={'marker-list-item'}
                     onClick={() => {
-                        setSelectedMarker(marker)
-                        setView(Views.ROUTES)
+                        selectedMarkerStore.setSelectedMarker(marker)
+                        if(trip[0] === undefined && trip[1] === undefined) setView(Views.ROUTES)
                     }
                     }>
                     <>
@@ -62,8 +65,7 @@ function MarkerListItemComponent({
             <>
                 <div className={'marker-list-item'}
                      onClick={() => {
-                         setSelectedMarker(marker)
-                         setView(Views.ROUTES)
+                         selectedMarkerStore.setSelectedMarker(marker)
                      }}>
                     <div className={"ellipse bike-background"}/>
                     <span className={'marker-title'}>{bikeStation.name}</span>

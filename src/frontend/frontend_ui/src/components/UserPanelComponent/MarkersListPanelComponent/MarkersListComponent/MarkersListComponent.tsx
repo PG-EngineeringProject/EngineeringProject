@@ -18,18 +18,19 @@ function MarkersListComponent({
 
     useEffect(() => {
         if(inView){
-            console.log("INVIEW");
+            // console.log("INVIEW");
             setMarkersCount((prev) => prev + 1)
         }
     }, [inView, setMarkersCount]);
 
+    //TODO add transition styling to display of the MarkersList
     return (
         <div className="markers-list-container">
             <div className="markers-list">
                 <div className="results-counter">{markers.length} wyników</div>
                 <div>
                     {markers
-                        .slice(0, Math.min(markersCount*100, markers.length-1))
+                        .slice(0, Math.min(markersCount*100, markers.length))
                         .map((marker: MarkerPlace) => {
                             return (
                                 <MarkerListItemComponent
@@ -37,9 +38,8 @@ function MarkersListComponent({
                                 />
                             );
                         })}
-                    <div ref={ref}>Loading...</div>
+                    <div style={{color:"#1f1f1f"}} ref={ref}>.</div>
                 </div>
-
             </div>
         </div>
     );

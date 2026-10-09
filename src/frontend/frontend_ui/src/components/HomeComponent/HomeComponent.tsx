@@ -5,26 +5,22 @@ import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {useState, useEffect} from "react";
 import "./HomeComponent.css";
-import type {MarkerPlace} from "../../models/MarkerPlace.ts";
-import {SelectedMarkerPlaceContext} from "../../contexts/SelectedMarkerPlaceContext.ts";
 
 async function fetchStops() {
     const res = await fetch("http://localhost:8080/api/stops");
     if (!res.ok) throw new Error("Error fetching stops");
-    console.log("STOPS: ", res.json);
+    // console.log("STOPS: ", res.json);
     return res.json();
 }
 
 async function fetchBikeStations() {
     const res = await fetch("http://localhost:8080/api/bikes/stations");
     if (!res.ok) throw new Error("Error fetching bike stations");
-    console.log("BIKE STATIONS: ", res.json);
+    // console.log("BIKE STATIONS: ", res.json);
     return res.json();
 }
 
 function HomeComponent() {
-    const [selectedMarker, setSelectedMarker] = useState<MarkerPlace | null>(null);
-
     const [isMobile, setIsMobile] = useState(false);
     const [panelActive, setPanelActive] = useState(false);
     const [stops, setStops] = useState([]);
@@ -51,14 +47,12 @@ function HomeComponent() {
     });
 
     useEffect(() => {
-        console.log("USE EFFECT")
         const handleResize = () => {
             const windowState = window.innerWidth <= 480;
             setIsMobile(windowState);
-            console.log(windowState ? "Mobile view" : "Desktop view");
+            // console.log(windowState ? "Mobile view" : "Desktop view");
         }
         if (stopsData && bikeStationsData) {
-            console.log("DATA FETCHED");
             setStops(stopsData.map((stop: Stop) => stop));
             setBikeStations(bikeStationsData.map((bikeStation: BikeStation) => bikeStation));
         }
@@ -74,7 +68,7 @@ function HomeComponent() {
 
     function showPanel(visible: boolean) {
         setPanelActive(visible);
-        console.log("Panel closed");
+        // console.log("Panel closed");
     }
 
     function mapStops(stops: Stop[]) {
@@ -90,9 +84,7 @@ function HomeComponent() {
             return bikeStation;
         })
     }
-
     return (
-        <SelectedMarkerPlaceContext.Provider value={{selectedMarker, setSelectedMarker}}>
             <div className="home-page">
                 {isMobile ? (
                     <>
@@ -133,11 +125,11 @@ function HomeComponent() {
                         </div>
                         <div className="home-page-item">
                             <MapComponent markers={[...mapStops(stops), ...mapBikeStations(bikeStations)]}/>
+                        <MapComponent markers = {[]}/>
                         </div>
                     </>
                 )}
             </div>
-        </SelectedMarkerPlaceContext.Provider>
     );
 }
 
