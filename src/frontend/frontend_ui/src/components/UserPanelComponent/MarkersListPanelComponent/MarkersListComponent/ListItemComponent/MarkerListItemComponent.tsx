@@ -2,6 +2,7 @@ import './MarkerListItemComponent.css'
 import type {MarkerPlace} from "../../../../../models/MarkerPlace.ts";
 import {isBusStop, isStop, isTramStop, type Stop} from "../../../../../models/Stop.ts";
 import {Bike, BusFront, TramFront} from "lucide-react";
+import {useSelectedMarkerPlaceContext} from "../../../../../contexts/SelectedMarkerPlaceContext.ts";
 import {type BikeStation, isBikeStation} from "../../../../../models/BikeStation.ts";
 import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
@@ -42,6 +43,7 @@ function MarkerListItemComponent({
                         {!busStop && tramStop && <div className={"ellipse tram-background"}/>}
                     </>
                     <div
+                        style={stop.name.length <= 28 ? {paddingTop: "12px"} : {}}
                         className={"marker-title"}>{stop.name}</div>
                     <div className={'vehicle-type'}>
                         {busStop && tramStop &&

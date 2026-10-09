@@ -98,6 +98,12 @@ export const StopComponent = memo(function StopComponent({markerPlace}: StopComp
     useEffect(() => {
         if (isSelected) {
             handleMarkerFocus();
+
+            // const timer = setTimeout(() => {
+            //     handleOpenPopup();
+            // }, 1000);
+            //
+            // return () => clearTimeout(timer);
         }
     }, [isSelected]);
 
