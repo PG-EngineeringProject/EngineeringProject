@@ -17,7 +17,9 @@ import java.net.URISyntaxException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Instant;
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.HashMap;
 import java.util.List;
@@ -41,10 +43,13 @@ public class VehiclePositionsScheduler {
     }
 
     private String generateVehiclePositionKey(VehiclePosition vehiclePosition) {
+        ZoneId localZone = ZoneId.systemDefault();
+        ZoneOffset offset = localZone.getRules().getOffset(Instant.now());
+
         try {
             OffsetDateTime rawTimestamp = OffsetDateTime.parse(vehiclePosition.scheduledTripStartTime());
 
-            OffsetDateTime convertedTimestamp = rawTimestamp.withOffsetSameInstant(ZoneOffset.ofHours(2));
+            OffsetDateTime convertedTimestamp = rawTimestamp.withOffsetSameInstant(offset);
 
             String key = "1:"
                     + vehiclePosition.routeShortName()

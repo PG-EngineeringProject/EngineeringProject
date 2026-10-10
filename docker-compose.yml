@@ -7,6 +7,8 @@ services:
       - "8080:8080"
     environment:
       OTP_GRAPHQL_URL: "http://otp-server:8080/otp/routers/default/index/graphql"
+      SPRING_DATA_REDIS_HOST: "redis"
+      SPRING_DATA_REDIS_PORT: 6379
     networks:
       - app_network
 

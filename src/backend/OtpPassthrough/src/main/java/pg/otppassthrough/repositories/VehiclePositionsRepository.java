@@ -6,6 +6,7 @@ import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.api.async.RedisAsyncCommands;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collections;
@@ -15,10 +16,16 @@ import java.util.Map;
 public class VehiclePositionsRepository {
     private static final Logger log = LoggerFactory.getLogger(VehiclePositionsRepository.class);
 
-    private final RedisURI uri = RedisURI.Builder.redis("redis", 6379).build();
-    private final RedisClient client = RedisClient.create(uri);
-    private final StatefulRedisConnection<String, String> connection = client.connect();
-    private final RedisAsyncCommands<String, String> async = connection.async();
+    private final RedisAsyncCommands<String, String> async;
+
+    public VehiclePositionsRepository(
+            @Value("${spring.data.redis.host}") String redisHost,
+            @Value("${spring.data.redis.port:6379}") int redisPort) {
+        RedisURI uri = RedisURI.Builder.redis(redisHost, redisPort).build();
+        RedisClient client = RedisClient.create(uri);
+        StatefulRedisConnection<String, String> connection = client.connect();
+        async = connection.async();
+    }
 
     public void saveVehiclePositions(Map<String, Map<String, String>> vehiclePositions) {
         vehiclePositions.forEach(async::hset);
