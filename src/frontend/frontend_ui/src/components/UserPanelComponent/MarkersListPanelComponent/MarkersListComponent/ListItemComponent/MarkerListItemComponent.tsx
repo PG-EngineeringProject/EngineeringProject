@@ -7,7 +7,7 @@ import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
 import {useSyncExternalStore} from "react";
-import {selectedMarkerStore} from "../../../../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../../../../stores/SelectedMarkerStore.ts";
 import {useTripContext} from "../../../../../contexts/TripContext.ts";
 
 export interface MarkerListComponentProps {

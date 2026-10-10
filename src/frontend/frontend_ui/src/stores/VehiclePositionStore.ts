@@ -1,11 +1,11 @@
-import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import type {VehiclePosition} from "../models/VehiclePosition.ts";
 
-let selectedMarker: MarkerPlace | null = null;
+let vehiclePos: VehiclePosition | null = null;
 let listeners: (() => void)[] = [];
 
-export const selectedMarkerStore = {
+export const vehiclePositionStore = {
     getSnapshot() {
-        return selectedMarker;
+        return vehiclePos;
     },
     subscribe(listener: () => void) {
         listeners = [...listeners, listener];
@@ -13,8 +13,8 @@ export const selectedMarkerStore = {
             listeners = listeners.filter((l) => l !== listener);
         }
     },
-    setSelectedMarker(marker: MarkerPlace | null) {
-        selectedMarker = marker;
+    setPosition(vp: VehiclePosition | null) {
+        vehiclePos = vp;
         emitChange();
     }
 }
