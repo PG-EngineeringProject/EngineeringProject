@@ -15,7 +15,7 @@ import java.util.Map;
 public class VehiclePositionsRepository {
     private static final Logger log = LoggerFactory.getLogger(VehiclePositionsRepository.class);
 
-    private final RedisURI uri = RedisURI.Builder.redis("redis", 6379).build();
+    private final RedisURI uri = RedisURI.Builder.redis("localhost", 6379).build();
     private final RedisClient client = RedisClient.create(uri);
     private final StatefulRedisConnection<String, String> connection = client.connect();
     private final RedisAsyncCommands<String, String> async = connection.async();
