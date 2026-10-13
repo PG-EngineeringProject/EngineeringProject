@@ -41,13 +41,15 @@ public class PlanController {
                 new ConnectionStopDto(destinationLon, destinationLat)
         );
        Map<String,Object> arguments = ConnectionMapper.toQueryArguments(connection);
-       var result = graphQlClient
-                .documentName("plan_connection")
-               .variables(arguments)
-                .retrieve("planConnection")
-               .toEntity(PlanConnection.class)
-                .block();
-
-       return ResponseEntity.ok(result);
+       try{
+           return ResponseEntity.ok(graphQlClient
+                    .documentName("plan_connection")
+                   .variables(arguments)
+                    .retrieve("planConnection")
+                   .toEntity(PlanConnection.class)
+                    .block());
+       }catch (Exception e){
+           return ResponseEntity.badRequest().body(e.getMessage());
+       }
     }
 }

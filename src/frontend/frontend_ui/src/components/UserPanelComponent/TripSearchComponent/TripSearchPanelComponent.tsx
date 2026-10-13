@@ -6,6 +6,9 @@ import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../MarkerPlaceComponents/SelectedMarkerStore.ts";
 import {useTripContext} from "../../../contexts/TripContext.ts";
+import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
+import axios from "axios";
+import type { PlanConnection } from "../../../models/connection/PlanConnection.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -14,9 +17,19 @@ export interface TripSearchPanelComponentProps {
     setActiveElement: React.Dispatch<SetStateAction<MarkerAction | "">>;
     setStartInput: React.Dispatch<SetStateAction<string>>
     setDestinationInput: React.Dispatch<SetStateAction<string>>
-};
+}
 
-function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch<SetStateAction<string>>}) {
+async function getConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnection | null>{
+    const response = await axios.get<PlanConnection>(
+        `http://localhost:8083/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
+    )
+    if(response.status !== 200){
+        throw new Error("Error during connection establishing");
+    }
+    return response.data as PlanConnection;
+}
+
+function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatch<SetStateAction<string>>}) {
 
     const [startInput, setStartInput] = useState<string>("");
     const [destinationInput, setDestinationInput] = useState<string>("");
@@ -28,6 +41,16 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
     const [, setView] = useViewContext();
     //const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
     const [trip, setTrip] = useTripContext();
+
+    useEffect(() => {
+        if (trip[0] != null && trip[1] != null){ //
+            getConnection(trip[0], trip[1])
+                .then((result) => {
+                    console.log(result);
+                    return result;
+                });
+        }
+    }, [trip])
 
     useEffect(() => {
         if(selectedMarker !== null){ //if the marker was selected
@@ -79,8 +102,6 @@ function TripSearchPanelComponent({setInputText} : {setInputText :React.Dispatch
             setInputText("");
         }
     }
-
-    // console.log("Current Trip: " + trip[0]?.name +" "+trip[1]?.name);
 
     return (
         <>
