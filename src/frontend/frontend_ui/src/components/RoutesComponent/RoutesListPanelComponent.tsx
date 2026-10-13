@@ -17,6 +17,7 @@ async function fetchDepartures(selectedMarkerId: string | undefined): Promise<De
             numberOfDepartures: 10
         }
     });
+    console.log(`Fetching departures for ${selectedMarkerId}`);
     if(response.status === 204) return [];
     if(response.status !== 200) throw new Error(`Fetching departures for ${selectedMarkerId} failed`);
     // console.log("FETCH")
@@ -47,12 +48,12 @@ function RoutesListPanelComponent() {
         isError: departuresIsError,
         error: departuresError,
     } = useQuery({
-        queryKey: ["departures"],
+        queryKey: ["departures", selectedMarker?.id],
         queryFn: () => fetchDepartures(selectedMarker?.id),
         refetchInterval: 20000, //TODO RECONSIDER TIME INTERVAL,
         enabled: active
     });
-
+    console.log('Selected marker id: ' + selectedMarker?.id);
     const {
         data: tripData,
     } = useQuery({
@@ -114,7 +115,13 @@ function RoutesListPanelComponent() {
                         console.log(`Trip id is now: ${departure.shortTripId}`)
                         setTripId(departure.shortTripId)
                     }} key={departure.shortTripId} className="routes-list-item">
-                      <div className="route-info number">{departure.route}</div>
+                      {/* <div className="route-info">{departure.mode}</div> */}
+                        <div className={`route-info ${departure.route.startsWith("N") ? `number_Night_${departure.mode}` : 
+                        departure.route.startsWith("T") ? `number_SubTram_${departure.mode}` : 
+                        departure.route.startsWith("6") ? `number_Season_${departure.mode}` :
+                        `number_${departure.mode}`}`}>
+                            {departure.route}
+                        </div>
                       <div className="route-info">{departure.headSign}</div>
                       <div className="route-info">{departure.arrivesIn}</div>
                     </div>

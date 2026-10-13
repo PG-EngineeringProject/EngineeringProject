@@ -6,6 +6,55 @@ body {
     margin: 0;
 }
 
+.number_BUS{
+    border: 0.5px solid var(--bus-color);
+    background-color: var(--bus-color);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+.number_Night_BUS{
+    border: 0.5px solid var(--night-bus-color);
+    background-color: var(--night-bus-color);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+.number_SubTram_BUS{
+    border: 0.5px solid black;
+    background-color: var(--subtram-bus-color);
+    color: black;
+    font-family: 'Roboto', sans-serif;
+}
+
+.number_Season_BUS{
+    border: 0.5px solid var(--season-line-color);
+    background-color: var(--season-line-color);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+.number_TRAM{
+    border: 0.5px solid var(--tram-color);
+    background-color: var(--tram-color);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+.number_Night_TRAM{
+    border: 0.5px solid var(--night-tram-color);
+    background-color: var(--night-tram-color);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+.number_Season_TRAM{
+    border: 0.5px solid var(--season-line-color);
+    background-color: var(--season-line-color);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
 :root {
     --tram-color: rgb(200, 23, 23);
     --tram-color-background: rgb(120, 0, 0);
@@ -15,6 +64,11 @@ body {
     --bike-color-background: rgb(10, 65, 30);
     --bus-tram-color: linear-gradient(90deg, var(--bus-color) 0 50%, var(--tram-color) 50% 100%);
     --bus-tram-color-background: linear-gradient(90deg, var(--bus-color-background) 0 50%, var(--tram-color-background) 50% 100%);
+
+    --subtram-bus-color: rgb(255, 255, 0);
+    --night-bus-color: rgb(0, 0, 0);
+    --night-tram-color: rgb(0, 0, 0);
+    --season-line-color: rgb(0, 140, 0);
 
     --source-input-ellipse-color: rgb(69, 152, 34);
     --destination-input-ellipse-color: rgb(152, 58, 34);

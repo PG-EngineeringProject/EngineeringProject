@@ -56,10 +56,6 @@
     font-size: 20px;
 }
 
-.number{
-    border: 2px solid white;
-}
-
 .route-info:nth-child(1){
     flex:1;
     text-align: center;
