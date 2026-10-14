@@ -48,7 +48,7 @@ function VehiclePositionComponent({tripId}: VehiclePositionComponentProps) {
             {
                 vehiclePosition &&
                 <CircleMarker
-                    radius={10}
+                    radius={50}
                     color={"yellow"}
                     center={[vehiclePosition.lat, vehiclePosition.lon]}/>
             }

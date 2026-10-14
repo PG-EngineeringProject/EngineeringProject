@@ -43,13 +43,13 @@ public class VehiclePositionsScheduler {
     }
 
     private String generateVehiclePositionKey(VehiclePosition vehiclePosition) {
-        ZoneId localZone = ZoneId.systemDefault();
-        ZoneOffset offset = localZone.getRules().getOffset(Instant.now());
+//        ZoneId localZone = ZoneId.systemDefault();
+//        ZoneOffset offset = localZone.getRules().getOffset(Instant.now());
 
         try {
             OffsetDateTime rawTimestamp = OffsetDateTime.parse(vehiclePosition.scheduledTripStartTime());
 
-            OffsetDateTime convertedTimestamp = rawTimestamp.withOffsetSameInstant(offset);
+            OffsetDateTime convertedTimestamp = rawTimestamp.withOffsetSameInstant(ZoneOffset.ofHours(2));
 
             String key = "1:"
                     + vehiclePosition.routeShortName()
