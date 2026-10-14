@@ -1,11 +1,11 @@
-import type {Trip} from "../../models/Trip.ts";
+import type {Trip} from "../models/Trip.ts";
 
-let trip: Trip | null = null;
+let tripMap: Map<string, Trip> = new Map<string, Trip>();
 let listeners: (() => void)[] = [];
 
 export const tripStore = {
     getSnapshot() {
-        return trip;
+        return tripMap;
     },
     subscribe(listener: () => void) {
         listeners = [...listeners, listener];
@@ -13,8 +13,13 @@ export const tripStore = {
             listeners = listeners.filter((l) => l !== listener);
         }
     },
-    setTrip(t: Trip | null) {
-        trip = t;
+    setTrip(key: string, value: Trip) {
+        tripMap = new Map<string, Trip>();
+        tripMap.set(key, value);
+        emitChange();
+    },
+    clearTrips() {
+        tripMap = new Map<string, Trip>();
         emitChange();
     }
 }

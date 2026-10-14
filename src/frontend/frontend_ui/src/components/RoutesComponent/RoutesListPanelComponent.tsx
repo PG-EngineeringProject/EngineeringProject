@@ -6,11 +6,12 @@ import {useState, useEffect, useSyncExternalStore} from 'react';
 import axios from 'axios';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
-import {selectedMarkerStore} from "../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
 import type {Trip} from "../../models/Trip.ts";
-import {tripStore} from "../TripLineComponent/TripStore.ts";
+import {tripStore} from "../../stores/TripStore.ts";
 
-async function fetchDepartures(selectedMarkerId: string | undefined): Promise<Departure[]> {
+async function fetchDepartures(selectedMarkerId: string | undefined | null): Promise<Departure[]> {
+    console.log(`Fetching departures http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`);
     if (!selectedMarkerId) throw new Error("currStop is null");
     const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`, {
         params: {
@@ -63,16 +64,17 @@ function RoutesListPanelComponent() {
     });
 
     useEffect(() => {
-        if (tripData && !Array.isArray(tripData)) {
+        if (tripId && tripData && !Array.isArray(tripData)) {
+            tripStore.clearTrips();
             console.log(tripData);
             const trip = tripData;
             console.log(`Setting trip to ${trip}`);
-            tripStore.setTrip(trip);
+            tripStore.setTrip(tripId, trip);
         }
     }, [tripData]);
 
     useEffect(() => {
-        if(departuresData){
+        if(departuresData && selectedMarker){
             setDepartures(() => [...departuresData]);
             setActive(false);
         }else{
@@ -93,7 +95,7 @@ function RoutesListPanelComponent() {
         <button onClick={() =>{
             setView(Views.MARKERS);
             selectedMarkerStore.setSelectedMarker(null);
-            tripStore.setTrip(null);
+            tripStore.clearTrips();
             }
         } className="return-button">
           ⭠

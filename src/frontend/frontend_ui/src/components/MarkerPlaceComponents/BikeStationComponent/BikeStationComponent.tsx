@@ -6,7 +6,7 @@ import BikeStationPopup from "./BikeStationPopup.tsx";
 import {renderToStaticMarkup} from "react-dom/server";
 import {Bike} from "lucide-react";
 import L from "leaflet";
-import {selectedMarkerStore} from "../SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 
 const ICON_CONFIG = {
     NORMAL_SIZE: 36,
