@@ -32,8 +32,8 @@ function MarkerListItemComponent({
                     key={stop.gtfsId}
                     className={'marker-list-item'}
                     onClick={() => {
-                        selectedMarkerStore.setSelectedMarker(marker)
-                        if(trip[0] === undefined && trip[1] === undefined) setView(Views.ROUTES)
+                        selectedMarkerStore.setSelectedMarker(marker);
+                        if(trip[0] === undefined && trip[1] === undefined) setView(Views.ROUTES);
                     }
                     }>
                     <>

@@ -68,9 +68,17 @@ export const BikeStationComponent = memo(function BikeStationComponent({markerPl
     const eventHandlers = useMemo(
         () => ({
             mouseover() {
-                if (markerRef.current){
+                if (markerRef.current) {
                     markerRef.current.openPopup();
                 }
+            },
+            mouseout() {
+                if (markerRef.current) {
+                    markerRef.current.closePopup();
+                }
+            },
+            click: () => {
+                selectedMarkerStore.setSelectedMarker(markerPlace);
             }
         }),
         []

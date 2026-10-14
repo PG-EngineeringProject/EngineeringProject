@@ -1,0 +1,11 @@
+.vehicle-position-marker {
+    height: 100%;
+    fill: var(--vehicle-position-color-background);
+    /*stroke: var(--vehicle-position-color);*/
+    stroke-width: 1.5;
+    background: var(--vehicle-position-color-background);
+    /*border: 4px solid var(--vehicle-position-color);*/
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    padding: 2px;
+}

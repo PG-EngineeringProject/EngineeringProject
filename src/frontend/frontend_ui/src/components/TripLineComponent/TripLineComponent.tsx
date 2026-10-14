@@ -25,7 +25,7 @@ function TripLineComponent() {
                     return (
                         <>
                             <Polyline className={"tripLine"} positions={tripPolyline}/>
-                            <VehiclePositionComponent tripId={trip.gtfsId}/>
+                            <VehiclePositionComponent tripId={trip.gtfsId} tripLinePoints={tripPolyline}/>
                         </>
                     );
                 })

@@ -1,7 +1,8 @@
 .tripLine {
-    stroke: magenta;
+    stroke: var(--trip-line-color);
     stroke-width: 6px;
     stroke-opacity: 1;
     stroke-linecap: round;
     stroke-linejoin: round;
+    /*stroke-dasharray: 20, 20;*/
 }

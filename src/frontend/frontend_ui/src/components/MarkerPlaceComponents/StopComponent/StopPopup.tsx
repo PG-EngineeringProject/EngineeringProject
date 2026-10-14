@@ -11,18 +11,24 @@ function StopPopup({stop}: StopPopupProps) {
         <>
             <Popup
                 closeButton={false}>
-                <div>
+                <div
+                    style={{
+                        textAlign: "center",
+                    }}
+                >
                     <strong>
                         {stop.name}
                     </strong>
                     {stop.routes.map((route: Route) => {
                         return (
                             <>
-                                <br/>
-                                <button className={`route-info ${route.shortName.startsWith("N") ? `number_Night_${route.mode}` : 
-                                route.shortName.startsWith("T") ? `number_SubTram_${route.mode}` : 
-                                route.shortName.startsWith("6") ? `number_Season_${route.mode}` :
-                                `number_${route.mode}`}`}>{route.shortName}</button>
+                                <div>
+                                    <button
+                                        className={`route-info ${route.shortName.startsWith("N") ? `number_Night_${route.mode}` :
+                                            route.shortName.startsWith("T") ? `number_SubTram_${route.mode}` :
+                                                route.shortName.startsWith("6") ? `number_Season_${route.mode}` :
+                                                    `number_${route.mode}`}`}>{route.shortName}</button>
+                                </div>
                             </>
                         );
                     })}

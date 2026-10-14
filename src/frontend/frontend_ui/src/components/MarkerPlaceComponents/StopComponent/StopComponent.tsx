@@ -9,6 +9,9 @@ import {renderToStaticMarkup} from "react-dom/server";
 import {BusFront, TramFront} from "lucide-react";
 import BusTramIcon from "../../BusTramMarkerIcon/BusTramIcon.tsx";
 import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
+import {Views} from "../../../utils/Views.ts";
+import {useViewContext} from "../../../contexts/ViewContext.ts";
+import {tripStore} from "../../../stores/TripStore.ts";
 
 const ICON_CONFIG = {
     NORMAL_SIZE: 36,
@@ -109,10 +112,18 @@ export const StopComponent = memo(function StopComponent({markerPlace}: StopComp
 
     const eventHandlers = useMemo(
         () => ({
-            mouseover() {
+            mouseover: () => {
                 if (markerRef.current) {
                     markerRef.current.openPopup();
                 }
+            },
+            mouseout: () => {
+                if (markerRef.current) {
+                    markerRef.current.closePopup();
+                }
+            },
+            click: () => {
+                selectedMarkerStore.setSelectedMarker(markerPlace);
             }
         }),
         []
