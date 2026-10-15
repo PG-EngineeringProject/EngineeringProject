@@ -97,8 +97,8 @@ function RoutesListPanelComponent() {
                                         className={`${tripId == departure.shortTripId ? "routes-list-item-selected" : ""} routes-list-item`}>
                                         <div
                                             className={`route-info ${departure.route.startsWith("N") ? `number_Night_${departure.mode}` :
-                                                departure.route.startsWith("T") ? `number_SubTram_${departure.mode}` :
-                                                    departure.route.startsWith("6") ? `number_Season_${departure.mode}` :
+                                                departure.route.startsWith("T") || (departure.route.startsWith("9") && departure.route.length > 1) ? `number_SubTram_${departure.mode}` :
+                                                    departure.route.startsWith("6") && departure.route.length > 1 ? `number_Season_${departure.mode}` :
                                                         `number_${departure.mode}`}`}>
                                             {departure.route}
                                         </div>
