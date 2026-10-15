@@ -21,15 +21,11 @@ function StopPopup({stop}: StopPopupProps) {
                     </strong>
                     {stop.routes.map((route: Route) => {
                         return (
-                            <>
-                                <div>
-                                    <button
-                                        className={`route-info ${route.shortName.startsWith("N") ? `number_Night_${route.mode}` :
-                                            route.shortName.startsWith("T") ? `number_SubTram_${route.mode}` :
-                                                route.shortName.startsWith("6") ? `number_Season_${route.mode}` :
-                                                    `number_${route.mode}`}`}>{route.shortName}</button>
-                                </div>
-                            </>
+                            <div
+                                className={`route-popup-info ${route.shortName.startsWith("N") ? `number_Night_${route.mode}` :
+                                    route.shortName.startsWith("T") ? `number_SubTram_${route.mode}` :
+                                        route.shortName.startsWith("6") ? `number_Season_${route.mode}` :
+                                            `number_${route.mode}`}`}>{route.shortName}</div>
                         );
                     })}
                 </div>

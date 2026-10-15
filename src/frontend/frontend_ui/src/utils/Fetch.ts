@@ -1,4 +1,8 @@
 import type {VehiclePosition} from "../models/VehiclePosition.ts";
+import type {Departure} from "../models/Departure.ts";
+import axios from "axios";
+import type {Trip} from "../models/Trip.ts";
+import type {Route} from "../models/Route.ts";
 
 export async function fetchPosition(tripId: string): Promise<VehiclePosition> {
     if (!tripId) throw new Error("tripId is null");
@@ -7,4 +11,48 @@ export async function fetchPosition(tripId: string): Promise<VehiclePosition> {
 
     const data = await res.json();
     return Array.isArray(data) ? data[0] : data;
+}
+
+export async function fetchStops() {
+    const res = await fetch("http://localhost:8080/api/stops");
+    if (!res.ok) throw new Error("Error fetching stops");
+    // console.log("STOPS: ", res.json);
+    return res.json();
+}
+
+export async function fetchBikeStations() {
+    const res = await fetch("http://localhost:8080/api/bikes/stations");
+    if (!res.ok) throw new Error("Error fetching bike stations");
+    // console.log("BIKE STATIONS: ", res.json);
+    return res.json();
+}
+
+export async function fetchDepartures(selectedMarkerId: string | undefined | null): Promise<Departure[]> {
+    console.log(`Fetching departures http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`);
+    if (!selectedMarkerId) throw new Error("currStop is null");
+    const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`, {
+        params: {
+            numberOfDepartures: 10
+        }
+    });
+    console.log(`Fetching departures for ${selectedMarkerId}`);
+    if (response.status === 204) return [];
+    if (response.status !== 200) throw new Error(`Fetching departures for ${selectedMarkerId} failed`);
+    // console.log("FETCH")
+    return response.data;
+}
+
+export async function fetchTrip(tripId: string | undefined): Promise<Trip[]> {
+    console.log(`Fetching trip http://localhost:8080/api/trips/${tripId}`);
+    if (!tripId) throw new Error("tripId is null");
+    const res = await fetch(`http://localhost:8080/api/trips/${tripId}`);
+    if (!res.ok) throw new Error("Error fetching trip");
+    return res.json();
+}
+
+export async function fetchRouteDetails(routeName?: string): Promise<Route> {
+    if (!routeName) throw new Error("routeName is null");
+    const res = await fetch(`http://localhost:8080/api/routes/1:${routeName}`);
+    if (!res.ok) throw new Error("Error fetching route details");
+    return res.json();
 }

@@ -5,20 +5,7 @@ import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {useState, useEffect} from "react";
 import "./HomeComponent.css";
-
-async function fetchStops() {
-    const res = await fetch("http://localhost:8080/api/stops");
-    if (!res.ok) throw new Error("Error fetching stops");
-    // console.log("STOPS: ", res.json);
-    return res.json();
-}
-
-async function fetchBikeStations() {
-    const res = await fetch("http://localhost:8080/api/bikes/stations");
-    if (!res.ok) throw new Error("Error fetching bike stations");
-    // console.log("BIKE STATIONS: ", res.json);
-    return res.json();
-}
+import {fetchBikeStations, fetchStops} from "../../utils/Fetch.ts";
 
 function HomeComponent() {
     const [isMobile, setIsMobile] = useState(false);

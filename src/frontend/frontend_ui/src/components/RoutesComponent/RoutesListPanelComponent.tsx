@@ -3,35 +3,11 @@ import {useQuery} from "@tanstack/react-query";
 import type {Departure} from "../../models/Departure.ts";
 import {useState, useEffect, useSyncExternalStore} from 'react';
 
-import axios from 'axios';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
-import type {Trip} from "../../models/Trip.ts";
 import {tripStore} from "../../stores/TripStore.ts";
-
-async function fetchDepartures(selectedMarkerId: string | undefined | null): Promise<Departure[]> {
-    console.log(`Fetching departures http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`);
-    if (!selectedMarkerId) throw new Error("currStop is null");
-    const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`, {
-        params: {
-            numberOfDepartures: 10
-        }
-    });
-    console.log(`Fetching departures for ${selectedMarkerId}`);
-    if (response.status === 204) return [];
-    if (response.status !== 200) throw new Error(`Fetching departures for ${selectedMarkerId} failed`);
-    // console.log("FETCH")
-    return response.data;
-}
-
-async function fetchTrip(tripId: string | undefined): Promise<Trip[]> {
-    console.log(`Fetching trip http://localhost:8080/api/trips/${tripId}`);
-    if (!tripId) throw new Error("tripId is null");
-    const res = await fetch(`http://localhost:8080/api/trips/${tripId}`);
-    if (!res.ok) throw new Error("Error fetching trip");
-    return res.json();
-}
+import {fetchDepartures, fetchTrip} from "../../utils/Fetch.ts";
 
 function RoutesListPanelComponent() {
     const [view, setView] = useViewContext();

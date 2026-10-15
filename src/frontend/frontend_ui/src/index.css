@@ -6,6 +6,14 @@ body {
     margin: 0;
 }
 
+.route-popup-info{
+    width: 100%;
+    padding: 2px;
+    margin: 6px 0;
+    border-radius: 6px;
+    font-size: 20px;
+}
+
 .number_BUS{
     border: 0.5px solid var(--bus-color);
     background-color: var(--bus-color);
@@ -60,12 +68,14 @@ body {
     --tram-color-background: rgb(120 0 0);
     --bus-color: rgb(0 100 184);
     --bus-color-background: rgb(0 32 114);
-    --bike-color: rgb(253 163 42);
-    --bike-color-background: rgb(110 52 0);
+    /*--bike-color: rgb(253 163 42);*/
+    /*--bike-color-background: rgb(110 52 0);*/
+    --bike-color: rgb(40, 200, 100);
+    --bike-color-background: rgb(10, 65, 30);
     --bus-tram-color: linear-gradient(90deg, var(--bus-color) 0 50%, var(--tram-color) 50% 100%);
     --bus-tram-color-background: linear-gradient(90deg, var(--bus-color-background) 0 50%, var(--tram-color-background) 50% 100%);
 
-    /*--vehicle-position-color: rgb(93 0 203);*/
+    --vehicle-position-color: rgb(93 0 203);
     --vehicle-position-color-background: rgb(255 255 255);
 
     --trip-line-color: rgb(192 178 12);
@@ -77,6 +87,9 @@ body {
 
     --source-input-ellipse-color: rgb(69, 152, 34);
     --destination-input-ellipse-color: rgb(152, 58, 34);
+
+    --delay-negative-color: rgb(19 152 19);
+    --delay-positive-color: rgb(213 32 32);
 
     --primary-front-color: rgb(167, 167, 167);
     --primary-background-color: rgb(63, 63, 63);

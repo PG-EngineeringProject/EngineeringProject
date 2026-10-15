@@ -1,30 +1,26 @@
 import "./VehiclePositionComponent.css";
-import { Marker } from "react-leaflet";
-import { useQuery } from "@tanstack/react-query";
+import {Marker, Popup} from "react-leaflet";
+import {useQuery} from "@tanstack/react-query";
 import L from "leaflet";
-import { renderToStaticMarkup } from "react-dom/server";
-import { BusFront, TramFront } from "lucide-react";
-import type { Route } from "../../../models/Route.ts";
-import {fetchPosition} from "../../../utils/Fetch.ts";
+import {renderToStaticMarkup} from "react-dom/server";
+import {BusFront, TramFront, CircleX} from "lucide-react";
+import {fetchPosition, fetchRouteDetails} from "../../../utils/Fetch.ts";
+import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
+import {useMemo, useRef} from "react";
 
 export interface VehiclePositionComponentProps {
     tripId: string;
     tripLinePoints?: [number, number][];
 }
 
-async function fetchRouteDetails(routeName?: string): Promise<Route> {
-    if (!routeName) throw new Error("routeName is null");
-    const res = await fetch(`http://localhost:8080/api/routes/1:${routeName}`);
-    if (!res.ok) throw new Error("Error fetching route details");
-    return res.json();
-}
-
 const getCustomIcon = (routeMode: string | undefined, size: number) => {
     const iconMarkup = renderToStaticMarkup(
-        <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-            {routeMode === "BUS" && <BusFront className="vehicle-position-marker bus-marker bus-marker-focus" size={size} />}
-            {routeMode === "TRAM" && <TramFront className="vehicle-position-marker tram-marker tram-marker-focus" size={size} />}
-            {/*{!routeMode && <TramFront className="vehicle-position-marker" size={size} />}*/}
+        <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
+            {routeMode === "BUS" &&
+                <BusFront className="vehicle-position-marker bus-marker bus-marker-focus" size={size}/>}
+            {routeMode === "TRAM" &&
+                <TramFront className="vehicle-position-marker tram-marker tram-marker-focus" size={size}/>}
+            {!routeMode && <CircleX className="vehicle-position-marker unknown-marker" size={size}/>}
         </div>
     );
 
@@ -37,8 +33,10 @@ const getCustomIcon = (routeMode: string | undefined, size: number) => {
     });
 };
 
-function VehiclePositionComponent({ tripId }: VehiclePositionComponentProps) {
-    const { data: vehiclePosition } = useQuery({
+function VehiclePositionComponent({tripId}: VehiclePositionComponentProps) {
+    const markerRef = useRef<L.Marker>(null);
+
+    const {data: vehiclePosition} = useQuery({
         queryKey: ["vehiclePosition", tripId],
         queryFn: () => fetchPosition(tripId),
         refetchInterval: 20_000,
@@ -47,21 +45,73 @@ function VehiclePositionComponent({ tripId }: VehiclePositionComponentProps) {
 
     const routeName = vehiclePosition?.routeShortName;
 
-    const { data: routeData } = useQuery({
+    const {data: routeData} = useQuery({
         queryKey: ["routeDetails", routeName],
         queryFn: () => fetchRouteDetails(routeName),
         enabled: Boolean(routeName),
     });
 
-    if (!vehiclePosition || !vehiclePosition.lat || !vehiclePosition.lon) {
+    const route = routeData;
+
+    const eventHandlers = useMemo(
+        () => ({
+            mouseover() {
+                if (markerRef.current) {
+                    markerRef.current.openPopup();
+                }
+            },
+            mouseout() {
+                if (markerRef.current) {
+                    markerRef.current.closePopup();
+                }
+            }
+        }),
+        []
+    );
+
+    if (!vehiclePosition || !vehiclePosition.lat || !vehiclePosition.lon || !route) {
         return null;
+    }
+
+    function delayToTimeString(delay: number): string {
+        const minutes = Math.floor(Math.abs(delay) / 60).toString();
+        const seconds = Math.floor(Math.abs(delay) % 60).toString().padStart(2, '0');
+        return minutes + ":" + seconds;
     }
 
     return (
         <Marker
-            icon={getCustomIcon(routeData?.mode, 42)}
-            position={[vehiclePosition.lat, vehiclePosition.lon]}
-        />
+            ref={markerRef}
+            zIndexOffset={999}
+            eventHandlers={eventHandlers}
+            icon={getCustomIcon(route.mode, ICON_CONFIG.MIDDLE_SIZE)}
+            position={[vehiclePosition.lat, vehiclePosition.lon]}>
+            <Popup
+                closeButton={false}>
+                <div
+                    style={{
+                        textAlign: "center",
+                    }}>
+                    <div>
+                        <strong>
+                            {vehiclePosition.headsign}
+                        </strong>
+                    </div>
+
+                    <div
+                        className={`route-popup-info ${route.shortName.startsWith("N") ? `number_Night_${route.mode}` :
+                            route.shortName.startsWith("T") ? `number_SubTram_${route.mode}` :
+                                route.shortName.startsWith("6") ? `number_Season_${route.mode}` :
+                                    `number_${route.mode}`}`}>{route.shortName}</div>
+
+                    {vehiclePosition.delay > 0 ?
+                        <span className={"delay-text delay-positive"}>+{delayToTimeString(vehiclePosition.delay)}</span>
+                        :
+                        <span className={"delay-text delay-negative"}>{vehiclePosition.delay == 0 ? "" : "-"}{delayToTimeString(vehiclePosition.delay)}</span>
+                    }
+                </div>
+            </Popup>
+        </Marker>
     );
 }
 
