@@ -7,9 +7,9 @@ import subprocess
 
 DOCKER_COMPOSE = "docker compose up"
 commands = {
-    "all": "cd otp & docker build -t otp_trojmiasto . & cd.. & cd src/backend/OtpPassthrough & docker build -t otp_passthrough . & cd ../../",
-    "otp_trojmiasto": "cd otp & docker build -t otp_trojmiasto . & cd..",
-    "otp_graphql": "cd src/backend/OtpPassthrough & docker build -t otp_passthrough . & cd.."
+    "all": "cd otp & docker build -t otp_trojmiasto . & cd .. & cd src/backend/OtpPassthrough & docker build -t otp_passthrough . & cd ../../",
+    "otp_trojmiasto": "cd otp & docker build -t otp_trojmiasto . & cd ..",
+    "otp_graphql": "cd src/backend/OtpPassthrough & docker build -t otp_passthrough . & cd .."
 }
 
 def build_image(args : str):

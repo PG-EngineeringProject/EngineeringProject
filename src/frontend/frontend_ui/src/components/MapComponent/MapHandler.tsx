@@ -8,10 +8,10 @@ function MapHandler() {
 
     useEffect(() => {
         if (selectedMarker && selectedMarker.lat && selectedMarker.lon) {
+            console.log("Centering map view");
             const newMapCenter: [number, number] = [selectedMarker.lat, selectedMarker.lon];
             const targetZoom = map.getMaxZoom();
             map.setView(newMapCenter, targetZoom, {animate: true, duration: 1});
-
         }
     }, [map, selectedMarker]);
 

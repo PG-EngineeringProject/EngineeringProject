@@ -3,8 +3,8 @@ Content-Type: application/json
 X-REQUEST-TYPE: GraphQL
 
 # QUERY
-query GetRouteDetailsByName($name: String!) {
-  routes(name: $name) {
+query GetRouteDetailsByName($gtfsId: String!) {
+  route(id: $gtfsId) {
     gtfsId
     shortName
     mode
@@ -22,5 +22,5 @@ query GetRouteDetailsByName($name: String!) {
 
 # VARIABLES
 {
-  "name": "199"
+  "gtfsId": "1:5"
 }
