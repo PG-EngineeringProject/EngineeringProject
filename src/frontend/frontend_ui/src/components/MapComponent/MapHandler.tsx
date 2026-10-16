@@ -1,6 +1,6 @@
 import {useMap} from "react-leaflet";
 import {useEffect, useSyncExternalStore} from "react";
-import {selectedMarkerStore} from "../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
 
 function MapHandler() {
     const selectedMarker = useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);

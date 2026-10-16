@@ -6,9 +6,9 @@ import {useState, useEffect, useSyncExternalStore} from 'react';
 import axios from 'axios';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
-import {selectedMarkerStore} from "../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
 import type {Trip} from "../../models/Trip.ts";
-import {tripStore} from "../TripLineComponent/TripStore.ts";
+import {tripStore} from "../../stores/TripStore.ts";
 
 async function fetchDepartures(selectedMarkerId: string | undefined): Promise<Departure[]> {
     if (!selectedMarkerId) throw new Error("currStop is null");
@@ -50,7 +50,7 @@ function RoutesListPanelComponent() {
     } = useQuery({
         queryKey: ["departures", selectedMarker?.id],
         queryFn: () => fetchDepartures(selectedMarker?.id),
-        refetchInterval: 20000, //TODO RECONSIDER TIME INTERVAL,
+        refetchInterval: 20000,
         enabled: active
     });
     console.log('Selected marker id: ' + selectedMarker?.id);

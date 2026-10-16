@@ -8,7 +8,7 @@ import L from "leaflet";
 import {renderToStaticMarkup} from "react-dom/server";
 import {BusFront, TramFront} from "lucide-react";
 import BusTramIcon from "../../BusTramMarkerIcon/BusTramIcon.tsx";
-import {selectedMarkerStore} from "../SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 
 const ICON_CONFIG = {
     NORMAL_SIZE: 36,

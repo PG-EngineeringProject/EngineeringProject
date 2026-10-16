@@ -4,11 +4,12 @@ import {type SetStateAction, useEffect, useState, useSyncExternalStore} from "re
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
 import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
-import {selectedMarkerStore} from "../../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {useTripContext} from "../../../contexts/TripContext.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
 import axios from "axios";
 import type { PlanConnection } from "../../../models/connection/PlanConnection.ts";
+import {connectionStore} from "../../../stores/ConnectionStore.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -21,7 +22,7 @@ export interface TripSearchPanelComponentProps {
 
 async function getConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnection | null>{
     const response = await axios.get<PlanConnection>(
-        `http://localhost:8083/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
+        `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
     )
     if(response.status !== 200){
         throw new Error("Error during connection establishing");
@@ -38,6 +39,11 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         selectedMarkerStore.subscribe,
         selectedMarkerStore.getSnapshot
     );
+    const connection = useSyncExternalStore(
+        connectionStore.subscribe,
+        connectionStore.getSnapshot
+    );
+
     const [, setView] = useViewContext();
     //const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
     const [trip, setTrip] = useTripContext();
@@ -47,7 +53,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
             getConnection(trip[0], trip[1])
                 .then((result) => {
                     console.log(result);
-                    return result;
+                    connectionStore.setPlanConnection(result);
                 });
         }
     }, [trip])
@@ -103,6 +109,8 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         }
     }
 
+
+    console.log("Current PlanConnection:" + connection);
     return (
         <>
             <div className="user-panel-search-container"

@@ -1,20 +1,20 @@
-import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import type {Trip} from "../models/Trip.ts";
 
-let selectedMarker: MarkerPlace | null = null;
+let trip: Trip | null = null;
 let listeners: (() => void)[] = [];
 
-export const selectedMarkerStore = {
+export const tripStore = {
     getSnapshot() {
-        return selectedMarker;
+        return trip;
     },
-    subscribe(listener: () => void) {
+    subscribe(listener: () => void) { //listener function will be provided by react
         listeners = [...listeners, listener];
         return () => {
             listeners = listeners.filter((l) => l !== listener);
         }
     },
-    setSelectedMarker(marker: MarkerPlace | null) {
-        selectedMarker = marker;
+    setTrip(t: Trip | null) {
+        trip = t;
         emitChange();
     }
 }

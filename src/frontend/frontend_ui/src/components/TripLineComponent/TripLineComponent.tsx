@@ -2,7 +2,7 @@ import  "./TripLineComponent.css"
 import {Polyline} from "react-leaflet";
 import polyline from '@mapbox/polyline';
 import {useSyncExternalStore} from "react";
-import {tripStore} from "./TripStore.ts";
+import {tripStore} from "../../stores/TripStore.ts";
 
 function TripLineComponent() {
     const tripEncoded = useSyncExternalStore(
