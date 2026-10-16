@@ -1,3 +1,26 @@
+.vehicle-position-popup-container {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    max-width: 180px;
+    width: fit-content;
+    flex-wrap: wrap;
+}
+
+.vehicle-position-popup-headsign {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.vehicle-position-marker-container {
+    display: 'flex';
+    flex-direction: 'row';
+    align-items: 'center';
+}
+
 .vehicle-position-marker {
     height: 100%;
     fill: var(--vehicle-position-color-background);

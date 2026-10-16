@@ -15,7 +15,7 @@ export interface VehiclePositionComponentProps {
 
 const getCustomIcon = (routeMode: string | undefined, size: number) => {
     const iconMarkup = renderToStaticMarkup(
-        <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
+        <div className="vehicle-position-marker-container">
             {routeMode === "BUS" &&
                 <BusFront className="vehicle-position-marker bus-marker bus-marker-focus" size={size}/>}
             {routeMode === "TRAM" &&
@@ -88,21 +88,16 @@ function VehiclePositionComponent({tripId}: VehiclePositionComponentProps) {
             position={[vehiclePosition.lat, vehiclePosition.lon]}>
             <Popup
                 closeButton={false}>
-                <div
-                    style={{
-                        textAlign: "center",
-                    }}>
-                    <div>
-                        <strong>
-                            {vehiclePosition.headsign}
-                        </strong>
-                    </div>
+                <div className={"vehicle-position-popup-container"}>
+                    <span className={"vehicle-position-popup-headsign"}>
+                        {vehiclePosition.headsign}
+                    </span>
 
                     <div
                         className={`route-popup-info ${route.shortName.startsWith("N") ? `number_Night_${route.mode}` :
-                            route.shortName.startsWith("T") ? `number_SubTram_${route.mode}` :
-                                route.shortName.startsWith("6") ? `number_Season_${route.mode}` :
-                                    `number_${route.mode}`}`}>{route.shortName}</div>
+                                    route.shortName.startsWith("T") || (route.shortName.startsWith("9") && route.shortName.length > 1) ? `number_SubTram_${route.mode}` :
+                                        route.shortName.startsWith("6") && route.shortName.length > 1 ? `number_Season_${route.mode}` :
+                                            `number_${route.mode}`}`}>{route.shortName}</div>
 
                     {vehiclePosition.delay > 0 ?
                         <span className={"delay-text delay-positive"}>+{delayToTimeString(vehiclePosition.delay)}</span>
