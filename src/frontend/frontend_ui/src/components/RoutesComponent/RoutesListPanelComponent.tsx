@@ -2,7 +2,6 @@ import "./RoutesListPanelComponent.css";
 import {useQuery} from "@tanstack/react-query";
 import type {Departure} from "../../models/Departure.ts";
 import {useState, useEffect, useSyncExternalStore} from 'react';
-
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
@@ -27,7 +26,7 @@ function RoutesListPanelComponent() {
     } = useQuery({
         queryKey: ["departures", selectedMarker?.id],
         queryFn: () => fetchDepartures(selectedMarker?.id),
-        refetchInterval: 20000, //TODO RECONSIDER TIME INTERVAL,
+        refetchInterval: 20000,
         enabled: active
     });
     console.log('Selected marker id: ' + selectedMarker?.id);
