@@ -1,0 +1,34 @@
+POST http://localhost:8081/otp/routers/default/index/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+# QUERY
+query GetStopSchedule($stopId: String!, $date: String!) {
+    stop(id: $stopId) {
+        name
+        code
+        gtfsId
+        stoptimesForServiceDate(date: $date) {
+            stoptimes {
+                scheduledArrival
+                scheduledDeparture
+                serviceDay
+                headsign
+                trip {
+                    gtfsId
+                    route {
+                        gtfsId
+                        mode
+                        shortName
+                    }
+                }
+            }
+        }
+    }
+}
+
+# VARIABLES
+{
+  "stopId": "1:2019",
+  "date": "20261012"
+}

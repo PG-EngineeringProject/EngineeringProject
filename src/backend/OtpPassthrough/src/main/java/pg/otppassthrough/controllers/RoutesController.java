@@ -38,18 +38,18 @@ public class RoutesController {
         }
     }
 
-    @GetMapping("{routeName}")
-    public ResponseEntity<Collection<RouteDetails>> getRouteByName(@PathVariable String routeName) {
+    @GetMapping("{routeId}")
+    public ResponseEntity<RouteDetails> getRouteByName(@PathVariable String routeId) {
         try{
             return ResponseEntity.ok(
                     graphQlClient
-                            .documentName("route_details_by_name")
-                            .variable("name", routeName)
-                            .retrieve("routes")
-                            .toEntityList(RouteDetails.class)
+                            .documentName("route_details_by_id")
+                            .variable("gtfsId", routeId)
+                            .retrieve("route")
+                            .toEntity(RouteDetails.class)
                             .block());
         }catch (Exception e){
-            log.error("Error fetching route by name: {}", routeName, e);
+            log.error("Error fetching route by name: {}", routeId, e);
             return ResponseEntity.notFound().build();
         }
     }

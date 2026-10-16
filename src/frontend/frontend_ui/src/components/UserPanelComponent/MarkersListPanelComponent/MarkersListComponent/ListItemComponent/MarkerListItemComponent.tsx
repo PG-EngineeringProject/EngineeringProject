@@ -7,7 +7,7 @@ import {useViewContext} from "../../../../../contexts/ViewContext.ts";
 import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
 import {useSyncExternalStore} from "react";
-import {selectedMarkerStore} from "../../../../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../../../../stores/SelectedMarkerStore.ts";
 import {useTripContext} from "../../../../../contexts/TripContext.ts";
 
 export interface MarkerListComponentProps {
@@ -32,8 +32,8 @@ function MarkerListItemComponent({
                     key={stop.gtfsId}
                     className={'marker-list-item'}
                     onClick={() => {
-                        selectedMarkerStore.setSelectedMarker(marker)
-                        if(trip[0] === undefined && trip[1] === undefined) setView(Views.ROUTES)
+                        selectedMarkerStore.setSelectedMarker(marker);
+                        if(trip[0] === undefined && trip[1] === undefined) setView(Views.ROUTES);
                     }
                     }>
                     <>

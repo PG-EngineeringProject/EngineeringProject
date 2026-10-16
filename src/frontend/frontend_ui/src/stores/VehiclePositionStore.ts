@@ -1,11 +1,11 @@
-import type {Trip} from "../../models/Trip.ts";
+import type {VehiclePosition} from "../models/VehiclePosition.ts";
 
-let trip: Trip | null = null;
+let vehiclePos: VehiclePosition | null = null;
 let listeners: (() => void)[] = [];
 
-export const tripStore = {
+export const vehiclePositionStore = {
     getSnapshot() {
-        return trip;
+        return vehiclePos;
     },
     subscribe(listener: () => void) { //listener function will be provided by react
         listeners = [...listeners, listener];
@@ -13,8 +13,8 @@ export const tripStore = {
             listeners = listeners.filter((l) => l !== listener);
         }
     },
-    setTrip(t: Trip | null) {
-        trip = t;
+    setPosition(vp: VehiclePosition | null) {
+        vehiclePos = vp;
         emitChange();
     }
 }

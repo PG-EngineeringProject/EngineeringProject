@@ -1,0 +1,25 @@
+.stop-popup-container {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    max-width: 180px;
+    width: fit-content;
+    flex-wrap: wrap;
+}
+
+.stop-popup-routes:has(> :nth-child(7)) {
+    column-count: 2;
+    column-gap: 16px;
+}
+
+.stop-popup-routes > * {
+    break-inside: avoid;
+}
+
+.stop-popup-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}

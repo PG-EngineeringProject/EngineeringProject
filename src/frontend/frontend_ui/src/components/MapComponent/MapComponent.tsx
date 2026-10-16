@@ -8,6 +8,7 @@ import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/Markers
 import MapHandler from "./MapHandler.tsx";
 import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 import TripLineComponent from "../TripLineComponent/TripLineComponent.tsx";
+import SelectedMarkerComponent from "./SelectedMarkerComponent/SelectedMarkerComponent.tsx";
 
 const MAP_CONFIG = {
     DEFAULT_CENTER: [54.37181, 18.61661] as [number, number],
@@ -25,11 +26,11 @@ const MAPBOX_MAP_URL = "https://api.mapbox.com/styles/v1/x0j3m/cmub37k5t004o01sj
 const MAPBOX_API_KEY = import.meta.env.VITE_MAPBOX_API_KEY;
 
 function MapComponent({markers}: MapComponentProps) {
-
     return (
         <div style={{width: "100%", height: "100vh"}}>
             <MapContainer
                 className="markercluster-map"
+                doubleClickZoom={false}
                 center={MAP_CONFIG.DEFAULT_CENTER}
                 zoom={MAP_CONFIG.DEFAULT_ZOOM}
                 maxZoom={MAP_CONFIG.MAX_ZOOM}
@@ -54,13 +55,15 @@ function MapComponent({markers}: MapComponentProps) {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
-
                 <MapHandler/>
+
+                <TripLineComponent/>
+
+                <SelectedMarkerComponent/>
 
                 <MarkersClusterGroupComponent
                     markers={markers}
                 />
-                <TripLineComponent/>
             </MapContainer>
         </div>
     );

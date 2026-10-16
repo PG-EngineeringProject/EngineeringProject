@@ -1,5 +1,5 @@
-query GetRouteDetailsByName($name: String!) {
-    routes(name: $name) {
+query GetRouteDetailsByName($gtfsId: String!) {
+    route(id: $gtfsId) {
         gtfsId
         shortName
         mode
@@ -9,8 +9,8 @@ query GetRouteDetailsByName($name: String!) {
         }
         stops {
             gtfsId
-            code
             name
+            code
         }
     }
 }

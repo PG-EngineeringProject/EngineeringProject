@@ -1,0 +1,23 @@
+query GetStopSchedule($stopId: String!, $date: String!) {
+    stop(id: $stopId) {
+        name
+        code
+        gtfsId
+        stoptimesForServiceDate(date: $date) {
+            stoptimes {
+                scheduledArrival
+                scheduledDeparture
+                serviceDay
+                headsign
+                trip {
+                    gtfsId
+                    route {
+                        gtfsId
+                        mode
+                        shortName
+                    }
+                }
+            }
+        }
+    }
+}

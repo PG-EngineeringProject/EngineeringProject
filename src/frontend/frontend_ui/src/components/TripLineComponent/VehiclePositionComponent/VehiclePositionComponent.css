@@ -1,0 +1,26 @@
+.vehicle-position-marker {
+    height: 100%;
+    fill: var(--vehicle-position-color-background);
+    stroke-width: 1.5;
+    background: var(--vehicle-position-color-background);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    padding: 2px;
+}
+
+.unknown-marker {
+    border: 4px solid var(--vehicle-position-color);
+    stroke: var(--vehicle-position-color);
+}
+
+.delay-text{
+    font-size: 18px;
+}
+
+.delay-negative{
+    color: var(--delay-negative-color);
+}
+
+.delay-positive{
+    color: var(--delay-positive-color);
+}

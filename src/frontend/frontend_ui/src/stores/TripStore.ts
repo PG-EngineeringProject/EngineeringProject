@@ -1,11 +1,11 @@
-import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import type {Trip} from "../models/Trip.ts";
 
-let selectedMarker: MarkerPlace | null = null;
+let tripMap: Map<string, Trip> = new Map<string, Trip>();
 let listeners: (() => void)[] = [];
 
-export const selectedMarkerStore = {
+export const tripStore = {
     getSnapshot() {
-        return selectedMarker;
+        return tripMap;
     },
     subscribe(listener: () => void) {
         listeners = [...listeners, listener];
@@ -13,8 +13,13 @@ export const selectedMarkerStore = {
             listeners = listeners.filter((l) => l !== listener);
         }
     },
-    setSelectedMarker(marker: MarkerPlace | null) {
-        selectedMarker = marker;
+    setTrip(key: string, value: Trip) {
+        tripMap = new Map<string, Trip>();
+        tripMap.set(key, value);
+        emitChange();
+    },
+    clearTrips() {
+        tripMap = new Map<string, Trip>();
         emitChange();
     }
 }

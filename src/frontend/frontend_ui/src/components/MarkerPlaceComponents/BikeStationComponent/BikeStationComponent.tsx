@@ -1,23 +1,23 @@
 import "../MarkerPlaceComponent.css";
 import type {BikeStation} from "../../../models/BikeStation.ts";
-import {memo, useEffect, useMemo, useRef, useSyncExternalStore} from "react";
+import {memo, useMemo, useRef, useSyncExternalStore} from "react";
 import {Marker} from "react-leaflet";
 import BikeStationPopup from "./BikeStationPopup.tsx";
 import {renderToStaticMarkup} from "react-dom/server";
 import {Bike} from "lucide-react";
 import L from "leaflet";
-import {selectedMarkerStore} from "../SelectedMarkerStore.ts";
-
-const ICON_CONFIG = {
-    NORMAL_SIZE: 36,
-    FOCUS_SIZE: 64,
-} as const;
+import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
+import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
 
 export interface BikeStationComponentProps {
     markerPlace: BikeStation;
+    forceVisibility?: boolean;
 }
 
-export const BikeStationComponent = memo(function BikeStationComponent({markerPlace}: BikeStationComponentProps) {
+export const BikeStationComponent = memo(function BikeStationComponent({
+                                                                           markerPlace,
+                                                                           forceVisibility = false
+                                                                       }: BikeStationComponentProps) {
     const isSelected = useSyncExternalStore(
         selectedMarkerStore.subscribe,
         () => selectedMarkerStore.getSnapshot() != null && selectedMarkerStore.getSnapshot()?.id === markerPlace.id
@@ -52,35 +52,47 @@ export const BikeStationComponent = memo(function BikeStationComponent({markerPl
         });
     }
 
-    const handleMarkerFocus = () => {
-        if (markerRef.current) {
-            // console.log("Setting focus icon");
-            markerRef.current.setIcon(getCustomIcon(ICON_CONFIG.FOCUS_SIZE, true));
-        }
-    }
-
-    useEffect(() => {
-        if (isSelected) {
-            handleMarkerFocus();
-        }
-    }, [isSelected]);
-
     const eventHandlers = useMemo(
         () => ({
             mouseover() {
-                if (markerRef.current){
+                if (markerRef.current) {
                     markerRef.current.openPopup();
+                }
+            },
+            mouseout() {
+                if (markerRef.current) {
+                    markerRef.current.closePopup();
+                }
+            },
+            click: () => {
+                console.log(`Clicked marker: ${markerPlace.id}`)
+                if (!isSelected) {
+                    selectedMarkerStore.setSelectedMarker(markerPlace);
                 }
             }
         }),
         []
     );
 
+    if (isSelected && !forceVisibility) {
+        return null;
+    }
+
+    if (isSelected && forceVisibility) {
+        return <Marker
+            ref={markerRef}
+            eventHandlers={eventHandlers}
+            icon={getCustomIcon(ICON_CONFIG.BIG_SIZE)}
+            position={[bikeStation.lat, bikeStation.lon]}>
+            <BikeStationPopup bikeStation={bikeStation}/>
+        </Marker>
+    }
+
     return (
         <Marker
             ref={markerRef}
             eventHandlers={eventHandlers}
-            icon={getCustomIcon(ICON_CONFIG.NORMAL_SIZE)}
+            icon={getCustomIcon(ICON_CONFIG.SMALL_SIZE)}
             position={[bikeStation.lat, bikeStation.lon]}>
             <BikeStationPopup bikeStation={bikeStation}/>
         </Marker>

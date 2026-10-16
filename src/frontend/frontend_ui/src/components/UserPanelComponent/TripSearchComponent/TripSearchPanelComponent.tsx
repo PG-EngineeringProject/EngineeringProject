@@ -4,7 +4,7 @@ import {type SetStateAction, useEffect, useState, useSyncExternalStore} from "re
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
 import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
-import {selectedMarkerStore} from "../../MarkerPlaceComponents/SelectedMarkerStore.ts";
+import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {useTripContext} from "../../../contexts/TripContext.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
 import axios from "axios";
