@@ -3,10 +3,11 @@ import MarkersListComponent from "./MarkersListComponent/MarkersListComponent.ts
 import "./MarkersListPanelComponent.css";
 import type {Stop} from "../../../models/Stop.ts";
 import type {BikeStation} from "../../../models/BikeStation.ts";
-import {useMemo, useState} from "react";
+import {useMemo, useState, useSyncExternalStore} from "react";
 import {MarkerFilter} from "../../../utils/MarkerFilter.ts";
 import type {Route} from "../../../models/Route.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
+import {filterStore} from "./FilterPanelComponent/FilterStore.ts";
 
 export interface MarkersListPanelComponentProps {
     inputText: string;
@@ -18,8 +19,10 @@ function MarkersListPanelComponent({   inputText,
                                        stops,
                                        bikeStations,
                                    }: MarkersListPanelComponentProps) {
-    const [filter, setFilter] = useState<MarkerFilter>(MarkerFilter.ALL);
-
+    const filter = useSyncExternalStore(
+        filterStore.subscribe,
+        filterStore.getSnapshot
+    )
     function compareNames(a : string, b : string): number {
         let index = 0;
         while((a.charCodeAt(index) === b.charCodeAt(index))) index++;
@@ -61,7 +64,7 @@ function MarkersListPanelComponent({   inputText,
     return (
         <div className="user-panel-markers-list">
             <div className="markers-list-item">
-                <FilterPanelComponent setFilter={setFilter}/>
+                <FilterPanelComponent/>
             </div>
             <div className="markers-list-item">
                 <MarkersListComponent markers={markers}

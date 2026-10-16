@@ -1,4 +1,4 @@
-import "./TripLineComponent.css"
+import  "./TripLineComponent.css"
 import {Polyline} from "react-leaflet";
 import polyline from '@mapbox/polyline';
 import VehiclePositionComponent from "./VehiclePositionComponent/VehiclePositionComponent.tsx";

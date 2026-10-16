@@ -7,7 +7,7 @@ export const vehiclePositionStore = {
     getSnapshot() {
         return vehiclePos;
     },
-    subscribe(listener: () => void) {
+    subscribe(listener: () => void) { //listener function will be provided by react
         listeners = [...listeners, listener];
         return () => {
             listeners = listeners.filter((l) => l !== listener);
