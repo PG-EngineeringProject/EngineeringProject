@@ -10,6 +10,7 @@ import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponen
 import {ViewContext} from "../../contexts/ViewContext.ts";
 import { TripContext } from "../../contexts/TripContext.ts";
 import type {MarkerPlace} from "../../models/MarkerPlace.ts";
+import ConnectionComponent from "../ConnectionComponent/ConnectionComponent.tsx";
 
 export interface UserPanelComponentProps {
     isMobile: boolean;
@@ -35,6 +36,10 @@ function UserPanelComponent({
                 return (
                     <RoutesListPanelComponent/>
                 );
+            case Views.CONNECTION:
+                return (
+                    <ConnectionComponent />
+                )
             default:
                 return (
                     <MarkersListPanelComponent

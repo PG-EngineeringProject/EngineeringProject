@@ -10,6 +10,7 @@ import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
 import axios from "axios";
 import type { PlanConnection } from "../../../models/connection/PlanConnection.ts";
 import {connectionStore} from "../../../stores/ConnectionStore.ts";
+import {getConnection} from "../../../utils/Fetch.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -18,16 +19,6 @@ export interface TripSearchPanelComponentProps {
     setActiveElement: React.Dispatch<SetStateAction<MarkerAction | "">>;
     setStartInput: React.Dispatch<SetStateAction<string>>
     setDestinationInput: React.Dispatch<SetStateAction<string>>
-}
-
-async function getConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnection | null>{
-    const response = await axios.get<PlanConnection>(
-        `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
-    )
-    if(response.status !== 200){
-        throw new Error("Error during connection establishing");
-    }
-    return response.data as PlanConnection;
 }
 
 function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatch<SetStateAction<string>>}) {
@@ -45,15 +36,14 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
     );
 
     const [, setView] = useViewContext();
-    //const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
     const [trip, setTrip] = useTripContext();
 
     useEffect(() => {
         if (trip[0] != null && trip[1] != null){ //
             getConnection(trip[0], trip[1])
                 .then((result) => {
-                    console.log(result);
                     connectionStore.setPlanConnection(result);
+                    setView(Views.CONNECTION);
                 });
         }
     }, [trip])
@@ -108,9 +98,6 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
             setInputText("");
         }
     }
-
-
-    console.log("Current PlanConnection:" + connection);
     return (
         <>
             <div className="user-panel-search-container"

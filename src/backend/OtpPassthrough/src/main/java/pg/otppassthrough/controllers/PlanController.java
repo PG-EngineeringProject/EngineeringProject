@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.Map;
 
-@Controller
+@RestController
 @RequestMapping("/api/plans")
 public class PlanController {
     private final GraphQlClient graphQlClient;
