@@ -1,0 +1,45 @@
+package pg.otppassthrough.dto.mappers;
+
+import graphql.com.google.common.collect.Lists;
+import pg.otppassthrough.dto.models.ConnectionDto;
+import pg.otppassthrough.dto.otp.Connection.Input.*;
+import pg.otppassthrough.dto.otp.Connection.Plan.PlanDirectMode;
+import pg.otppassthrough.dto.otp.Connection.TransitMode;
+
+import java.time.OffsetDateTime;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+
+
+public class ConnectionMapper {
+
+    public static Map<String, Object> toQueryArguments(ConnectionDto connection){
+        Map<String,Object> arguments = new HashMap<>();
+        PlanDateTimeInput dateTime = new PlanDateTimeInput(connection.earliestDeparture());
+        PlanLabeledLocationInput destination = new PlanLabeledLocationInput(new PlanLocationInput(
+                new PlanCoordinateInput(connection.destination().lat(), connection.destination().lon())
+        ));
+        PlanLabeledLocationInput origin = new PlanLabeledLocationInput(new PlanLocationInput(
+                new PlanCoordinateInput(connection.origin().lat(), connection.origin().lon())
+        ));
+
+        PlanModesInput modes = new PlanModesInput(
+                Arrays.asList(PlanDirectMode.WALK), //direct
+                new PlanTransitModesInput( //transit
+                        Arrays.asList(
+                                new PlanTransitModePreferenceInput(TransitMode.BUS),
+                                new PlanTransitModePreferenceInput(TransitMode.RAIL)
+                                )
+                )
+        );
+        return Map.of(
+                "dateTime", dateTime,
+                "destination", destination,
+                "modes", modes,
+                "origin", origin
+        );
+    }
+
+}
