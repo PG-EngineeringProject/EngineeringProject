@@ -4,6 +4,7 @@ import java.util.List;
 
 public record Stop(
         String gtfsId,
+        String id,
         String code,
         String locationType,
         String name,
