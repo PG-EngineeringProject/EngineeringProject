@@ -10,4 +10,4 @@ import java.util.Collection;
 //                  Collection<Leg> nextLegs, Collection<Leg> previousLegs, LegTime start,
 //                  Collection<StopCall> stopCalls
 //) {}
-public record Leg(Mode mode, PlaceOrigin from, PlaceDestination to, Route route, Geometry legGeometry){}
+public record Leg(Mode mode, PlaceOrigin from, PlaceDestination to, Route route, Geometry legGeometry, Trip trip){}

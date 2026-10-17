@@ -110,7 +110,7 @@ export const StopComponent = memo(function StopComponent({
         []
     );
 
-    console.log(`Rendering marker ID=${markerPlace.id}`);
+    //console.log(`Rendering marker ID=${markerPlace.id}`);
 
     if (isSelected && !forceVisibility) {
         return null;

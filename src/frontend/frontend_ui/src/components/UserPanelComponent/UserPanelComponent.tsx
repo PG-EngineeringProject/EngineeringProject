@@ -8,6 +8,7 @@ import {Views} from "../../utils/Views.ts";
 import {useDeferredValue, useState} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
+import ConnectionComponent from "../ConnectionComponent/ConnectionComponent.tsx";
 
 export interface UserPanelComponentProps {
     isMobile: boolean;
@@ -32,6 +33,10 @@ function UserPanelComponent({
                 return (
                     <RoutesListPanelComponent/>
                 );
+            case Views.CONNECTION:
+                return (
+                    <ConnectionComponent />
+                )
             default:
                 return (
                     <MarkersListPanelComponent
