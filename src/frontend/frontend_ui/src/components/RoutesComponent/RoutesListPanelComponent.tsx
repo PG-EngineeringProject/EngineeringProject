@@ -5,8 +5,10 @@ import {useState, useEffect, useSyncExternalStore} from 'react';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
-import {tripsStore} from "../../stores/TripsStore.ts";
+import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import {fetchDepartures, fetchTrip} from "../../utils/Fetch.ts";
+import {tripToTripLine} from "../../models/line/TripLine.ts";
+import type {Trip} from "../../models/Trip.ts";
 
 function RoutesListPanelComponent() {
     const [view, setView] = useViewContext();
@@ -40,13 +42,13 @@ function RoutesListPanelComponent() {
 
     useEffect(() => {
         if (tripId && tripData && !Array.isArray(tripData)) {
-            tripsStore.clearTrips();
+            tripLinesStore.clearTrips();
             console.log(tripData);
-            const trip = tripData;
-            console.log(`Setting trip to ${trip}`);
-            tripsStore.setSingleTrip(trip);
+            const trip = tripData as Trip;
+            console.log(`Setting trip to ${trip.gtfsId}`);
+            tripLinesStore.setSingleTrip(tripToTripLine(trip));
         }
-    }, [tripData]);
+    }, [tripData, tripId]);
 
     useEffect(() => {
         if (departuresData && selectedMarker) {
@@ -69,7 +71,7 @@ function RoutesListPanelComponent() {
                 <button onClick={() => {
                     setView(Views.MARKERS);
                     selectedMarkerStore.setSelectedMarker(null);
-                    tripsStore.clearTrips();
+                    tripLinesStore.clearTrips();
                 }
                 } className="return-button">
                     ⭠

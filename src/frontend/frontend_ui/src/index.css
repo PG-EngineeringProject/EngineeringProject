@@ -79,7 +79,11 @@ body {
     --vehicle-position-color: rgb(93 0 203);
     --vehicle-position-color-background: rgb(255 255 255);
 
-    --trip-line-color: rgb(192 178 12);
+    --trip-line-first-color: rgb(192 178 12);
+    --trip-line-second-color: rgb(13 138 124);
+    --trip-line-third-color: rgb(220 123 67);
+    --trip-line-fourth-color: rgb(150 28 144);
+    --trip-line-walk-color: rgb(227 227 227);
 
     --subtram-bus-color: rgb(255, 255, 0);
     --night-bus-color: rgb(0, 0, 0);

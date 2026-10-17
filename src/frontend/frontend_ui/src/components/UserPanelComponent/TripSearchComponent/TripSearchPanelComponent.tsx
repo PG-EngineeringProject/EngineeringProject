@@ -9,9 +9,9 @@ import {connectionStore} from "../../../stores/ConnectionStore.ts";
 import {fetchConnection} from "../../../utils/Fetch.ts";
 import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
-import {toTrip} from "../../../utils/PlanEdgeConverter.ts";
 import type {Leg} from "../../../models/connection/Leg.ts";
-import {tripsStore} from "../../../stores/TripsStore.ts";
+import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
+import {legToTripLine} from "../../../models/line/TripLine.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -109,14 +109,15 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
     }
 
     function handleSearchClick(){
-        if (searchedTrip[0] != null && searchedTrip[1] != null){ //
+        if (searchedTrip[0] != null && searchedTrip[1] != null){
+            tripLinesStore.clearTrips();
             fetchConnection(searchedTrip[0], searchedTrip[1])
                 .then((result) => {
                     connectionStore.setPlanConnection(result);
                     result?.edges.forEach((edge: PlanEdge, index: number)=> {
                         if(edge.node.legs) {
                             edge.node.legs.forEach((leg: Leg) => {
-                                tripsStore.addTrip(index, toTrip(leg));
+                                tripLinesStore.addTrip(index, legToTripLine(leg));
                             })
                         }
                     })

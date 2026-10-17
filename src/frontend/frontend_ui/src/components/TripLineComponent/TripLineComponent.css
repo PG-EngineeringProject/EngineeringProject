@@ -1,8 +1,27 @@
-.tripLine {
-    stroke: var(--trip-line-color);
+.tripline {
     stroke-width: 6px;
     stroke-opacity: 1;
     stroke-linecap: round;
     stroke-linejoin: round;
-    /*stroke-dasharray: 20, 20;*/
+}
+
+.tripline-0{
+    stroke: var(--trip-line-first-color);
+}
+
+.tripline-1{
+    stroke: var(--trip-line-second-color);
+}
+
+.tripline-2{
+    stroke: var(--trip-line-third-color);
+}
+
+.tripline-3{
+    stroke: var(--trip-line-fourth-color);
+}
+
+.tripline-dashed {
+    stroke-dasharray: 10, 16;
+    stroke: var(--trip-line-walk-color);
 }
