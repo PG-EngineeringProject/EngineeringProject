@@ -5,11 +5,13 @@ import {MarkerAction} from "../../../utils/MarkerAction.ts";
 import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
-import {useTripContext} from "../../../contexts/TripContext.ts";
-import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
-import axios from "axios";
-import type { PlanConnection } from "../../../models/connection/PlanConnection.ts";
 import {connectionStore} from "../../../stores/ConnectionStore.ts";
+import {fetchConnection} from "../../../utils/Fetch.ts";
+import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
+import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
+import {toTrip} from "../../../utils/PlanEdgeConverter.ts";
+import type {Leg} from "../../../models/connection/Leg.ts";
+import {tripsStore} from "../../../stores/TripsStore.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -18,16 +20,6 @@ export interface TripSearchPanelComponentProps {
     setActiveElement: React.Dispatch<SetStateAction<MarkerAction | "">>;
     setStartInput: React.Dispatch<SetStateAction<string>>
     setDestinationInput: React.Dispatch<SetStateAction<string>>
-}
-
-async function getConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnection | null>{
-    const response = await axios.get<PlanConnection>(
-        `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
-    )
-    if(response.status !== 200){
-        throw new Error("Error during connection establishing");
-    }
-    return response.data as PlanConnection;
 }
 
 function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatch<SetStateAction<string>>}) {
@@ -46,31 +38,38 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
 
     const [, setView] = useViewContext();
     //const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
-    const [trip, setTrip] = useTripContext();
+    // const [trip, setTrip] = useTripContext();
+    const searchedTrip = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        searchedTripStore.getSnapshot
+    )
 
-    useEffect(() => {
-        if (trip[0] != null && trip[1] != null){ //
-            getConnection(trip[0], trip[1])
-                .then((result) => {
-                    console.log(result);
-                    connectionStore.setPlanConnection(result);
-                });
-        }
-    }, [trip])
+    // useEffect(() => {
+    //     if (trip[0] != null && trip[1] != null){ //
+    //         fetchConnection(trip[0], trip[1])
+    //             .then((result) => {
+    //                 // console.log(result);
+    //                 connectionStore.setPlanConnection(result);
+    //                 result?.edges.forEach((edge: PlanEdge)=> {
+    //                     console.log(edge)
+    //                 })
+    //             });
+    //     }
+    // }, [trip])
 
     useEffect(() => {
         if(selectedMarker !== null){ //if the marker was selected
             switch(activeElement){
                 case MarkerAction.START:
                     setStartInput(selectedMarker.name)
-                    setTrip((prev) => [selectedMarker, prev[1]])
+                    searchedTripStore.setTripSource(selectedMarker);
                     selectedMarkerStore.setSelectedMarker(null);
                     setActiveElement(MarkerAction.DESTINATION)
                     setInputText("");
                     break;
                 case MarkerAction.DESTINATION:
                     setDestinationInput(selectedMarker.name)
-                    setTrip((prev) => [prev[0], selectedMarker])
+                    searchedTripStore.setTripDestination(selectedMarker);
                     selectedMarkerStore.setSelectedMarker(null);
                     setInputText("");
                     break;
@@ -80,7 +79,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                     break;
             }
         }
-    }, [selectedMarker, activeElement, setView, setTrip, setInputText]);
+    }, [selectedMarker, activeElement, setView, setInputText]);
 
     function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
         switch (e.target.id) {
@@ -109,8 +108,25 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         }
     }
 
+    function handleSearchClick(){
+        if (searchedTrip[0] != null && searchedTrip[1] != null){ //
+            fetchConnection(searchedTrip[0], searchedTrip[1])
+                .then((result) => {
+                    connectionStore.setPlanConnection(result);
+                    result?.edges.forEach((edge: PlanEdge, index: number)=> {
+                        if(edge.node.legs) {
+                            edge.node.legs.forEach((leg: Leg) => {
+                                tripsStore.addTrip(index, toTrip(leg));
+                            })
+                        }
+                    })
+                });
+        }
+    }
 
-    console.log("Current PlanConnection:" + connection);
+
+    console.log("Current PlanConnection");
+    console.log(connection);
     return (
         <>
             <div className="user-panel-search-container"
@@ -160,6 +176,11 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                             }}
                         />
                     </div>
+
+                    <button
+                        onClick={handleSearchClick}>
+                        Szukaj
+                    </button>
                 </div>
 
                 <div

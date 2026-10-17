@@ -1,7 +1,5 @@
-import type {Leg} from "./Leg.ts";
+import type {PlanNode} from "./PlanNode.ts";
 
 export interface PlanEdge {
-    end: string,
-    start: string,
-    legs: Leg[]
+    node: PlanNode
 }

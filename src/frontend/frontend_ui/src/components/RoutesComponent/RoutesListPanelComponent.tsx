@@ -5,7 +5,7 @@ import {useState, useEffect, useSyncExternalStore} from 'react';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
-import {tripStore} from "../../stores/TripStore.ts";
+import {tripsStore} from "../../stores/TripsStore.ts";
 import {fetchDepartures, fetchTrip} from "../../utils/Fetch.ts";
 
 function RoutesListPanelComponent() {
@@ -40,11 +40,11 @@ function RoutesListPanelComponent() {
 
     useEffect(() => {
         if (tripId && tripData && !Array.isArray(tripData)) {
-            tripStore.clearTrips();
+            tripsStore.clearTrips();
             console.log(tripData);
             const trip = tripData;
             console.log(`Setting trip to ${trip}`);
-            tripStore.setTrip(tripId, trip);
+            tripsStore.setSingleTrip(trip);
         }
     }, [tripData]);
 
@@ -69,7 +69,7 @@ function RoutesListPanelComponent() {
                 <button onClick={() => {
                     setView(Views.MARKERS);
                     selectedMarkerStore.setSelectedMarker(null);
-                    tripStore.clearTrips();
+                    tripsStore.clearTrips();
                 }
                 } className="return-button">
                     ⭠
