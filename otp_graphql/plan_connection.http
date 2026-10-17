@@ -52,6 +52,9 @@ $origin: PlanLabeledLocationInput!
           legGeometry {
             points
           }
+          trip{
+            gtfsId
+          }
         }
       }
     }
@@ -65,7 +68,7 @@ $origin: PlanLabeledLocationInput!
     "destination": {
       "location": { "coordinate": { "latitude": 54.3912 "longitude": 18.57767 } }
     }
-    "dateTime": { "earliestDeparture": "2026-10-13T16:30-07:00" }
+    "dateTime": { "earliestDeparture": "2026-10-173T16:30-07:00" }
     "modes": {
       "direct": ["WALK"]
       "transit": { "transit": [{ "mode": "BUS" } { "mode": "RAIL" }] }

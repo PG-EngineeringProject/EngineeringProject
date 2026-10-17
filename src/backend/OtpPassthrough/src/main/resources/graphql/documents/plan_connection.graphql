@@ -48,6 +48,9 @@ query PlanConnection(
                     legGeometry {
                         points
                     }
+                    trip{
+                        gtfsId
+                    }
                 }
             }
         }

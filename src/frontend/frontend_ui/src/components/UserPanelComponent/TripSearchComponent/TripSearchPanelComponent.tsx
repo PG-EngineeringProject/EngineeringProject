@@ -42,6 +42,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         if (trip[0] != null && trip[1] != null){ //
             getConnection(trip[0], trip[1])
                 .then((result) => {
+                    console.log(result);
                     connectionStore.setPlanConnection(result);
                     setView(Views.CONNECTION);
                 });
@@ -98,6 +99,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
             setInputText("");
         }
     }
+
     return (
         <>
             <div className="user-panel-search-container"
