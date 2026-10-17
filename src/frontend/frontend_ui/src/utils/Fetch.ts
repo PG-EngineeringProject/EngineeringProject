@@ -60,12 +60,7 @@ export async function fetchRouteDetails(routeName?: string): Promise<Route> {
 }
 
 export async function getConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnection | null>{
-    console.log(new Date().toISOString());
-    const response = await axios.get<PlanConnection>(
-        `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
-    )
-    if(response.status !== 200){
-        throw new Error("Error during connection establishing");
-    }
-    return response.data as PlanConnection;
+    const res = await fetch(`http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`);
+    if(!res.ok) throw new Error("Error fetching connection");
+    return res.json();
 }

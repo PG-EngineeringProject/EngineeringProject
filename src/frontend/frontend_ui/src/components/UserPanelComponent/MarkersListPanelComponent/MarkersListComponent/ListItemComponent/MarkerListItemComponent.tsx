@@ -15,7 +15,7 @@ export interface MarkerListComponentProps {
 }
 
 function MarkerListItemComponent({
-                                     marker,
+                                     marker
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
     const [trip, ] = useTripContext();

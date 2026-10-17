@@ -5,12 +5,9 @@ import {MarkerAction} from "../../../utils/MarkerAction.ts";
 import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
-import {useTripContext} from "../../../contexts/TripContext.ts";
-import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
-import axios from "axios";
-import type { PlanConnection } from "../../../models/connection/PlanConnection.ts";
 import {connectionStore} from "../../../stores/ConnectionStore.ts";
 import {getConnection} from "../../../utils/Fetch.ts";
+import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -34,44 +31,44 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         connectionStore.subscribe,
         connectionStore.getSnapshot
     );
-
+    const connectionSearch = useSyncExternalStore(
+        connectionSearchStore.subscribe,
+        connectionSearchStore.getSnapshot
+    );
     const [, setView] = useViewContext();
-    const [trip, setTrip] = useTripContext();
+
+
 
     useEffect(() => {
-        if (trip[0] != null && trip[1] != null){ //
-            getConnection(trip[0], trip[1])
-                .then((result) => {
-                    console.log(result);
-                    connectionStore.setPlanConnection(result);
-                    setView(Views.CONNECTION);
-                });
+        if (connectionSearch[0] != null && connectionSearch[1] != null) {
+                setView(Views.CONNECTION);
         }
-    }, [trip])
+    }, [connectionSearch, setView])
 
     useEffect(() => {
         if(selectedMarker !== null){ //if the marker was selected
             switch(activeElement){
                 case MarkerAction.START:
                     setStartInput(selectedMarker.name)
-                    setTrip((prev) => [selectedMarker, prev[1]])
+                    connectionSearchStore.setSearch([selectedMarker, connectionSearch[1]])
+                    //setTrip((prev) => [selectedMarker, prev[1]])
                     selectedMarkerStore.setSelectedMarker(null);
                     setActiveElement(MarkerAction.DESTINATION)
                     setInputText("");
                     break;
                 case MarkerAction.DESTINATION:
                     setDestinationInput(selectedMarker.name)
-                    setTrip((prev) => [prev[0], selectedMarker])
+                    connectionSearchStore.setSearch([connectionSearch[0], selectedMarker])
+                    //setTrip((prev) => [prev[0], selectedMarker])
                     selectedMarkerStore.setSelectedMarker(null);
                     setInputText("");
                     break;
                 default:
-                    // console.log("SETTING ROUTES VIEW")
                     setView(Views.ROUTES);
                     break;
             }
         }
-    }, [selectedMarker, activeElement, setView, setTrip, setInputText]);
+    }, [selectedMarker, activeElement, setView, setInputText, connectionSearch]);
 
     function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
         switch (e.target.id) {
