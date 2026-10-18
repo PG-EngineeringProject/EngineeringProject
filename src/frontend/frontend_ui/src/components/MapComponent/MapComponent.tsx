@@ -8,7 +8,7 @@ import MarkersClusterGroupComponent from "./MarkersClusterGroupComponent/Markers
 import MapHandler from "./MapHandler.tsx";
 import type {MarkerPlace} from "../../models/MarkerPlace.ts";
 import TripLineComponent from "../TripLineComponent/TripLineComponent.tsx";
-import SelectedMarkerComponent from "./SelectedMarkerComponent/SelectedMarkerComponent.tsx";
+import SelectedMarkersComponent from "./SelectedMarkersComponent/SelectedMarkersComponent.tsx";
 
 const MAP_CONFIG = {
     DEFAULT_CENTER: [54.37181, 18.61661] as [number, number],
@@ -60,7 +60,7 @@ function MapComponent({markers}: MapComponentProps) {
 
                 <TripLineComponent/>
 
-                <SelectedMarkerComponent/>
+                <SelectedMarkersComponent/>
 
                 <MarkersClusterGroupComponent
                     markers={markers}
