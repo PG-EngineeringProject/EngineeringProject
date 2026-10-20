@@ -5,6 +5,7 @@ import type {Trip} from "../models/Trip.ts";
 import type {Route} from "../models/Route.ts";
 import type {MarkerPlace} from "../models/MarkerPlace.ts";
 import type {PlanConnection} from "../models/connection/PlanConnection.ts";
+import type { Schedule } from "../models/Schedule.ts";
 
 export async function fetchPosition(tripId: string): Promise<VehiclePosition> {
     if (!tripId) throw new Error("tripId is null");
@@ -41,6 +42,19 @@ export async function fetchDepartures(selectedMarkerId: string | undefined | nul
     if (response.status === 204) return [];
     if (response.status !== 200) throw new Error(`Fetching departures for ${selectedMarkerId} failed`);
     // console.log("FETCH")
+    return response.data;
+}
+
+export async function fetchSchedule(
+    selectedMarkerId: string | undefined | null,
+    date?: string
+): Promise<Schedule>
+{
+    if (!selectedMarkerId) throw new Error("currStop is null");
+    const response = await axios.get<Schedule>(`http://localhost:8080/api/stops/${selectedMarkerId}/schedule`, {
+        params: date ? {date} : undefined
+    });
+    if (response.status !== 200) throw new Error(`Fetching schedule for ${selectedMarkerId} failed`);
     return response.data;
 }
 

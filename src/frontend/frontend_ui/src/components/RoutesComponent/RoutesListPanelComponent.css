@@ -6,21 +6,57 @@
     width: 100%;
 }
 
-.routes-container-item {
+.routes-header-item {
     margin: 2px;
-    overflow: scroll;
+    /* overflow: scroll; */
     overflow-x: hidden;
 }
 
-.routes-container-item:nth-child(1) {
+.routes-container-item,
+.routes-header-item:nth-child(1) {
     flex: 2;
+    /* height: 100px; */
     display: flex;
     justify-content: space-evenly;
 }
 
-.routes-container-item:nth-child(2) {
+.schedule-container,
+.departures-container {
     flex: 13;
     position: relative;
+    overflow-y: scroll;
+    /* max-height: 400px; */
+}
+
+.schedule-container {
+    display: block;
+}
+
+.schedule-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+}
+
+.schedule-day-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 2px;
+    border: 1px solid white;
+    border-radius: 6px;
+    background-color: var(--primary-background-color);
+    color: white;
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.schedule-day-button-selected,
+.schedule-day-button:hover {
+    background-color: var(--secondary-background-hover-color);
 }
 
 .routes-list {
@@ -29,6 +65,56 @@
     flex-direction: column;
     min-width: 100%;
     min-height: 0;
+}
+
+.schedule-route {
+    padding: 8px;
+    margin: 4px;
+    border-radius: 10px;
+    background-color: var(--primary-background-color);
+}
+
+.schedule-route-toggle {
+    width: 100%;
+    padding: 8px;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--primary-background-color);
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.schedule-route-toggle:hover {
+    background-color: var(--secondary-background-hover-color);
+}
+
+.schedule-timetable {
+    overflow-x: auto;
+    padding-top: 8px;
+}
+
+.schedule-route p {
+    margin: 4px 0 8px;
+    font-weight: bold;
+}
+
+.schedule-table {
+    border-collapse: collapse;
+}
+
+.schedule-table th,
+.schedule-table td {
+    min-width: 32px;
+    padding: 4px 6px;
+    border: 1px solid white;
+    text-align: center;
+}
+
+.schedule-table th {
+    background-color: var(--secondary-background-hover-color);
 }
 
 .routes-list-item{

@@ -6,7 +6,18 @@ import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
 import {tripStore} from "../../stores/TripStore.ts";
-import {fetchDepartures, fetchTrip} from "../../utils/Fetch.ts";
+import {fetchDepartures, fetchTrip, fetchSchedule} from "../../utils/Fetch.ts";
+
+function formatDateParam(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}${month}${day}`;
+}
+
+function formatDateKey(date: Date): string {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
 
 function RoutesListPanelComponent() {
     const [view, setView] = useViewContext();
@@ -17,6 +28,15 @@ function RoutesListPanelComponent() {
     const [tripId, setTripId] = useState<string | null>(null);
     const [departures, setDepartures] = useState<Departure[]>([]);
     const [active, setActive] = useState<boolean>(false);
+    const [scheduleVisible, setScheduleVisible] = useState<boolean>(false);
+    const [expandedRouteId, setExpandedRouteId] = useState<string | null>(null);
+    const [selectedScheduleDate, setSelectedScheduleDate] = useState(() => formatDateKey(new Date()));
+    const scheduleDays = Array.from({length: 7}, (_, index) => {
+        const date = new Date();
+        date.setHours(0, 0, 0, 0);
+        date.setDate(date.getDate() + index);
+        return date;
+    });
 
     const {
         data: departuresData,
@@ -36,6 +56,19 @@ function RoutesListPanelComponent() {
         queryKey: ["trip", tripId],
         queryFn: () => fetchTrip(tripId!),
         enabled: tripId != null
+    });
+    const {
+        data: scheduleData,
+        isLoading: scheduleIsLoading,
+        isError: scheduleIsError,
+        error: scheduleError,
+    } = useQuery({
+        queryKey: ["schedule", selectedMarker?.id, selectedScheduleDate],
+        queryFn: () => fetchSchedule(
+            selectedMarker?.id,
+            formatDateParam(new Date(`${selectedScheduleDate}T00:00:00`))
+        ),
+        enabled: scheduleVisible && selectedMarker?.id != null
     });
 
     useEffect(() => {
@@ -65,7 +98,7 @@ function RoutesListPanelComponent() {
         <div
             style={view === Views.MARKERS ? {display: "none"} : {}}
             className="user-panel-routes-container">
-            <div className="routes-container-item">
+            <div className="routes-header-item">
                 <button onClick={() => {
                     setView(Views.MARKERS);
                     selectedMarkerStore.setSelectedMarker(null);
@@ -77,9 +110,80 @@ function RoutesListPanelComponent() {
                 <div className="stop-name">
                     <p>{selectedMarker?.name}</p>
                 </div>
-                <button className="schedule-button">Rozkład</button>
+                <button
+                    aria-expanded={scheduleVisible}
+                    className="schedule-button"
+                    onClick={() => {
+                        setScheduleVisible((visible) => !visible);
+                        setExpandedRouteId(null);
+                    }}>
+                    Rozkład
+                </button>
             </div>
-            <div className="routes-container-item">
+            {scheduleVisible ? (
+                <div className="routes-container-item schedule-container">
+                    <div className="schedule-days" aria-label="Wybierz dzień rozkładu">
+                        {scheduleDays.map((date, index) => {
+                            const dateKey = formatDateKey(date);
+                            return (
+                                <button
+                                    aria-pressed={selectedScheduleDate === dateKey}
+                                    className={`schedule-day-button${selectedScheduleDate === dateKey ? " schedule-day-button-selected" : ""}`}
+                                    key={dateKey}
+                                    onClick={() => {
+                                        setSelectedScheduleDate(dateKey);
+                                        setExpandedRouteId(null);
+                                    }}>
+                                    <span>{index === 0 ? "Dziś" : date.toLocaleDateString("pl-PL", {weekday: "short"})}</span>
+                                    <span>{date.toLocaleDateString("pl-PL", {day: "2-digit", month: "2-digit"})}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                    {scheduleIsLoading ? <p>Ładowanie rozkładu...</p> :
+                        scheduleIsError ? <p>{"Błąd pobierania rozkładu: " + scheduleError.message}</p> :
+                        scheduleData?.routeSchedules.length === 0 ? <p>Brak rozkładu dla wybranego dnia</p> :
+                        scheduleData?.routeSchedules.map((routeSchedule) => {
+                            const isExpanded = expandedRouteId === routeSchedule.routeGtfsId;
+                            const scheduleId = `schedule-${routeSchedule.routeGtfsId}`;
+
+                            return (
+                                <div className="schedule-route" key={routeSchedule.routeGtfsId}>
+                                    <button
+                                        aria-controls={scheduleId}
+                                        aria-expanded={isExpanded}
+                                        className="schedule-route-toggle"
+                                        onClick={() => setExpandedRouteId(isExpanded ? null : routeSchedule.routeGtfsId)}>
+                                        {routeSchedule.routeGtfsId}
+                                    </button>
+                                    {isExpanded && (
+                                        <div className="schedule-timetable" id={scheduleId}>
+                                            <table className="schedule-table">
+                                                <tbody>
+                                                    {Array.from({length: 24}, (_, hour) => {
+                                                        const minutes = routeSchedule.scheduleDepartures
+                                                            .filter(({departureTime}) => Number(departureTime.split(":")[0]) === hour)
+                                                            .map(({departureTime}) => departureTime.split(":")[1]);
+
+                                                        return minutes.length > 0 ? (
+                                                            <tr key={hour}>
+                                                                <th scope="row">{String(hour).padStart(2, "0")}</th>
+                                                                {minutes.map((minute, index) => (
+                                                                    <td key={`${minute}-${index}`}>{minute}</td>
+                                                                ))}
+                                                            </tr>
+                                                        ) : null;
+                                                    })}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                </div>
+            ) : (
+            <div className="routes-container-item departures-container">
                 {departures.length === 0 ?
                     <div style={{color: "white", textAlign: "center", margin: "16px"}}>Brak planowanych odjazdów</div> :
                     <div className="routes-list">
@@ -109,6 +213,7 @@ function RoutesListPanelComponent() {
                     </div>
                 }
             </div>
+            )}
         </div>
     )
 }
