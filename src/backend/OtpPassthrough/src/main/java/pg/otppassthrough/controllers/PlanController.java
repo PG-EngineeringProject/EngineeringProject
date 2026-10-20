@@ -3,14 +3,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.graphql.client.GraphQlClient;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import pg.otppassthrough.dto.mappers.ConnectionMapper;
 import pg.otppassthrough.dto.models.ConnectionDto;
 import pg.otppassthrough.dto.models.ConnectionStopDto;
 import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnection;
 
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.Map;
 

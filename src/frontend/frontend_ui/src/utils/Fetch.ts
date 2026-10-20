@@ -58,7 +58,7 @@ export async function fetchSchedule(
     return response.data;
 }
 
-export async function fetchTrip(tripId: string | undefined): Promise<Trip[]> {
+export async function fetchTrip(tripId: string | undefined): Promise<Trip> {
     console.log(`Fetching trip http://localhost:8080/api/trips/${tripId}`);
     if (!tripId) throw new Error("tripId is null");
     const res = await fetch(`http://localhost:8080/api/trips/${tripId}`);
@@ -73,8 +73,13 @@ export async function fetchRouteDetails(routeName?: string): Promise<Route> {
     return res.json();
 }
 
-export async function getConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnection | null>{
-    const res = await fetch(`http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`);
-    if(!res.ok) throw new Error("Error fetching connection");
-    return res.json();
+export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnection | null>{
+    console.log(`Fetching connection http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`)
+    const response = await axios.get<PlanConnection>(
+        `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
+    )
+    if(response.status !== 200){
+        throw new Error("Error during connection establishing");
+    }
+    return response.data as PlanConnection;
 }

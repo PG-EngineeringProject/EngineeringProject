@@ -1,11 +1,9 @@
-import type {Trip} from "../models/Trip.ts";
-
-let tripMap: Map<string, Trip> = new Map<string, Trip>();
+let activeTrip: number | null = 0;
 let listeners: (() => void)[] = [];
 
-export const tripStore = {
+export const activeTripStore ={
     getSnapshot() {
-        return tripMap;
+        return activeTrip;
     },
     subscribe(listener: () => void) {
         listeners = [...listeners, listener];
@@ -13,15 +11,10 @@ export const tripStore = {
             listeners = listeners.filter((l) => l !== listener);
         }
     },
-    setTrip(key: string, value: Trip) {
-        tripMap = new Map<string, Trip>();
-        tripMap.set(key, value);
+    setActiveTrip(num: number) {
+        activeTrip = num;
         emitChange();
     },
-    clearTrips() {
-        tripMap = new Map<string, Trip>();
-        emitChange();
-    }
 }
 
 function emitChange() {

@@ -46,3 +46,13 @@
     border-radius: 50%;
     padding: 2px;
 }
+
+.source-marker {
+    stroke: var(--trip-source-color);
+    fill: var(--trip-source-color-background);
+}
+
+.destination-marker {
+    stroke: var(--trip-destination-color);
+    fill: var(--trip-destination-color-background);
+}

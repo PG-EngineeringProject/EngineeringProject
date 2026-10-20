@@ -1,5 +1,5 @@
-import type {ConnNode} from "../ConnNode.ts";
+import type {PlanNode} from "./PlanNode.ts";
 
 export interface PlanEdge {
-    node: ConnNode
+    node: PlanNode
 }

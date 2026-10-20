@@ -8,7 +8,7 @@ import {Views} from "../../../../../utils/Views.ts";
 import BusTramIcon from "../../../../BusTramMarkerIcon/BusTramIcon.tsx";
 import {useSyncExternalStore} from "react";
 import {selectedMarkerStore} from "../../../../../stores/SelectedMarkerStore.ts";
-import {useTripContext} from "../../../../../contexts/TripContext.ts";
+import {searchedTripStore} from "../../../../../stores/SearchedTripStore.ts";
 
 export interface MarkerListComponentProps {
     marker: MarkerPlace;
@@ -18,7 +18,12 @@ function MarkerListItemComponent({
                                      marker
                                  }: MarkerListComponentProps) {
     const [,setView]= useViewContext();
-    const [trip, ] = useTripContext();
+    // const [trip, ] = useTripContext();
+
+    const searchedTrip = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        searchedTripStore.getSnapshot
+    )
     useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
 
     if (isStop(marker)) {
@@ -33,7 +38,7 @@ function MarkerListItemComponent({
                     className={'marker-list-item'}
                     onClick={() => {
                         selectedMarkerStore.setSelectedMarker(marker);
-                        if(trip[0] === undefined && trip[1] === undefined) setView(Views.ROUTES);
+                        if(searchedTrip[0] === undefined && searchedTrip[1] === undefined) setView(Views.ROUTES);
                     }
                     }>
                     <>

@@ -10,6 +10,8 @@ import {BusFront, TramFront} from "lucide-react";
 import BusTramIcon from "../../BusTramMarkerIcon/BusTramIcon.tsx";
 import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
+import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
+import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 
 export interface StopComponentProps {
     markerPlace: Stop;
@@ -24,6 +26,15 @@ export const StopComponent = memo(function StopComponent({
         selectedMarkerStore.subscribe,
         () => selectedMarkerStore.getSnapshot() != null && selectedMarkerStore.getSnapshot()?.id === markerPlace.id
     );
+
+    const searchedTrip = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        searchedTripStore.getSnapshot,
+    );
+
+    const isSearchedTripSource = searchedTrip[0]?.id === markerPlace.id;
+    const isSearchedTripDestination = searchedTrip[1]?.id === markerPlace.id;
+
     const markerRef = useRef<L.Marker>(null);
 
     const sortedRoutes = useMemo(() => {
@@ -45,10 +56,20 @@ export const StopComponent = memo(function StopComponent({
         const busStop = isBusStop(marker);
         const tramStop = isTramStop(marker);
 
+        let markupClass = '';
+
+        if (isSearchedTripSource || isSearchedTripDestination) {
+            if (isSearchedTripSource) {
+                markupClass = 'source-marker';
+            } else {
+                markupClass = 'destination-marker';
+            }
+        }
+
         const iconMarkup = renderToStaticMarkup(
             <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
-                {busStop && !tramStop && <BusFront className="bus-marker" size={size}/>}
-                {tramStop && !busStop && <TramFront className="tram-marker" size={size}/>}
+                {busStop && !tramStop && <BusFront className={`${markupClass} bus-marker`} size={size}/>}
+                {tramStop && !busStop && <TramFront className={`${markupClass} tram-marker`} size={size}/>}
                 {busStop && tramStop && <BusTramIcon size={size}/>}
             </div>
         );
@@ -102,6 +123,7 @@ export const StopComponent = memo(function StopComponent({
             },
             click: () => {
                 console.log(`Clicked marker: ${markerPlace.id}`)
+                tripLinesStore.clearTrips();
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);
                 }

@@ -1,5 +1,5 @@
 import "./TripSearchPanelComponent.css";
-import {ArrowDownUp} from "lucide-react";
+import {ArrowDownUp, Search} from "lucide-react";
 import {type SetStateAction, useEffect, useState, useSyncExternalStore} from "react";
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
 import {Views} from "../../../utils/Views.ts";
@@ -8,6 +8,12 @@ import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {connectionStore} from "../../../stores/ConnectionStore.ts";
 import {getConnection} from "../../../utils/Fetch.ts";
 import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
+import {fetchConnection} from "../../../utils/Fetch.ts";
+import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
+import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
+import type {Leg} from "../../../models/connection/Leg.ts";
+import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
+import {legToTripLine} from "../../../models/line/TripLine.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -18,7 +24,7 @@ export interface TripSearchPanelComponentProps {
     setDestinationInput: React.Dispatch<SetStateAction<string>>
 }
 
-function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatch<SetStateAction<string>>}) {
+function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch<SetStateAction<string>> }) {
 
     const [startInput, setStartInput] = useState<string>("");
     const [destinationInput, setDestinationInput] = useState<string>("");
@@ -36,14 +42,25 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         connectionSearchStore.getSnapshot
     );
     const [, setView] = useViewContext();
+    //const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
+    // const [trip, setTrip] = useTripContext();
+    const searchedTrip = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        searchedTripStore.getSnapshot
+    )
 
-
-
-    useEffect(() => {
-        if (connectionSearch[0] != null && connectionSearch[1] != null) {
-                setView(Views.CONNECTION);
-        }
-    }, [connectionSearch, setView])
+    // useEffect(() => {
+    //     if (trip[0] != null && trip[1] != null){ //
+    //         fetchConnection(trip[0], trip[1])
+    //             .then((result) => {
+    //                 // console.log(result);
+    //                 connectionStore.setPlanConnection(result);
+    //                 result?.edges.forEach((edge: PlanEdge)=> {
+    //                     console.log(edge)
+    //                 })
+    //             });
+    //     }
+    // }, [trip])
 
     useEffect(() => {
         if(selectedMarker !== null){ //if the marker was selected
@@ -52,6 +69,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                     setStartInput(selectedMarker.name)
                     connectionSearchStore.setSearch([selectedMarker, connectionSearch[1]])
                     //setTrip((prev) => [selectedMarker, prev[1]])
+                    searchedTripStore.setTripSource(selectedMarker);
                     selectedMarkerStore.setSelectedMarker(null);
                     setActiveElement(MarkerAction.DESTINATION)
                     setInputText("");
@@ -60,17 +78,19 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                     setDestinationInput(selectedMarker.name)
                     connectionSearchStore.setSearch([connectionSearch[0], selectedMarker])
                     //setTrip((prev) => [prev[0], selectedMarker])
+                    searchedTripStore.setTripDestination(selectedMarker);
                     selectedMarkerStore.setSelectedMarker(null);
                     setInputText("");
                     break;
                 default:
+                    // console.log("SETTING ROUTES VIEW")
                     setView(Views.ROUTES);
                     break;
             }
         }
-    }, [selectedMarker, activeElement, setView, setInputText, connectionSearch]);
+    }, [selectedMarker, activeElement, setView, setInputText]);
 
-    function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
+    function handleInputChange(e: React.ChangeEvent<HTMLInputElement>) {
         switch (e.target.id) {
             case MarkerAction.START:
                 setStartInput(e.target.value);
@@ -89,18 +109,46 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         }
     }
 
-    function onClickActiveElementReset(e : any){
-        if(e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title"){
+    function onClickActiveElementReset(e: any) {
+        if (e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title") {
             // console.log("ActiveElement reset")
             setActiveElement(MarkerAction.NONE)
             setInputText("");
         }
     }
 
+    function handleSearchClick() {
+        if (searchedTrip[0] != null && searchedTrip[1] != null) {
+            tripLinesStore.clearTrips();
+            fetchConnection(searchedTrip[0], searchedTrip[1])
+                .then((result) => {
+                    connectionStore.setPlanConnection(result);
+                    result?.edges.forEach((edge: PlanEdge, index: number) => {
+                        if (edge.node.legs) {
+                            edge.node.legs.forEach((leg: Leg) => {
+                                tripLinesStore.addTrip(index, legToTripLine(leg));
+                            })
+                        }
+                    })
+                });
+        }
+    }
+
+    function handleChangeClick(){
+        const oldStartInput = startInput;
+        setStartInput(destinationInput);
+        setDestinationInput(oldStartInput);
+        searchedTripStore.setTrip(searchedTrip[1], searchedTrip[0]);
+        tripLinesStore.clearTrips();
+    }
+
+
+    console.log("Current PlanConnection");
+    console.log(connection);
     return (
         <>
             <div className="user-panel-search-container"
-                onClick = {((e)=>onClickActiveElementReset(e))}
+                 onClick={((e) => onClickActiveElementReset(e))}
             >
                 <div
                     style={{
@@ -110,7 +158,10 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                     }}
                 >
                     <div className="user-panel-search-bar"
-                         style={activeElement === MarkerAction.START ? {border:"2px solid #767676", transition: "0.5s"} : {}}
+                         style={activeElement === MarkerAction.START ? {
+                             border: "2px solid #767676",
+                             transition: "0.5s"
+                         } : {}}
                     >
                         <div id={"source-ellipse-icon"} className={"ellipse"}/>
                         <input
@@ -123,17 +174,20 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                                 setActiveElement(MarkerAction.START)
                                 setInputText(startInput)
                             }
-                        }
+                            }
                         />
                     </div>
 
                     <div className="user-panel-search-bar"
-                         style={activeElement === MarkerAction.DESTINATION ? {border:"2px solid #767676", transition: "0.5s"} : {}}
+                         style={activeElement === MarkerAction.DESTINATION ? {
+                             border: "2px solid #767676",
+                             transition: "0.5s"
+                         } : {}}
                     >
                         <div id={"destination-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="destination"
-                            ref={(input) =>{
+                            ref={(input) => {
                                 if (activeElement === input?.id) input?.focus()
                             }}
                             className="search-bar-input"
@@ -148,14 +202,24 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                     </div>
                 </div>
 
+
                 <div
                     style={{
                         display: "flex",
                         justifyContent: "center",
                         alignItems: "center",
                     }}>
-                    <button className={"button"}>
+                    <button
+                        className={"button"}
+                        onClick={handleChangeClick}>
                         <ArrowDownUp/>
+                    </button>
+                </div>
+                <div>
+                    <button
+                        className="button"
+                        onClick={handleSearchClick}>
+                        <Search/>
                     </button>
                 </div>
             </div>

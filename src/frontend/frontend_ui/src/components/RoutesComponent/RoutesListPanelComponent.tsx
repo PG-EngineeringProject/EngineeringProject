@@ -5,19 +5,10 @@ import {useState, useEffect, useSyncExternalStore} from 'react';
 import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
-import {tripStore} from "../../stores/TripStore.ts";
-import {fetchDepartures, fetchTrip, fetchSchedule} from "../../utils/Fetch.ts";
-
-function formatDateParam(date: Date): string {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    return `${year}${month}${day}`;
-}
-
-function formatDateKey(date: Date): string {
-    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
+import {tripLinesStore} from "../../stores/TripLinesStore.ts";
+import {fetchDepartures, fetchTrip} from "../../utils/Fetch.ts";
+import {tripToTripLine} from "../../models/line/TripLine.ts";
+import type {Trip} from "../../models/Trip.ts";
 
 function RoutesListPanelComponent() {
     const [view, setView] = useViewContext();
@@ -72,14 +63,14 @@ function RoutesListPanelComponent() {
     });
 
     useEffect(() => {
-        if (tripId && tripData && !Array.isArray(tripData)) {
-            tripStore.clearTrips();
+        if (tripId && tripData) {
+            tripLinesStore.clearTrips();
             console.log(tripData);
-            const trip = tripData;
-            console.log(`Setting trip to ${trip}`);
-            tripStore.setTrip(tripId, trip);
+            const trip = tripData as Trip;
+            console.log(`Setting trip to ${trip.gtfsId}`);
+            tripLinesStore.setSingleTrip(tripToTripLine(trip));
         }
-    }, [tripData]);
+    }, [tripData, tripId]);
 
     useEffect(() => {
         if (departuresData && selectedMarker) {
@@ -102,7 +93,7 @@ function RoutesListPanelComponent() {
                 <button onClick={() => {
                     setView(Views.MARKERS);
                     selectedMarkerStore.setSelectedMarker(null);
-                    tripStore.clearTrips();
+                    tripLinesStore.clearTrips();
                 }
                 } className="return-button">
                     ⭠
@@ -213,7 +204,6 @@ function RoutesListPanelComponent() {
                     </div>
                 }
             </div>
-            )}
         </div>
     )
 }

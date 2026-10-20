@@ -63,14 +63,14 @@ $origin: PlanLabeledLocationInput!
 #VARIABLES
 {
   "origin": {
-      "location": { "coordinate": { "latitude": 54.35674 "longitude": 18.64557 } }
-    }
-    "destination": {
-      "location": { "coordinate": { "latitude": 54.3912 "longitude": 18.57767 } }
-    }
-    "dateTime": { "earliestDeparture": "2026-10-173T16:30-07:00" }
-    "modes": {
-      "direct": ["WALK"]
-      "transit": { "transit": [{ "mode": "BUS" } { "mode": "RAIL" }] }
-    }
+    "location": { "coordinate": { "latitude": 54.35674 "longitude": 18.64557 } }
+  }
+  "destination": {
+    "location": { "coordinate": { "latitude": 54.3912 "longitude": 18.57767 } }
+  }
+  "dateTime": { "earliestDeparture": "2026-10-173T16:30-07:00" }
+  "modes": {
+    "direct": ["WALK"]
+    "transit": { "transit": [{ "mode": "BUS" } { "mode": "RAIL" }] }
+  }
 }

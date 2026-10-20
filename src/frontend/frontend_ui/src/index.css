@@ -69,17 +69,27 @@ body {
     --tram-color-background: rgb(120 0 0);
     --bus-color: rgb(0 100 184);
     --bus-color-background: rgb(0 32 114);
-    /*--bike-color: rgb(253 163 42);*/
-    /*--bike-color-background: rgb(110 52 0);*/
-    --bike-color: rgb(40, 200, 100);
-    --bike-color-background: rgb(10, 65, 30);
+    --bike-color: rgb(253 163 42);
+    --bike-color-background: rgb(110 52 0);
+    /*--bike-color: rgb(40, 200, 100);*/
+    /*--bike-color-background: rgb(10, 65, 30);*/
     --bus-tram-color: linear-gradient(90deg, var(--bus-color) 0 50%, var(--tram-color) 50% 100%);
     --bus-tram-color-background: linear-gradient(90deg, var(--bus-color-background) 0 50%, var(--tram-color-background) 50% 100%);
 
     --vehicle-position-color: rgb(93 0 203);
     --vehicle-position-color-background: rgb(255 255 255);
 
-    --trip-line-color: rgb(192 178 12);
+    --trip-source-color: rgb(84 229 11);
+    --trip-source-color-background: rgb(33 84 4);
+
+    --trip-destination-color: rgb(229 11 109);
+    --trip-destination-color-background: rgb(84 4 48);
+
+    --trip-line-first-color: rgb(159 146 11);
+    --trip-line-second-color: rgb(88 131 13);
+    --trip-line-third-color: rgb(147 20 142);
+    --trip-line-fourth-color: rgb(190 88 28);
+    --trip-line-walk-color: rgb(197 197 197);
 
     --subtram-bus-color: rgb(255, 255, 0);
     --night-bus-color: rgb(0, 0, 0);
