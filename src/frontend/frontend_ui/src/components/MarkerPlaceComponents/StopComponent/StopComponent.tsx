@@ -11,6 +11,7 @@ import BusTramIcon from "../../BusTramMarkerIcon/BusTramIcon.tsx";
 import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
+import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 
 export interface StopComponentProps {
     markerPlace: Stop;
@@ -122,6 +123,7 @@ export const StopComponent = memo(function StopComponent({
             },
             click: () => {
                 console.log(`Clicked marker: ${markerPlace.id}`)
+                tripLinesStore.clearTrips();
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);
                 }

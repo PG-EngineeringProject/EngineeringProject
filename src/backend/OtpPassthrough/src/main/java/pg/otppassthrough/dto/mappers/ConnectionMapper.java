@@ -30,7 +30,7 @@ public class ConnectionMapper {
                 new PlanTransitModesInput( //transit
                         Arrays.asList(
                                 new PlanTransitModePreferenceInput(TransitMode.BUS),
-                                new PlanTransitModePreferenceInput(TransitMode.RAIL)
+                                new PlanTransitModePreferenceInput(TransitMode.TRAM)
                                 )
                 )
         );

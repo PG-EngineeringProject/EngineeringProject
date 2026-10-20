@@ -5,6 +5,14 @@
     stroke-linejoin: round;
 }
 
+.tripline-dashed {
+    stroke-width: 6px;
+    stroke-opacity: 0.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 10, 16;
+}
+
 .tripline-0{
     stroke: var(--trip-line-first-color);
 }
@@ -21,7 +29,6 @@
     stroke: var(--trip-line-fourth-color);
 }
 
-.tripline-dashed {
-    stroke-dasharray: 10, 16;
+.tripline-walk {
     stroke: var(--trip-line-walk-color);
 }

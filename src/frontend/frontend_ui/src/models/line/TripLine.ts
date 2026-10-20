@@ -18,7 +18,7 @@ export function tripToTripLine(trip: Trip): TripLine {
 
 export function legToTripLine(leg: Leg): TripLine {
     return {
-        id: leg.route ? leg.route.gtfsId : '',
+        id: leg.trip ? leg.trip.gtfsId : '',
         geometryLineEncoded: leg.legGeometry.points,
         tripMode: toTripMode(leg.mode)
     };

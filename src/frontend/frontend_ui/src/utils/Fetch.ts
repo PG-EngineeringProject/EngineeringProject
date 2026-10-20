@@ -44,7 +44,7 @@ export async function fetchDepartures(selectedMarkerId: string | undefined | nul
     return response.data;
 }
 
-export async function fetchTrip(tripId: string | undefined): Promise<Trip[]> {
+export async function fetchTrip(tripId: string | undefined): Promise<Trip> {
     console.log(`Fetching trip http://localhost:8080/api/trips/${tripId}`);
     if (!tripId) throw new Error("tripId is null");
     const res = await fetch(`http://localhost:8080/api/trips/${tripId}`);

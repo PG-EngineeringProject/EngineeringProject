@@ -13,6 +13,10 @@ export const searchedTripStore = {
             listeners = listeners.filter((l) => l !== listener);
         }
     },
+    setTrip(source: MarkerPlace | null, destination: MarkerPlace | null) {
+        searchedTrip = [source, destination];
+        emitChange()
+    },
     setTripSource(source: MarkerPlace | null) {
         searchedTrip = [source, searchedTrip[1]];
         emitChange()

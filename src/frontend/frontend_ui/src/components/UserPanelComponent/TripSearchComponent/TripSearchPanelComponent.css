@@ -19,6 +19,19 @@
     margin: 0;
 }
 
+.search-button{
+    background: var(--primary-background-color);
+    border: none;
+    border-radius: 99999px;
+    color: var(--primary-front-color);
+    font-family: "Lato", sans-serif;
+    font-size: 1.2em;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    /*height: 100%;*/
+    /*width: 50%;*/
+}
+
 .search-bar-input {
     background-color: transparent;
     box-sizing: border-box;

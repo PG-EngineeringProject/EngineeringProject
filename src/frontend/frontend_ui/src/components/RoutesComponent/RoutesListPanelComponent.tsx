@@ -41,7 +41,7 @@ function RoutesListPanelComponent() {
     });
 
     useEffect(() => {
-        if (tripId && tripData && !Array.isArray(tripData)) {
+        if (tripId && tripData) {
             tripLinesStore.clearTrips();
             console.log(tripData);
             const trip = tripData as Trip;

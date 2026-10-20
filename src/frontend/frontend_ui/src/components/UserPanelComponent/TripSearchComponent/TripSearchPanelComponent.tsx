@@ -1,5 +1,5 @@
 import "./TripSearchPanelComponent.css";
-import {ArrowDownUp} from "lucide-react";
+import {ArrowDownUp, Search} from "lucide-react";
 import {type SetStateAction, useEffect, useState, useSyncExternalStore} from "react";
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
 import {Views} from "../../../utils/Views.ts";
@@ -22,7 +22,7 @@ export interface TripSearchPanelComponentProps {
     setDestinationInput: React.Dispatch<SetStateAction<string>>
 }
 
-function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatch<SetStateAction<string>>}) {
+function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch<SetStateAction<string>> }) {
 
     const [startInput, setStartInput] = useState<string>("");
     const [destinationInput, setDestinationInput] = useState<string>("");
@@ -58,8 +58,8 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
     // }, [trip])
 
     useEffect(() => {
-        if(selectedMarker !== null){ //if the marker was selected
-            switch(activeElement){
+        if (selectedMarker !== null) { //if the marker was selected
+            switch (activeElement) {
                 case MarkerAction.START:
                     setStartInput(selectedMarker.name)
                     searchedTripStore.setTripSource(selectedMarker);
@@ -81,7 +81,7 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         }
     }, [selectedMarker, activeElement, setView, setInputText]);
 
-    function handleInputChange(e : React.ChangeEvent<HTMLInputElement>) {
+    function handleInputChange(e: React.ChangeEvent<HTMLInputElement>) {
         switch (e.target.id) {
             case MarkerAction.START:
                 setStartInput(e.target.value);
@@ -100,22 +100,22 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         }
     }
 
-    function onClickActiveElementReset(e : any){
-        if(e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title"){
+    function onClickActiveElementReset(e: any) {
+        if (e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title") {
             // console.log("ActiveElement reset")
             setActiveElement(MarkerAction.NONE)
             setInputText("");
         }
     }
 
-    function handleSearchClick(){
-        if (searchedTrip[0] != null && searchedTrip[1] != null){
+    function handleSearchClick() {
+        if (searchedTrip[0] != null && searchedTrip[1] != null) {
             tripLinesStore.clearTrips();
             fetchConnection(searchedTrip[0], searchedTrip[1])
                 .then((result) => {
                     connectionStore.setPlanConnection(result);
-                    result?.edges.forEach((edge: PlanEdge, index: number)=> {
-                        if(edge.node.legs) {
+                    result?.edges.forEach((edge: PlanEdge, index: number) => {
+                        if (edge.node.legs) {
                             edge.node.legs.forEach((leg: Leg) => {
                                 tripLinesStore.addTrip(index, legToTripLine(leg));
                             })
@@ -125,13 +125,21 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
         }
     }
 
+    function handleChangeClick(){
+        const oldStartInput = startInput;
+        setStartInput(destinationInput);
+        setDestinationInput(oldStartInput);
+        searchedTripStore.setTrip(searchedTrip[1], searchedTrip[0]);
+        tripLinesStore.clearTrips();
+    }
+
 
     console.log("Current PlanConnection");
     console.log(connection);
     return (
         <>
             <div className="user-panel-search-container"
-                onClick = {((e)=>onClickActiveElementReset(e))}
+                 onClick={((e) => onClickActiveElementReset(e))}
             >
                 <div
                     style={{
@@ -141,7 +149,10 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                     }}
                 >
                     <div className="user-panel-search-bar"
-                         style={activeElement === MarkerAction.START ? {border:"2px solid #767676", transition: "0.5s"} : {}}
+                         style={activeElement === MarkerAction.START ? {
+                             border: "2px solid #767676",
+                             transition: "0.5s"
+                         } : {}}
                     >
                         <div id={"source-ellipse-icon"} className={"ellipse"}/>
                         <input
@@ -154,17 +165,20 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                                 setActiveElement(MarkerAction.START)
                                 setInputText(startInput)
                             }
-                        }
+                            }
                         />
                     </div>
 
                     <div className="user-panel-search-bar"
-                         style={activeElement === MarkerAction.DESTINATION ? {border:"2px solid #767676", transition: "0.5s"} : {}}
+                         style={activeElement === MarkerAction.DESTINATION ? {
+                             border: "2px solid #767676",
+                             transition: "0.5s"
+                         } : {}}
                     >
                         <div id={"destination-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="destination"
-                            ref={(input) =>{
+                            ref={(input) => {
                                 if (activeElement === input?.id) input?.focus()
                             }}
                             className="search-bar-input"
@@ -177,12 +191,8 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                             }}
                         />
                     </div>
-
-                    <button
-                        onClick={handleSearchClick}>
-                        Szukaj
-                    </button>
                 </div>
+
 
                 <div
                     style={{
@@ -190,11 +200,23 @@ function TripSearchPanelComponent({setInputText} : {setInputText : React.Dispatc
                         justifyContent: "center",
                         alignItems: "center",
                     }}>
-                    <button className={"button"}>
+                    <button
+                        className={"button"}
+                        onClick={handleChangeClick}>
                         <ArrowDownUp/>
                     </button>
                 </div>
+                <div>
+                    <button
+                        className="button"
+                        onClick={handleSearchClick}>
+                        <Search/>
+                    </button>
+                </div>
+
+
             </div>
+
         </>
     );
 }
