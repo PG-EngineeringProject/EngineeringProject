@@ -25,12 +25,18 @@ function ConnectionListPanelComponent() {
         error: connectionError,
     } = useQuery({
         queryKey: ["connection", connectionSearch[0], connectionSearch[1]],
-        queryFn: () => fetchConnection(connectionSearch[0]!, connectionSearch[1]!)
+        queryFn: () => fetchConnection(connectionSearch[0]!, connectionSearch[1]!),
+        refetchInterval: 5000
     });
 
     useEffect(() => {
         if(connectionData !== undefined){
-            connectionStore.setPlanConnection(connectionData as PlanConnection);
+            let filtered = connectionData;
+            filtered!.edges = connectionData!.edges
+                .filter((node) => {
+                    return node.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode))
+                })
+            connectionStore.setPlanConnection(filtered);
         }
     }, [connectionData]);
 

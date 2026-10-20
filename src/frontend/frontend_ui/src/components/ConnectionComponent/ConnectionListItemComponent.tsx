@@ -43,7 +43,6 @@ function getIcon(mode:string){
         default:
             return <EllipsisIcon />
     }
-    return <></>;
 }
 
 
