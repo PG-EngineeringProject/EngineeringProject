@@ -6,7 +6,6 @@ import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {connectionStore} from "../../../stores/ConnectionStore.ts";
-import {getConnection} from "../../../utils/Fetch.ts";
 import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import {fetchConnection} from "../../../utils/Fetch.ts";
 import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
@@ -131,6 +130,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                         }
                     })
                 });
+            setView(Views.CONNECTION);
         }
     }
 

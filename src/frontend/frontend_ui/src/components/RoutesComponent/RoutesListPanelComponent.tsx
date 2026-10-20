@@ -6,9 +6,21 @@ import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
-import {fetchDepartures, fetchTrip} from "../../utils/Fetch.ts";
+import {fetchDepartures, fetchSchedule, fetchTrip} from "../../utils/Fetch.ts";
 import {tripToTripLine} from "../../models/line/TripLine.ts";
 import type {Trip} from "../../models/Trip.ts";
+
+
+function formatDateParam(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}${month}${day}`;
+}
+
+function formatDateKey(date: Date): string {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
 
 function RoutesListPanelComponent() {
     const [view, setView] = useViewContext();
@@ -94,8 +106,7 @@ function RoutesListPanelComponent() {
                     setView(Views.MARKERS);
                     selectedMarkerStore.setSelectedMarker(null);
                     tripLinesStore.clearTrips();
-                }
-                } className="return-button">
+                }} className="return-button">
                     ⭠
                 </button>
                 <div className="stop-name">
@@ -133,79 +144,80 @@ function RoutesListPanelComponent() {
                     </div>
                     {scheduleIsLoading ? <p>Ładowanie rozkładu...</p> :
                         scheduleIsError ? <p>{"Błąd pobierania rozkładu: " + scheduleError.message}</p> :
-                        scheduleData?.routeSchedules.length === 0 ? <p>Brak rozkładu dla wybranego dnia</p> :
-                        scheduleData?.routeSchedules.map((routeSchedule) => {
-                            const isExpanded = expandedRouteId === routeSchedule.routeGtfsId;
-                            const scheduleId = `schedule-${routeSchedule.routeGtfsId}`;
+                            scheduleData?.routeSchedules.length === 0 ? <p>Brak rozkładu dla wybranego dnia</p> :
+                                scheduleData?.routeSchedules.map((routeSchedule) => {
+                                    const isExpanded = expandedRouteId === routeSchedule.routeGtfsId;
+                                    const scheduleId = `schedule-${routeSchedule.routeGtfsId}`;
 
-                            return (
-                                <div className="schedule-route" key={routeSchedule.routeGtfsId}>
-                                    <button
-                                        aria-controls={scheduleId}
-                                        aria-expanded={isExpanded}
-                                        className="schedule-route-toggle"
-                                        onClick={() => setExpandedRouteId(isExpanded ? null : routeSchedule.routeGtfsId)}>
-                                        {routeSchedule.routeGtfsId}
-                                    </button>
-                                    {isExpanded && (
-                                        <div className="schedule-timetable" id={scheduleId}>
-                                            <table className="schedule-table">
-                                                <tbody>
-                                                    {Array.from({length: 24}, (_, hour) => {
-                                                        const minutes = routeSchedule.scheduleDepartures
-                                                            .filter(({departureTime}) => Number(departureTime.split(":")[0]) === hour)
-                                                            .map(({departureTime}) => departureTime.split(":")[1]);
+                                    return (
+                                        <div className="schedule-route" key={routeSchedule.routeGtfsId}>
+                                            <button
+                                                aria-controls={scheduleId}
+                                                aria-expanded={isExpanded}
+                                                className="schedule-route-toggle"
+                                                onClick={() => setExpandedRouteId(isExpanded ? null : routeSchedule.routeGtfsId)}>
+                                                {routeSchedule.routeGtfsId}
+                                            </button>
+                                            {isExpanded && (
+                                                <div className="schedule-timetable" id={scheduleId}>
+                                                    <table className="schedule-table">
+                                                        <tbody>
+                                                        {Array.from({length: 24}, (_, hour) => {
+                                                            const minutes = routeSchedule.scheduleDepartures
+                                                                .filter(({departureTime}) => Number(departureTime.split(":")[0]) === hour)
+                                                                .map(({departureTime}) => departureTime.split(":")[1]);
 
-                                                        return minutes.length > 0 ? (
-                                                            <tr key={hour}>
-                                                                <th scope="row">{String(hour).padStart(2, "0")}</th>
-                                                                {minutes.map((minute, index) => (
-                                                                    <td key={`${minute}-${index}`}>{minute}</td>
-                                                                ))}
-                                                            </tr>
-                                                        ) : null;
-                                                    })}
-                                                </tbody>
-                                            </table>
+                                                            return minutes.length > 0 ? (
+                                                                <tr key={hour}>
+                                                                    <th scope="row">{String(hour).padStart(2, "0")}</th>
+                                                                    {minutes.map((minute, index) => (
+                                                                        <td key={`${minute}-${index}`}>{minute}</td>
+                                                                    ))}
+                                                                </tr>
+                                                            ) : null;
+                                                        })}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            )}
                                         </div>
-                                    )}
-                                </div>
-                            );
-                        })}
+                                    );
+                                })}
                 </div>
             ) : (
-            <div className="routes-container-item departures-container">
-                {departures.length === 0 ?
-                    <div style={{color: "white", textAlign: "center", margin: "16px"}}>Brak planowanych odjazdów</div> :
-                    <div className="routes-list">
-                        {departures
-                            .sort((a: Departure, b: Departure) => a.arrivesIn - b.arrivesIn)
-                            .map((departure: Departure) => {
-                                return (
-                                    <div
-                                        onClick={() => {
-                                            console.log(`Trip id is now: ${departure.shortTripId}`)
-                                            setTripId(departure.shortTripId)
-                                        }}
-                                        key={departure.shortTripId}
-                                        className={`${tripId == departure.shortTripId ? "routes-list-item-selected" : ""} routes-list-item`}>
+                <div className="routes-container-item departures-container">
+                    {departures.length === 0 ?
+                        <div style={{color: "white", textAlign: "center", margin: "16px"}}>Brak planowanych odjazdów</div> :
+                        <div className="routes-list">
+                            {departures
+                                .sort((a: Departure, b: Departure) => a.arrivesIn - b.arrivesIn)
+                                .map((departure: Departure) => {
+                                    return (
                                         <div
-                                            className={`route-info ${departure.route.startsWith("N") ? `number_Night_${departure.mode}` :
-                                                departure.route.startsWith("T") || (departure.route.startsWith("9") && departure.route.length > 1) ? `number_SubTram_${departure.mode}` :
-                                                    departure.route.startsWith("6") && departure.route.length > 1 ? `number_Season_${departure.mode}` :
-                                                        `number_${departure.mode}`}`}>
-                                            {departure.route}
+                                            onClick={() => {
+                                                console.log(`Trip id is now: ${departure.shortTripId}`)
+                                                setTripId(departure.shortTripId)
+                                            }}
+                                            key={departure.shortTripId}
+                                            className={`${tripId == departure.shortTripId ? "routes-list-item-selected" : ""} routes-list-item`}>
+                                            <div
+                                                className={`route-info ${departure.route.startsWith("N") ? `number_Night_${departure.mode}` :
+                                                    departure.route.startsWith("T") || (departure.route.startsWith("9") && departure.route.length > 1) ? `number_SubTram_${departure.mode}` :
+                                                        departure.route.startsWith("6") && departure.route.length > 1 ? `number_Season_${departure.mode}` :
+                                                            `number_${departure.mode}`}`}>
+                                                {departure.route}
+                                            </div>
+                                            <div className="route-info">{departure.headSign}</div>
+                                            <div className="route-info">{departure.arrivesIn}</div>
                                         </div>
-                                        <div className="route-info">{departure.headSign}</div>
-                                        <div className="route-info">{departure.arrivesIn}</div>
-                                    </div>
-                                )
-                            })}
-                    </div>
-                }
-            </div>
+                                    )
+                                })}
+                        </div>
+                    }
+                </div>
+            )}
         </div>
-    )
+    );
 }
 
 export default RoutesListPanelComponent;

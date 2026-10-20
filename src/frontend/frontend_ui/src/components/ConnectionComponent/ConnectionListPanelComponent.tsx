@@ -3,7 +3,7 @@ import './ConnectionComponent.css';
 import ConnectionListItemComponent from "./ConnectionListItemComponent.tsx";
 import {useEffect, useSyncExternalStore} from "react";
 import {connectionStore} from "../../stores/ConnectionStore.ts";
-import {getConnection} from "../../utils/Fetch.ts";
+import {fetchConnection} from "../../utils/Fetch.ts";
 import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
 import type {PlanConnection} from "../../models/connection/PlanConnection.ts";
@@ -25,7 +25,7 @@ function ConnectionListPanelComponent() {
         error: connectionError,
     } = useQuery({
         queryKey: ["connection", connectionSearch[0], connectionSearch[1]],
-        queryFn: () => getConnection(connectionSearch[0]!, connectionSearch[1]!)
+        queryFn: () => fetchConnection(connectionSearch[0]!, connectionSearch[1]!)
     });
 
     useEffect(() => {
