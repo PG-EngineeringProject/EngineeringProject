@@ -8,7 +8,7 @@ export interface Stop extends MarkerPlace {
     name: string;
     lat: number;
     lon: number;
-    routes: Route[]
+    routes: Route[];
 }
 
 export function isStop(marker: MarkerPlace) {

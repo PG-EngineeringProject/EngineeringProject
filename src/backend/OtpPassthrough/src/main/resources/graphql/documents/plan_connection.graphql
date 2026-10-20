@@ -50,6 +50,13 @@ query PlanConnection(
                     }
                     trip{
                         gtfsId
+                        geometry
+                        stops{
+                            gtfsId
+                            lat
+                            lon
+                            name
+                        }
                     }
                 }
             }

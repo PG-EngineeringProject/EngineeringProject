@@ -38,7 +38,8 @@ function ConnectionListPanelComponent() {
     if(connectionIsLoading) return <p>Loading connections...</p>
     if(connectionIsError) return <p>connectionError</p>
     if(connection === null) return <p>Brak dostępnych przejazdów</p>
-    console.log("Connection list view");
+    console.log("Connection list view")
+    console.log(connectionData);
     return (
         <div className="connection-list-container">
             {connection.edges.map((edge) => {
