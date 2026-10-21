@@ -10,7 +10,6 @@ import {useMemo, useRef} from "react";
 
 export interface VehiclePositionComponentProps {
     tripId: string;
-    tripLinePoints?: [number, number][];
 }
 
 const getCustomIcon = (routeMode: string | undefined, size: number) => {

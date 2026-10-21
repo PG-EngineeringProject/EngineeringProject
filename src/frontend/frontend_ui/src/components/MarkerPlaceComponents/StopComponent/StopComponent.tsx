@@ -12,6 +12,7 @@ import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
+import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 
 export interface StopComponentProps {
     markerPlace: Stop;
@@ -32,6 +33,11 @@ export const StopComponent = memo(function StopComponent({
         searchedTripStore.getSnapshot,
     );
 
+    const inTripStops = useSyncExternalStore(
+        tripStopsStore.subscribe,
+        () => tripStopsStore.getSnapshot() && tripStopsStore.getSnapshot().find((stop) => markerPlace.id == stop.gtfsId) != undefined
+    )
+
     const isSearchedTripSource = searchedTrip[0]?.id === markerPlace.id;
     const isSearchedTripDestination = searchedTrip[1]?.id === markerPlace.id;
 
@@ -50,6 +56,28 @@ export const StopComponent = memo(function StopComponent({
             return aNum - bNum;
         });
     }, [markerPlace.routes]);
+
+    function getMarkerClassName(focus: boolean, isSearchedTripSource: boolean, isSearchedTripDestination: boolean, busStop: boolean, tramStop: boolean) {
+        if (!focus && !isSearchedTripSource && !isSearchedTripDestination) {
+            return 'custom-leaflet-icon';
+        }
+
+        const classes = ['marker-focus-icon'];
+
+        if (isSearchedTripSource) {
+            classes.push('source-marker-focus');
+        } else if (isSearchedTripDestination) {
+            classes.push('destination-marker-focus');
+        } else if (busStop && !tramStop) {
+            classes.push('bus-marker-focus');
+        } else if (tramStop && !busStop) {
+            classes.push('tram-marker-focus');
+        } else {
+            classes.push('bus-tram-marker-focus');
+        }
+
+        return classes.join(' ');
+    }
 
     const getCustomIcon = (marker: Stop, size: number, focus: boolean = false) => {
 
@@ -78,22 +106,12 @@ export const StopComponent = memo(function StopComponent({
         const iconAnchor: [number, number] = [size / 2, size];
         const popupAnchor: [number, number] = [0, -size];
 
-        const className = focus
-            ?
-            ('marker-focus-icon ' +
-                (busStop && !tramStop
-                        ?
-                        'bus-marker-focus'
-                        :
-                        tramStop && !busStop
-                            ?
-                            'tram-marker-focus'
-                            :
-                            'bus-tram-marker-focus'
-                )
-            )
-            :
-            'custom-leaflet-icon';
+        const className = getMarkerClassName(
+            focus,
+            isSearchedTripSource,
+            isSearchedTripDestination,
+            busStop,
+            tramStop);
 
         return L.divIcon({
             html: iconMarkup,
@@ -138,11 +156,21 @@ export const StopComponent = memo(function StopComponent({
         return null;
     }
 
-    if (isSelected && forceVisibility) {
+    if ((isSelected && forceVisibility) || isSearchedTripSource || isSearchedTripDestination) {
         return <Marker
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(stop, ICON_CONFIG.BIG_SIZE, true)}
+            position={[stop.lat, stop.lon]}>
+            <StopPopup stop={stop}/>
+        </Marker>
+    }
+
+    if (inTripStops) {
+        return <Marker
+            ref={markerRef}
+            eventHandlers={eventHandlers}
+            icon={getCustomIcon(stop, ICON_CONFIG.MIDDLE_SIZE, true)}
             position={[stop.lat, stop.lon]}>
             <StopPopup stop={stop}/>
         </Marker>

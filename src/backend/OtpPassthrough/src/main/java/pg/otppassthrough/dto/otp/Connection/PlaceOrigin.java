@@ -1,3 +1,6 @@
 package pg.otppassthrough.dto.otp.Connection;
 
-public record PlaceOrigin(String name, float lat, float lon, LegTime departure) { }
+import pg.otppassthrough.dto.otp.StopMin;
+
+public record PlaceOrigin(String gtfsId, StopMin stop, String name, float lat, float lon, LegTime departure) {
+}
