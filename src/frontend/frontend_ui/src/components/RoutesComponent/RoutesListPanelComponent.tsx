@@ -52,7 +52,6 @@ function RoutesListPanelComponent() {
         refetchInterval: 20000,
         enabled: active
     });
-    console.log('Selected marker id: ' + selectedMarker?.id);
     const {
         data: tripData,
     } = useQuery({
@@ -79,7 +78,6 @@ function RoutesListPanelComponent() {
             tripLinesStore.clearTrips();
             console.log(tripData);
             const trip = tripData as Trip;
-            console.log(`Setting trip to ${trip.gtfsId}`);
             tripLinesStore.setSingleTrip(tripToTripLine(trip));
         }
     }, [tripData, tripId]);

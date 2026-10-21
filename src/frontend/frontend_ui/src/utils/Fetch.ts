@@ -4,8 +4,8 @@ import axios from "axios";
 import type {Trip} from "../models/Trip.ts";
 import type {Route} from "../models/Route.ts";
 import type {MarkerPlace} from "../models/MarkerPlace.ts";
-import type {PlanConnection} from "../models/connection/PlanConnection.ts";
 import type { Schedule } from "../models/Schedule.ts";
+import type {PlanConnectionPayload} from "../models/connection/PlanConnectionPayload.ts";
 
 export async function fetchPosition(tripId: string): Promise<VehiclePosition> {
     if (!tripId) throw new Error("tripId is null");
@@ -73,13 +73,13 @@ export async function fetchRouteDetails(routeName?: string): Promise<Route> {
     return res.json();
 }
 
-export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnection | null>{
+export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnectionPayload | null>{
     console.log(`Fetching connection http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`)
-    const response = await axios.get<PlanConnection>(
-        `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
+    const response = await axios.get<PlanConnectionPayload>(
+        `http://localhost:8083/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
     )
     if(response.status !== 200){
         throw new Error("Error during connection establishing");
     }
-    return response.data as PlanConnection;
+    return response.data as PlanConnectionPayload;
 }

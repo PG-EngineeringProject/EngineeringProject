@@ -4,13 +4,13 @@ import {useSyncExternalStore} from "react";
 import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../models/connection/Leg.ts";
+import {delayStore} from "../../stores/DelayStore.ts";
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
 }
 
 function extractHour(dateTime : string){
-    console.log(dateTime);
     const date = new Date(dateTime);
     const hours = date.getHours();
     const minutes = date.getMinutes();
@@ -52,9 +52,10 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         connectionSearchStore.subscribe,
         connectionSearchStore.getSnapshot
     );
-    console.log("List item");
-    console.log(JSON.parse(JSON.stringify(edge.node.legs)));
-    console.log()
+    const delays = useSyncExternalStore(
+        delayStore.subscribe,
+        delayStore.getSnapshot
+    );
 
     function getRoute(legs : Leg[]){
         const routes =  legs.map((leg) => {
@@ -75,6 +76,9 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         }
         return routes;
     }
+    const departuresIn = getTimeDiff(new Date().toISOString(), edge.node.legs[0].from.departure!.scheduledTime);
+    console.log("Current delays");
+    console.log(delays)
 
     return (
         <div className="connection-list-item">
@@ -99,7 +103,7 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
                     <div className="connection-stop-name">{connectionSearch[1]!.name}</div>
                 </div>
             </div>
-            <div className="connection-departure"><strong>{getTimeDiff(new Date().toISOString(), edge.node.legs[0].from.departure!.scheduledTime)} min </strong></div>
+            <div className="connection-departure"><strong>{departuresIn > 0 ? departuresIn+" min" : "<1min"} </strong></div>
         </div>
     );
 }

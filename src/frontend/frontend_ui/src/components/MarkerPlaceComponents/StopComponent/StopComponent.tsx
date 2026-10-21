@@ -122,7 +122,6 @@ export const StopComponent = memo(function StopComponent({
                 }
             },
             click: () => {
-                console.log(`Clicked marker: ${markerPlace.id}`)
                 tripLinesStore.clearTrips();
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);

@@ -65,7 +65,6 @@ export const BikeStationComponent = memo(function BikeStationComponent({
                 }
             },
             click: () => {
-                console.log(`Clicked marker: ${markerPlace.id}`)
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);
                 }

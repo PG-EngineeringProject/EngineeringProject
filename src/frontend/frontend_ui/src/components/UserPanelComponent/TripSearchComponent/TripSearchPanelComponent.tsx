@@ -121,8 +121,8 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
             tripLinesStore.clearTrips();
             fetchConnection(searchedTrip[0], searchedTrip[1])
                 .then((result) => {
-                    connectionStore.setPlanConnection(result);
-                    result?.edges.forEach((edge: PlanEdge, index: number) => {
+                    connectionStore.setPlanConnection(result.planConnection);
+                    result?.planConnection.edges.forEach((edge: PlanEdge, index: number) => {
                         if (edge.node.legs) {
                             edge.node.legs.forEach((leg: Leg) => {
                                 tripLinesStore.addTrip(index, legToTripLine(leg));
@@ -142,9 +142,6 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
         tripLinesStore.clearTrips();
     }
 
-
-    console.log("Current PlanConnection");
-    console.log(connection);
     return (
         <>
             <div className="user-panel-search-container"

@@ -51,11 +51,18 @@ query PlanConnection(
                     trip{
                         gtfsId
                         geometry
-                        stops{
-                            gtfsId
-                            lat
-                            lon
-                            name
+                        stoptimes{
+                            realtimeDeparture
+                            scheduledDeparture
+                            departureDelay
+                            realtime
+                            headsign
+                            stop{
+                                gtfsId
+                                lat
+                                lon
+                                name
+                            }
                         }
                     }
                 }

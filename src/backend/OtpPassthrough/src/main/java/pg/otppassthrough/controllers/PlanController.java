@@ -8,6 +8,7 @@ import pg.otppassthrough.dto.mappers.ConnectionMapper;
 import pg.otppassthrough.dto.models.ConnectionDto;
 import pg.otppassthrough.dto.models.ConnectionStopDto;
 import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnection;
+import pg.otppassthrough.services.PlanConnectionService;
 
 import java.time.OffsetDateTime;
 import java.util.Map;
@@ -17,8 +18,10 @@ import java.util.Map;
 public class PlanController {
     private final GraphQlClient graphQlClient;
     private static final Logger log = LoggerFactory.getLogger(PlanController.class);
+    private final PlanConnectionService planConnectionService;
 
-    public PlanController(GraphQlClient graphQlClient) {
+    public PlanController(GraphQlClient graphQlClient, PlanConnectionService planConnectionService) {
+        this.planConnectionService = planConnectionService;
         this.graphQlClient = graphQlClient;
     }
 
@@ -37,12 +40,18 @@ public class PlanController {
         );
        Map<String,Object> arguments = ConnectionMapper.toQueryArguments(connection);
        try{
-           return ResponseEntity.ok(graphQlClient
+           var connections = graphQlClient
                     .documentName("plan_connection")
                    .variables(arguments)
                     .retrieve("planConnection")
                    .toEntity(PlanConnection.class)
-                    .block());
+                    .block();
+           if(connections == null){
+               return ResponseEntity.notFound().build();
+           }
+           var delays = planConnectionService.getPlanTripsDelays(connections);
+           Map<String, Object> result = Map.of("planConnection", connections, "delays", delays);
+           return ResponseEntity.ok(result);
        }catch (Exception e){
            return ResponseEntity.badRequest().body(e.getMessage());
        }

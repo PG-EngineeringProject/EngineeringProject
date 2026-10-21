@@ -14,7 +14,6 @@ export const tripLinesStore = {
         }
     },
     setSingleTrip(tripLine: TripLine) {
-        console.log("Setting single trip line", tripLine.id);
         tripLinesMap = new Map<number, TripLine[]>();
         tripLinesMap.set(0, [tripLine]);
         emitChange();

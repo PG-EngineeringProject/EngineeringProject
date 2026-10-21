@@ -16,9 +16,6 @@ function SelectedMarkerComponent() {
         searchedTripStore.subscribe,
         searchedTripStore.getSnapshot,
     );
-
-    console.log("SelectedMarkerComponent", selectedMarker?.id);
-
     return (
         <>
             {selectedMarker && isStop(selectedMarker) &&

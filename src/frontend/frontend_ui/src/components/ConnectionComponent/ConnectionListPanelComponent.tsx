@@ -6,13 +6,14 @@ import {connectionStore} from "../../stores/ConnectionStore.ts";
 import {fetchConnection} from "../../utils/Fetch.ts";
 import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
-import type {PlanConnection} from "../../models/connection/PlanConnection.ts";
+import {delayStore} from "../../stores/DelayStore.ts";
 
 function ConnectionListPanelComponent() {
     const connection = useSyncExternalStore(
         connectionStore.subscribe,
         connectionStore.getSnapshot
     )
+
     const connectionSearch = useSyncExternalStore(
         connectionSearchStore.subscribe,
         connectionSearchStore.getSnapshot
@@ -31,12 +32,15 @@ function ConnectionListPanelComponent() {
 
     useEffect(() => {
         if(connectionData !== undefined){
-            let filtered = connectionData;
-            filtered!.edges = connectionData!.edges
+            let filtered = connectionData!.planConnection;
+            console.log("SetDelays");
+            console.log(connectionData);
+            filtered!.edges = filtered!.edges
                 .filter((node) => {
                     return node.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode))
                 })
             connectionStore.setPlanConnection(filtered);
+            delayStore.setDelays(connectionData!.delays);
         }
     }, [connectionData]);
 

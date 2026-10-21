@@ -42,4 +42,21 @@ public class VehiclePositionsRepository {
             return Collections.emptyMap();
         }
     }
+
+    public String getVehicleDelay(String key){
+        try{
+            String result = async.hget(key, "delay").get();
+            log.info("Fetched vehicle delay for key {}", key);
+            if(result == null){ //TODO handling of non existing redis key
+                return "0";
+            }
+            return result;
+        }catch(Exception ex){
+            log.error ("Error fetching vehicle delay for key {}: {}", key, ex.getMessage());
+            return "";
+        }
+    }
+
+
+
 }
