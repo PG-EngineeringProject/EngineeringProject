@@ -50,7 +50,9 @@ query PlanConnection(
                     }
                     trip{
                         gtfsId
-                        geometry
+                        tripGeometry{
+                            points
+                        }
                         stoptimes{
                             realtimeDeparture
                             scheduledDeparture

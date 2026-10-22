@@ -108,7 +108,7 @@ function TripLineItem({tripLine, className}: TripLineItemProps) {
         };
     }, [map, tripPolyline]);
 
-    if (!tripLine.trip || !tripLine.trip.stops) {
+    if (!tripLine.trip) {
         return (
             <Fragment key={tripLine.id}>
                 <Polyline
