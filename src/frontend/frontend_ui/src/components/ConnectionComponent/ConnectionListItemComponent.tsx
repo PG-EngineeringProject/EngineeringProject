@@ -1,13 +1,12 @@
 import './ConnectionComponent.css';
 import {BikeIcon, BusFront, ChevronsRightIcon, EllipsisIcon, FootprintsIcon, TramFront} from "lucide-react";
-import {type CSSProperties, useEffect, useMemo, useState, useSyncExternalStore} from "react";
+import {type CSSProperties, useMemo, useState, useSyncExternalStore} from "react";
 import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../models/connection/Leg.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../stores/TripStopsStore.ts";
 import {delayStore} from "../../stores/DelayStore.ts";
-import type { Place } from '../../models/connection/Place.ts';
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
@@ -50,7 +49,6 @@ function getIcon(mode:string){
         default:
             return <EllipsisIcon/>
     }
-    return <></>;
 }
 function compareTabs(tab1 : string[], tab2 : string[]){
     if(tab1.length != tab2.length) return false;
@@ -90,7 +88,7 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
     const [arrivalTime, setArrivalTime] = useState<string>();
     const [styling,setStyling] = useState<CSSProperties>({border: "2px solid #fab14d"});
     const legs : Leg[] = useMemo(() => {
-        let cutLegs : Leg[] = []
+        let cutLegs: Leg[] = [];
         if(edge.node.legs[0].mode === 'WALK'){ //Leg describes transition between the same Stops, with different numbers
             const start = edge.node.legs[0].to.name.split(' ').slice(0, -1); //Remove stops number
             const searchStart = connectionSearchStore.getSnapshot()[0]!.name.split(' ').slice(0, -1);
@@ -129,7 +127,7 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
             return 0;
         }
         return tripDelay.delay;
-    }, [edge.node.legs])
+    }, [delays, legs])
     const departuresIn = getTimeDiff(new Date().toISOString(), legs[0].from.departure!.scheduledTime);
     //If there is no BUS or TRAM leg
     const noBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
@@ -183,8 +181,8 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
             depColor = "red" //delay
         }
         const delayedDep = includeDelay(departuresIn, departureDelay);
-        //console.log("Planowy: "+ departuresIn)
-        //console.log("Opóźniony: " +delayedDep)
+        console.log("Planowy: "+ departuresIn)
+        console.log("Opóźniony: " +delayedDep)
         if(departureDelay === 0){
             return <strong>{delayedDep + " min"}</strong>
         }
