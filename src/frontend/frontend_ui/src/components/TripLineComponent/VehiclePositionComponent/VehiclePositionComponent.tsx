@@ -81,7 +81,7 @@ function VehiclePositionComponent({tripId}: VehiclePositionComponentProps) {
     return (
         <Marker
             ref={markerRef}
-            zIndexOffset={999}
+            zIndexOffset={900}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(route.mode, ICON_CONFIG.MIDDLE_SIZE)}
             position={[vehiclePosition.lat, vehiclePosition.lon]}>
