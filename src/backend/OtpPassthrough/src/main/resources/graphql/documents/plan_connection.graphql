@@ -20,6 +20,11 @@ query PlanConnection(
                         name
                         lat
                         lon
+                        stop{
+                            gtfsId
+                            name
+                            code
+                        }
                         departure {
                             scheduledTime
                             estimated {
@@ -32,6 +37,11 @@ query PlanConnection(
                         name
                         lat
                         lon
+                        stop{
+                            gtfsId
+                            name
+                            code
+                        }
                         arrival {
                             scheduledTime
                             estimated {
