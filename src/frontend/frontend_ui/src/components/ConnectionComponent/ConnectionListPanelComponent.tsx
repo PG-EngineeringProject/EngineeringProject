@@ -7,6 +7,20 @@ import {fetchConnection} from "../../utils/Fetch.ts";
 import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
 import {delayStore} from "../../stores/DelayStore.ts";
+import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
+
+
+function compareDepartures(a: PlanEdge, b: PlanEdge) {
+    const aDep = new Date(a.node.start).getTime();
+    const bDep = new Date(b.node.start).getTime();
+    if(aDep === bDep){
+        return 0;
+    }else if(aDep < bDep){
+        return -1;
+    }else{
+        return 1;
+    }
+}
 
 function ConnectionListPanelComponent() {
     const connection = useSyncExternalStore(
@@ -34,6 +48,7 @@ function ConnectionListPanelComponent() {
         if(connectionData !== undefined){
             let filtered = connectionData!.planConnection;
             filtered!.edges = filtered!.edges
+                .sort((a,b) => compareDepartures(a,b))
                 .filter((node) => {
                     return node.node.legs.find((leg) => ['TRAM', 'BUS', 'BICYCLE'].includes(leg.mode))
                 })

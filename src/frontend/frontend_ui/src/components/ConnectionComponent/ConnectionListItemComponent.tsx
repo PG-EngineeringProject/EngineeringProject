@@ -23,6 +23,7 @@ function getTimeDiff(startTime : string, destinationTime : string){
     const dH= new Date(destinationTime).getHours();
     const sM= new Date(startTime).getMinutes();
     const dM=new Date(destinationTime).getMinutes();
+    
     if(sH > dH){ //np. 23:05 -> 00:58
         return (60*((23-sH)+dH) + (60-sM) + dM);
     }
@@ -52,6 +53,14 @@ function compareTabs(tab1 : string[], tab2 : string[]){
     }
     return true;
 }
+function includeDelay(departureTime : number, delay : number){
+    //console.log("Departure: " + departureTime + " and Delay: " + delay);
+    const fullMinutes = parseInt((delay/60).toFixed());
+    const rounding = delay % 60;
+    const result =  rounding > 30 ? (departureTime+fullMinutes+1) : (departureTime+fullMinutes);
+    //console.log("Departure: " + result);
+    return result;
+}
 
 function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
     //ConnectionSearch is not null here
@@ -63,24 +72,18 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         delayStore.subscribe,
         delayStore.getSnapshot
     );
-    const [from, setFrom] = useState<Place|null>(null);
-    const [to, setTo] = useState<Place|null>(null);
     const [departureTime, setDepartureTime] = useState<string>();
     const [arrivalTime, setArrivalTime] = useState<string>();
-    // const hover = useHover({border:"2px solid #fa874d"},{border: "2px solid #fab14d"});
     const [styling,setStyling] = useState<CSSProperties>({border: "2px solid #fab14d"});
     const legs : Leg[] = useMemo(() => {
         let cutLegs : Leg[] = []
-        if(edge.node.legs[0].mode === 'WALK'){ //Prawdopodobnie trzeba przejść na drugą stronę ulicy, pomijamy ten fakt
+        if(edge.node.legs[0].mode === 'WALK'){ //Leg describes transition between the same Stops, with different numbers
             const start = edge.node.legs[0].to.name.split(' ').slice(0, -1); //Remove stops number
             const searchStart = connectionSearchStore.getSnapshot()[0]!.name.split(' ').slice(0, -1);
             if(compareTabs(start, searchStart)){
-                console.log("CUTTING START")
-                console.log(edge.node.legs)
-                 cutLegs =[...edge.node.legs].slice(1); //removing last element
-                console.log(cutLegs)
-                const depTime= edge.node.legs[1].from.departure!.scheduledTime;
-                console.log(depTime)
+                 cutLegs =[...edge.node.legs].slice(1); //Remove first element
+
+                 const depTime= cutLegs[0].from.departure!.scheduledTime;
                  setDepartureTime(depTime);
             }else {
                 cutLegs = [...edge.node.legs];
@@ -93,15 +96,9 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         if(edge.node.legs[edge.node.legs.length-1].mode === 'WALK'){
             const end = edge.node.legs[edge.node.legs.length-1].from.name.split(' ').slice(0, -1);
             const searchEnd = connectionSearchStore.getSnapshot()[1]!.name.split(' ').slice(0, -1);
-            console.log("CHECKING END")
-            console.log(end, searchEnd);
             if(compareTabs(end, searchEnd)){
-                console.log("CUTTING END")
-                console.log(cutLegs)
                 cutLegs = [...cutLegs].slice(0,-1); //remove last element
-                console.log(cutLegs);
                 const arrTime = cutLegs[cutLegs.length-1].to.arrival!.scheduledTime;
-                console.log(arrTime);
                 setArrivalTime(arrTime);
             }else {
                 setArrivalTime(edge.node.end);
@@ -111,9 +108,17 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         }
         return cutLegs;
     }, [edge]);
-
+    const departureDelay = useMemo(() => {
+        if(legs[0].trip === null) return 0;
+        const tripDelay = delays.find((d)=> d.tripId === legs[0].trip.gtfsId);
+        if(!tripDelay){
+            return 0;
+        }
+        return tripDelay.delay;
+    }, [edge.node.legs])
+    const departuresIn = getTimeDiff(new Date().toISOString(), legs[0].from.departure!.scheduledTime);
     //If there is no BUS or TRAM leg
-    const onBicycle = !edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
+    const noBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
 
     function getRoute(legs : Leg[]){
         const routes =  legs.map((leg) => {
@@ -129,19 +134,42 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
                 </div>
             </>
         });
-        if(routes.length > 2){
+        if(routes.length > 3){
             return [routes.slice(0,3), <EllipsisIcon/>]
         }
         return routes;
     }
-    const departuresIn = getTimeDiff(new Date().toISOString(), edge.node.legs[0].from.departure!.scheduledTime);
 
-    console.log("Beginning of the Connection")
-    console.log(edge.node.legs)
-    console.log(legs)
+    function getDepartureTime(){
+        if(!noBicycle){
+            return <></>
+        }
+        let depColor :string =  "";
+
+        if(departureDelay < 0){
+            //console.log("GREEN")
+            depColor = "green"
+        }else if (departureDelay > 0){
+            //console.log("RED")
+            depColor = "red" //delay
+        }
+        const delayedDep = includeDelay(departuresIn, departureDelay);
+        //console.log("Planowy: "+ departuresIn)
+        //console.log("Opóźniony: " +delayedDep)
+        if(departureDelay === 0){
+            return <strong>{delayedDep + " min"}</strong>
+        }
+        return (
+            <>
+                <del><strong>{departuresIn + " min"}</strong></del>
+                <strong style={{color:depColor}}>{delayedDep + " min"}</strong>
+            </>
+        )
+    }
+
     return (
         <div className="connection-list-item"
-         style = {onBicycle ? styling : {}}
+         style = {!noBicycle ? styling : {}}
          onMouseEnter={()=>{setStyling({border: "2px solid #fa874d"})}}
          onMouseLeave={()=>{setStyling({border: "2px solid #fab14d"})}}>
             <div className="connection-details-container">
@@ -166,8 +194,7 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
                 </div>
             </div>
             <div className="connection-departure">
-                <strong>{!onBicycle ? (departuresIn > 0 ? departuresIn+" min" : "<1min") : ""}</strong>
-                <div></div>
+                {getDepartureTime()}
             </div>
         </div>
     );
