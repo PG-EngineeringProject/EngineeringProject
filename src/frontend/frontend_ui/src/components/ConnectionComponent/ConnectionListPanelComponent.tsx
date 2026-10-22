@@ -35,7 +35,7 @@ function ConnectionListPanelComponent() {
             let filtered = connectionData!.planConnection;
             filtered!.edges = filtered!.edges
                 .filter((node) => {
-                    return node.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode))
+                    return node.node.legs.find((leg) => ['TRAM', 'BUS', 'BICYCLE'].includes(leg.mode))
                 })
             connectionStore.setPlanConnection(filtered);
             delayStore.setDelays([...connectionData!.delays])

@@ -1,6 +1,6 @@
 import './ConnectionComponent.css';
-import {BusFront, ChevronsRightIcon, EllipsisIcon, FootprintsIcon, TramFront} from "lucide-react";
-import {useEffect, useMemo, useState, useSyncExternalStore} from "react";
+import {BikeIcon, BusFront, ChevronsRightIcon, EllipsisIcon, FootprintsIcon, TramFront} from "lucide-react";
+import {type CSSProperties, useEffect, useMemo, useState, useSyncExternalStore} from "react";
 import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../models/connection/Leg.ts";
@@ -11,13 +11,19 @@ export interface ConnectionListItemProps {
     edge: PlanEdge;
 }
 
+function useHover(styleOnHover: CSSProperties, styleOnNotHover: CSSProperties={}) {
+    const [style, setStyle] = useState<CSSProperties>(styleOnNotHover);
+    const onMouseEnter = () => {setStyle(styleOnHover);}
+    const onMouseLeave = () => {setStyle(styleOnNotHover);}
+    return {style, onMouseEnter, onMouseLeave};
+}
+
 function extractHour(dateTime : string){
     const date = new Date(dateTime);
     const hours = date.getHours();
     const minutes = date.getMinutes();
     return (hours < 10 ? '0' + hours : hours) + ":" + (minutes < 10 ? '0' + minutes : minutes);
 }
-
 //In minutes
 function getTimeDiff(startTime : string, destinationTime : string){
     const sH= new Date(startTime).getHours();
@@ -32,7 +38,6 @@ function getTimeDiff(startTime : string, destinationTime : string){
     }
     return 60*(dH-sH) + (dM-sM); //np. 21:04 -> 22:23
 }
-
 function getIcon(mode:string){
     switch(mode){
         case 'WALK':
@@ -41,6 +46,8 @@ function getIcon(mode:string){
             return <BusFront color={"blue"}/>
         case 'TRAM':
             return <TramFront color={"red"}/>
+        case 'BICYCLE':
+            return <BikeIcon color="#fab14d"/>
         default:
             return <EllipsisIcon />
     }
@@ -67,7 +74,7 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
     const [to, setTo] = useState<Place|null>(null);
     const [departureTime, setDepartureTime] = useState<string>();
     const [arrivalTime, setArrivalTime] = useState<string>();
-
+    const hover = useHover({border:"2px solid #fa874d"},{border: "2px solid #fab14d"});
 
     const legs : Leg[] = useMemo(() => {
         let cutLegs : Leg[] = []
@@ -112,6 +119,8 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         return cutLegs;
     }, [edge]);
 
+    //If there is no BUS or TRAM leg
+    const onBicycle = !edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
 
     function getRoute(legs : Leg[]){
         const routes =  legs.map((leg) => {
@@ -138,7 +147,7 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
     console.log(edge.node.legs)
     console.log(legs)
     return (
-        <div className="connection-list-item">
+        <div className="connection-list-item" {...onBicycle ? {...hover} : {}}>
             <div className="connection-details-container">
                 <div className="connection-stop-item">
                     <div className="connection-stop-name">{connectionSearch[0]!.name}</div>
@@ -161,7 +170,7 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
                 </div>
             </div>
             <div className="connection-departure">
-                <strong>{departuresIn > 0 ? departuresIn+" min" : "<1min"} </strong>
+                <strong>{!onBicycle ? (departuresIn > 0 ? departuresIn+" min" : "<1min") : ""}</strong>
                 <div></div>
             </div>
         </div>
