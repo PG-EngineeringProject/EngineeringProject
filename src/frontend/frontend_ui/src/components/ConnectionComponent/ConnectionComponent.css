@@ -9,7 +9,6 @@
 .connection-container-item{
     display: flex;
     overflow: scroll;
-
 }
 
 .connection-return{
@@ -44,6 +43,11 @@
     cursor: pointer;
 }
 
+.connection-list-item-selected{
+    border: 2px solid white;
+    transition: 0.5s;
+    cursor: pointer;
+}
 
 .connection-details-container{
     display: flex;

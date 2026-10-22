@@ -4,11 +4,14 @@ import {type CSSProperties, useEffect, useMemo, useState, useSyncExternalStore} 
 import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../models/connection/Leg.ts";
+import {activeTripStore} from "../../stores/ActiveTripStore.ts";
+import {tripStopsStore} from "../../stores/TripStopsStore.ts";
 import {delayStore} from "../../stores/DelayStore.ts";
 import type { Place } from '../../models/connection/Place.ts';
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
+    resultIndex: number
 }
 
 function extractHour(dateTime : string){
@@ -17,13 +20,14 @@ function extractHour(dateTime : string){
     const minutes = date.getMinutes();
     return (hours < 10 ? '0' + hours : hours) + ":" + (minutes < 10 ? '0' + minutes : minutes);
 }
+
 //In minutes
 function getTimeDiff(startTime : string, destinationTime : string){
     const sH= new Date(startTime).getHours();
     const dH= new Date(destinationTime).getHours();
     const sM= new Date(startTime).getMinutes();
     const dM=new Date(destinationTime).getMinutes();
-    
+
     if(sH > dH){ //np. 23:05 -> 00:58
         return (60*((23-sH)+dH) + (60-sM) + dM);
     }
@@ -32,6 +36,7 @@ function getTimeDiff(startTime : string, destinationTime : string){
     }
     return 60*(dH-sH) + (dM-sM); //np. 21:04 -> 22:23
 }
+
 function getIcon(mode:string){
     switch(mode){
         case 'WALK':
@@ -43,8 +48,9 @@ function getIcon(mode:string){
         case 'BICYCLE':
             return <BikeIcon color="#fab14d"/>
         default:
-            return <EllipsisIcon />
+            return <EllipsisIcon/>
     }
+    return <></>;
 }
 function compareTabs(tab1 : string[], tab2 : string[]){
     if(tab1.length != tab2.length) return false;
@@ -62,12 +68,20 @@ function includeDelay(departureTime : number, delay : number){
     return result;
 }
 
-function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
+function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProps) {
     //ConnectionSearch is not null here
     const connectionSearch = useSyncExternalStore(
         connectionSearchStore.subscribe,
         connectionSearchStore.getSnapshot
     );
+
+    const activeTrip = useSyncExternalStore(
+        activeTripStore.subscribe,
+        activeTripStore.getSnapshot
+    )
+    console.log("List item");
+    console.log(JSON.parse(JSON.stringify(edge.node.legs)));
+    console.log()
     const delays = useSyncExternalStore(
         delayStore.subscribe,
         delayStore.getSnapshot
@@ -140,6 +154,21 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         return routes;
     }
 
+    function handleClick() {
+        tripStopsStore.clearStops();
+        edge.node.legs.forEach((leg) => {
+            if (leg.trip && leg.trip.stops) {
+                const startStop = leg.trip.stops.findIndex((stop) => stop.gtfsId == leg.from.stop.gtfsId);
+                const endStop = leg.trip.stops.findIndex((stop) => stop.gtfsId == leg.to.stop.gtfsId);
+
+                const tripStops = leg.trip.stops.slice(startStop, endStop + 1)
+
+                tripStops.forEach((stop) => tripStopsStore.addStop(stop));
+            }
+        });
+        activeTripStore.setActiveTrip(resultIndex);
+    }
+
     function getDepartureTime(){
         if(!noBicycle){
             return <></>
@@ -168,8 +197,9 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
     }
 
     return (
-        <div className="connection-list-item"
-         style = {!noBicycle ? styling : {}}
+        <div className={`connection-list-item ${activeTrip === resultIndex ? "connection-list-item-selected" : ""}`}
+             onClick={handleClick}
+             style = {!noBicycle ? styling : {}}
          onMouseEnter={()=>{setStyling({border: "2px solid #fa874d"})}}
          onMouseLeave={()=>{setStyling({border: "2px solid #fab14d"})}}>
             <div className="connection-details-container">
@@ -184,7 +214,7 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
                     </div>
                     {getRoute(legs)}
                     <div
-                        style={{backgroundColor: "#983a22", border:"2px solid red"}}
+                        style={{backgroundColor: "#983a22", border: "2px solid red"}}
                         className="connection-stop-time connection-route-item">
                         {extractHour(arrivalTime!)}
                     </div>

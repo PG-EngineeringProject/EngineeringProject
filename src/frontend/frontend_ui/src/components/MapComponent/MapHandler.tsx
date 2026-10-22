@@ -1,9 +1,15 @@
 import {useMap} from "react-leaflet";
+import L from 'leaflet';
 import {useEffect, useSyncExternalStore} from "react";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
+import {tripLinesStore} from "../../stores/TripLinesStore.ts";
+import {activeTripStore} from "../../stores/ActiveTripStore.ts";
+import polyline from '@mapbox/polyline';
 
 function MapHandler() {
     const selectedMarker = useSyncExternalStore(selectedMarkerStore.subscribe, selectedMarkerStore.getSnapshot);
+    const tripLines = useSyncExternalStore(tripLinesStore.subscribe, tripLinesStore.getSnapshot);
+    const activeTrip = useSyncExternalStore(activeTripStore.subscribe, activeTripStore.getSnapshot);
     const map = useMap();
 
     useEffect(() => {
@@ -13,6 +19,29 @@ function MapHandler() {
             map.setView(newMapCenter, targetZoom, {animate: true, duration: 1});
         }
     }, [map, selectedMarker]);
+
+    useEffect(() => {
+        if (activeTrip == null) return;
+
+        const tripLineArray = tripLines.get(activeTrip);
+        if (!tripLineArray || tripLineArray.length === 0) return;
+
+        const bounds = L.latLngBounds([]);
+
+        tripLineArray.forEach((tripLine) => {
+            const points = polyline.decode(tripLine.geometryLineEncoded) as [number, number][];
+            points.forEach((pt) => bounds.extend(pt));
+        });
+
+        if (bounds.isValid()) {
+            map.fitBounds(bounds, {
+                padding: [30, 30],
+                maxZoom: map.getMaxZoom(),
+                animate: true,
+                duration: 1
+            });
+        }
+    }, [map, activeTrip, tripLines]);
 
     return null;
 }

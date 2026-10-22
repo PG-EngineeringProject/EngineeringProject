@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import ConnectionListPanelComponent from "./ConnectionListPanelComponent.tsx";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
+import {tripStopsStore} from "../../stores/TripStopsStore.ts";
+import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 
 function ConnectionComponent(){
     const [, setView] = useViewContext();
@@ -17,7 +19,9 @@ function ConnectionComponent(){
                     <ArrowLeft size={"1em"} color={"#a7a7a7"} onClick={() => {
                         setView(Views.MARKERS);
                         selectedMarkerStore.setSelectedMarker(null);
+                        tripStopsStore.clearStops();
                         tripLinesStore.clearTrips();
+                        activeTripStore.clearActiveTrip();
                     }
                     } className="return-button">
                         ⭠
