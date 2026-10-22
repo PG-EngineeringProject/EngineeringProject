@@ -1,14 +1,19 @@
 import "./TripLineComponent.css";
-import {Polyline} from "react-leaflet";
+import {Polyline, useMap} from "react-leaflet";
 import VehiclePositionComponent from "./VehiclePositionComponent/VehiclePositionComponent.tsx";
-import {Fragment, useSyncExternalStore} from "react";
+import {Fragment, useEffect, useSyncExternalStore} from "react";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import type {TripLine} from "../../models/line/TripLine.ts";
-import {TripMode} from "../../models/line/TripMode.ts";
+import {toTripMode, TripMode} from "../../models/line/TripMode.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {useQuery} from "@tanstack/react-query";
 import {fetchPosition} from "../../utils/Fetch.ts";
 import polyline from '@mapbox/polyline';
+import L from 'leaflet';
+import 'leaflet-polylinedecorator';
+import {renderToStaticMarkup} from "react-dom/server";
+import {BusFront, TramFront} from "lucide-react";
+import type {Route} from "../../models/Route.ts";
 
 interface TripLineItemProps {
     tripLine: TripLine;
@@ -36,7 +41,39 @@ function nearestLinePointIndex(lineArray: [number, number][], point: [number, nu
     return nearestIndex;
 }
 
+function getLineIcon(route: Route, tripLineNum: string, size: number = 36) {
+    console.log(route.shortName);
+    const tripMode = toTripMode(route.mode);
+    const busLine = tripMode == TripMode.BUS;
+    const tramLine = tripMode == TripMode.TRAM;
+
+    const iconMarkup = renderToStaticMarkup(
+        <div className={'line-badge'}>
+            {busLine && <BusFront className={'line-icon'}/>}
+            {tramLine && <TramFront className={'line-icon'}/>}
+            <span className={'line-number'}>{route.shortName}</span>
+        </div>
+    );
+
+
+    const iconSize: [number, number] = [2*size, size];
+    const iconAnchor: [number, number] = [size / 2, size / 2];
+    const popupAnchor: [number, number] = [0, -size / 2];
+
+    const className = `tripline-marker tripline-marker-${tripLineNum}`
+
+    return L.divIcon({
+        html: iconMarkup,
+        className: className,
+        iconSize: iconSize,
+        iconAnchor: iconAnchor,
+        popupAnchor: popupAnchor
+    });
+}
+
 function TripLineItem({tripLine, className}: TripLineItemProps) {
+    const map = useMap();
+
     const {data: vehiclePosition} = useQuery({
         queryKey: ["vehiclePosition", tripLine.id],
         queryFn: () => fetchPosition(tripLine.id),
@@ -44,6 +81,32 @@ function TripLineItem({tripLine, className}: TripLineItemProps) {
     });
 
     const tripPolyline = polyline.decode(tripLine.geometryLineEncoded) as [number, number][];
+
+    useEffect(() => {
+        if (!map || tripPolyline.length < 2 || !tripLine.trip) return;
+
+        const singleMarkerPattern = [
+            {
+                offset: '50%',
+                repeat: 0,
+                symbol: L.Symbol.marker({
+                    rotate: false,
+                    markerOptions: {
+                        icon: getLineIcon(tripLine.route, className),
+                        interactive: false
+                    }
+                })
+            }
+        ];
+
+        const decorator = L.polylineDecorator(tripPolyline, {
+            patterns: singleMarkerPattern
+        }).addTo(map);
+
+        return () => {
+            map.removeLayer(decorator);
+        };
+    }, [map, tripPolyline]);
 
     if (!tripLine.trip || !tripLine.trip.stops) {
         return (
@@ -106,7 +169,7 @@ function TripLineComponent() {
         if (tripLine.tripMode === TripMode.WALK) {
             return [tripLine, "walk"];
         } else {
-            return [tripLine, String((i++)%4)];
+            return [tripLine, String((i++) % 4)];
         }
     }) ?? [];
 
