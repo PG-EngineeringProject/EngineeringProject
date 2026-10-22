@@ -1,13 +1,13 @@
-import './ConnectionComponent.css';
+import '../ConnectionComponent.css';
 
 import ConnectionListItemComponent from "./ConnectionListItemComponent.tsx";
 import {useEffect, useSyncExternalStore} from "react";
-import {connectionStore} from "../../stores/ConnectionStore.ts";
-import {fetchConnection} from "../../utils/Fetch.ts";
-import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
+import {connectionStore} from "../../../stores/ConnectionStore.ts";
+import {fetchConnection} from "../../../utils/Fetch.ts";
+import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
-import {delayStore} from "../../stores/DelayStore.ts";
-import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
+import {delayStore} from "../../../stores/DelayStore.ts";
+import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 
 
 function compareDepartures(a: PlanEdge, b: PlanEdge) {

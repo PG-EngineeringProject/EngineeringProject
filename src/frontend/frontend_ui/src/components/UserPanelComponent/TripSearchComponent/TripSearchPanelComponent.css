@@ -55,6 +55,10 @@
     background: var(--destination-input-ellipse-color)
 }
 
+#transit-ellipse-icon{
+    background: var(--transit-input-ellipse-color);
+}
+
 .search-ellipse {
     flex-shrink: 0;
     height: 40%;
