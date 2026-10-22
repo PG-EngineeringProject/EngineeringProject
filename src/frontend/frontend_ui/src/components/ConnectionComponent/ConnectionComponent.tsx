@@ -21,7 +21,7 @@ function ConnectionComponent(){
                         selectedMarkerStore.setSelectedMarker(null);
                         tripStopsStore.clearStops();
                         tripLinesStore.clearTrips();
-                        activeTripStore.setActiveTrip(null);
+                        activeTripStore.clearActiveTrip();
                     }
                     } className="return-button">
                         ⭠

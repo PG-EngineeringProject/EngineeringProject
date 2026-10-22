@@ -5,9 +5,7 @@ import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../models/connection/Leg.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
-import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import {tripStopsStore} from "../../stores/TripStopsStore.ts";
-import type {StopConnection} from "../../models/connection/StopConnection.ts";
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
@@ -48,7 +46,7 @@ function getIcon(mode: string) {
         default:
             return <EllipsisIcon/>
     }
-    return <></>;
+    // return <></>;
 }
 
 

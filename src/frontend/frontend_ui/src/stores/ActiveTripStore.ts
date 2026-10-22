@@ -15,6 +15,10 @@ export const activeTripStore ={
         activeTrip = num;
         emitChange();
     },
+    clearActiveTrip(){
+        activeTrip=null;
+        emitChange();
+    }
 }
 
 function emitChange() {
