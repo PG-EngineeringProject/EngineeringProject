@@ -52,7 +52,7 @@ query PlanConnection(
                     }
                     route {
                         gtfsId
-                        longName
+                        mode
                         shortName
                     }
                     legGeometry {
