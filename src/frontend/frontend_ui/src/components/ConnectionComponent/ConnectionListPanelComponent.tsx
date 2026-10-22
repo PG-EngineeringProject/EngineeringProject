@@ -33,14 +33,12 @@ function ConnectionListPanelComponent() {
     useEffect(() => {
         if(connectionData !== undefined){
             let filtered = connectionData!.planConnection;
-            console.log("SetDelays");
-            console.log(connectionData);
             filtered!.edges = filtered!.edges
                 .filter((node) => {
                     return node.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode))
                 })
             connectionStore.setPlanConnection(filtered);
-            delayStore.setDelays(connectionData!.delays);
+            delayStore.setDelays([...connectionData!.delays])
         }
     }, [connectionData]);
 
@@ -48,8 +46,7 @@ function ConnectionListPanelComponent() {
     if(connectionIsLoading) return <p>Loading connections...</p>
     if(connectionIsError) return <p>connectionError</p>
     if(connection === null) return <p>Brak dostępnych przejazdów</p>
-    console.log("Connection list view")
-    console.log(connectionData);
+
     return (
         <div className="connection-list-container">
             {connection.edges.map((edge) => {

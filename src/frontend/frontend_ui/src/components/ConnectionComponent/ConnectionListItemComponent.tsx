@@ -1,10 +1,11 @@
 import './ConnectionComponent.css';
 import {BusFront, ChevronsRightIcon, EllipsisIcon, FootprintsIcon, TramFront} from "lucide-react";
-import {useSyncExternalStore} from "react";
+import {useEffect, useMemo, useState, useSyncExternalStore} from "react";
 import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../models/connection/Leg.ts";
 import {delayStore} from "../../stores/DelayStore.ts";
+import type { Place } from '../../models/connection/Place.ts';
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
@@ -44,7 +45,13 @@ function getIcon(mode:string){
             return <EllipsisIcon />
     }
 }
-
+function compareTabs(tab1 : string[], tab2 : string[]){
+    if(tab1.length != tab2.length) return false;
+    for(let i = 0; i < tab1.length; i++){
+        if(tab1[i] !== tab2[i]) return false;
+    }
+    return true;
+}
 
 function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
     //ConnectionSearch is not null here
@@ -56,6 +63,55 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         delayStore.subscribe,
         delayStore.getSnapshot
     );
+    const [from, setFrom] = useState<Place|null>(null);
+    const [to, setTo] = useState<Place|null>(null);
+    const [departureTime, setDepartureTime] = useState<string>();
+    const [arrivalTime, setArrivalTime] = useState<string>();
+
+
+    const legs : Leg[] = useMemo(() => {
+        let cutLegs : Leg[] = []
+        if(edge.node.legs[0].mode === 'WALK'){ //Prawdopodobnie trzeba przejść na drugą stronę ulicy, pomijamy ten fakt
+            const start = edge.node.legs[0].to.name.split(' ').slice(0, -1); //Remove stops number
+            const searchStart = connectionSearchStore.getSnapshot()[0]!.name.split(' ').slice(0, -1);
+            if(compareTabs(start, searchStart)){
+                console.log("CUTTING START")
+                console.log(edge.node.legs)
+                 cutLegs =[...edge.node.legs].slice(1); //removing last element
+                console.log(cutLegs)
+                const depTime= edge.node.legs[1].from.departure!.scheduledTime;
+                console.log(depTime)
+                 setDepartureTime(depTime);
+            }else {
+                cutLegs = [...edge.node.legs];
+                setDepartureTime(edge.node.start);
+            }
+        }else{
+            cutLegs = [...edge.node.legs];
+            setDepartureTime(edge.node.start);
+        }
+        if(edge.node.legs[edge.node.legs.length-1].mode === 'WALK'){
+            const end = edge.node.legs[edge.node.legs.length-1].from.name.split(' ').slice(0, -1);
+            const searchEnd = connectionSearchStore.getSnapshot()[1]!.name.split(' ').slice(0, -1);
+            console.log("CHECKING END")
+            console.log(end, searchEnd);
+            if(compareTabs(end, searchEnd)){
+                console.log("CUTTING END")
+                console.log(cutLegs)
+                cutLegs = [...cutLegs].slice(0,-1); //remove last element
+                console.log(cutLegs);
+                const arrTime = cutLegs[cutLegs.length-1].to.arrival!.scheduledTime;
+                console.log(arrTime);
+                setArrivalTime(arrTime);
+            }else {
+                setArrivalTime(edge.node.end);
+            }
+        }else{
+            setArrivalTime(edge.node.end);
+        }
+        return cutLegs;
+    }, [edge]);
+
 
     function getRoute(legs : Leg[]){
         const routes =  legs.map((leg) => {
@@ -77,9 +133,10 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
         return routes;
     }
     const departuresIn = getTimeDiff(new Date().toISOString(), edge.node.legs[0].from.departure!.scheduledTime);
-    console.log("Current delays");
-    console.log(delays)
 
+    console.log("Beginning of the Connection")
+    console.log(edge.node.legs)
+    console.log(legs)
     return (
         <div className="connection-list-item">
             <div className="connection-details-container">
@@ -90,20 +147,23 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
                     <div
                         style={{backgroundColor: "#459822", border: "2px solid green"}}
                         className="connection-stop-time connection-route connection-route-item">
-                        {extractHour(edge.node.start)}
+                        {extractHour(departureTime!)}
                     </div>
-                    {getRoute(edge.node.legs)}
+                    {getRoute(legs)}
                     <div
                         style={{backgroundColor: "#983a22", border:"2px solid red"}}
                         className="connection-stop-time connection-route-item">
-                        {extractHour(edge.node.end)}
+                        {extractHour(arrivalTime!)}
                     </div>
                 </div>
                 <div className="connection-stop-item">
                     <div className="connection-stop-name">{connectionSearch[1]!.name}</div>
                 </div>
             </div>
-            <div className="connection-departure"><strong>{departuresIn > 0 ? departuresIn+" min" : "<1min"} </strong></div>
+            <div className="connection-departure">
+                <strong>{departuresIn > 0 ? departuresIn+" min" : "<1min"} </strong>
+                <div></div>
+            </div>
         </div>
     );
 }

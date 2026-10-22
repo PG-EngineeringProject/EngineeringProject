@@ -2,6 +2,7 @@ package pg.otppassthrough.services;
 
 import org.springframework.stereotype.Service;
 import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnection;
+import pg.otppassthrough.dto.otp.Trip.TripDelay;
 import pg.otppassthrough.repositories.VehiclePositionsRepository;
 
 import java.util.Arrays;
@@ -16,14 +17,14 @@ public class PlanConnectionService {
         this.vehiclePositionsRepository = vehiclePositionsRepository;
     }
 
-    public List<Map<String,Integer>> getPlanTripsDelays(PlanConnection plan){
+    public List<TripDelay> getPlanTripsDelays(PlanConnection plan){
         //TODO For each trip in the connection node, retrieve its delay so the connections view can be up to date
         return plan.edges().stream().map((edge) -> {
             return edge.node().legs().stream()
                     .filter(leg -> Arrays.asList("BUS","TRAM").contains(leg.mode().name()))
                     .map(leg -> {
                         int delay = Integer.parseInt(vehiclePositionsRepository.getVehicleDelay(leg.trip().gtfsId()));
-                        return Map.of(leg.trip().gtfsId(), delay);
+                        return new TripDelay(leg.trip().gtfsId(), delay);
                     }).toList();
         }).filter(list -> !list.isEmpty())
         .flatMap((list) -> list.stream())

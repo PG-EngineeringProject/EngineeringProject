@@ -1,4 +1,4 @@
-import type {TripDelay} from "../models/connection/TripDelay.ts";
+import type { TripDelay } from "../models/connection/TripDelay";
 
 let delays : TripDelay[] = [];
 let listeners : (() => void)[] = []
@@ -7,8 +7,8 @@ export const delayStore = {
     getSnapshot(){
         return delays;
     },
-    setDelays(delays: Map<string, number>[]){
-        delays = [...delays];
+    setDelays(d: TripDelay[]){
+        delays = [...d];
         emitChange();
     },
     subscribe(listener : () => void){

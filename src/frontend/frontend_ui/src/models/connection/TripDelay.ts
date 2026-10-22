@@ -1,3 +1,4 @@
  export interface TripDelay {
-    delay: Map<string, number>
- }
+    tripId: string;
+    delay: number;
+}
