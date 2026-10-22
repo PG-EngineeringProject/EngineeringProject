@@ -11,13 +11,6 @@ export interface ConnectionListItemProps {
     edge: PlanEdge;
 }
 
-function useHover(styleOnHover: CSSProperties, styleOnNotHover: CSSProperties={}) {
-    const [style, setStyle] = useState<CSSProperties>(styleOnNotHover);
-    const onMouseEnter = () => {setStyle(styleOnHover);}
-    const onMouseLeave = () => {setStyle(styleOnNotHover);}
-    return {style, onMouseEnter, onMouseLeave};
-}
-
 function extractHour(dateTime : string){
     const date = new Date(dateTime);
     const hours = date.getHours();
@@ -74,8 +67,8 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
     const [to, setTo] = useState<Place|null>(null);
     const [departureTime, setDepartureTime] = useState<string>();
     const [arrivalTime, setArrivalTime] = useState<string>();
-    const hover = useHover({border:"2px solid #fa874d"},{border: "2px solid #fab14d"});
-
+    // const hover = useHover({border:"2px solid #fa874d"},{border: "2px solid #fab14d"});
+    const [styling,setStyling] = useState<CSSProperties>({border: "2px solid #fab14d"});
     const legs : Leg[] = useMemo(() => {
         let cutLegs : Leg[] = []
         if(edge.node.legs[0].mode === 'WALK'){ //Prawdopodobnie trzeba przejść na drugą stronę ulicy, pomijamy ten fakt
@@ -147,7 +140,10 @@ function ConnectionListItemComponent({edge} : ConnectionListItemProps)  {
     console.log(edge.node.legs)
     console.log(legs)
     return (
-        <div className="connection-list-item" {...onBicycle ? {...hover} : {}}>
+        <div className="connection-list-item"
+         style = {onBicycle ? styling : {}}
+         onMouseEnter={()=>{setStyling({border: "2px solid #fa874d"})}}
+         onMouseLeave={()=>{setStyling({border: "2px solid #fab14d"})}}>
             <div className="connection-details-container">
                 <div className="connection-stop-item">
                     <div className="connection-stop-name">{connectionSearch[0]!.name}</div>
