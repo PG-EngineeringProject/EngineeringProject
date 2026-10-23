@@ -12,7 +12,7 @@ import polyline from '@mapbox/polyline';
 import L from 'leaflet';
 import 'leaflet-polylinedecorator';
 import {renderToStaticMarkup} from "react-dom/server";
-import {BusFront, TramFront} from "lucide-react";
+import {BikeIcon, BusFront, FootprintsIcon, TramFront} from "lucide-react";
 import type {Route} from "../../models/Route.ts";
 
 interface TripLineItemProps {
@@ -41,22 +41,24 @@ function nearestLinePointIndex(lineArray: [number, number][], point: [number, nu
     return nearestIndex;
 }
 
-function getLineIcon(route: Route, tripLineNum: string, size: number = 36) {
-    console.log(route.shortName);
-    const tripMode = toTripMode(route.mode);
+function getLineIcon(tripMode: TripMode, route: Route | null, tripLineNum: string, size: number = 36) {
     const busLine = tripMode == TripMode.BUS;
     const tramLine = tripMode == TripMode.TRAM;
+    // const walkLine = tripMode == TripMode.WALK;
+    const bikeLine = tripMode == TripMode.BIKE;
 
     const iconMarkup = renderToStaticMarkup(
         <div className={'line-badge'}>
+            {bikeLine && <BikeIcon className={'line-icon'}/>}
+            {/*{walkLine && <FootprintsIcon className={'line-icon'}/>}*/}
             {busLine && <BusFront className={'line-icon'}/>}
             {tramLine && <TramFront className={'line-icon'}/>}
-            <span className={'line-number'}>{route.shortName}</span>
+            {route && <span className={'line-number'}>{route.shortName}</span>}
         </div>
     );
 
 
-    const iconSize: [number, number] = [2*size, size];
+    const iconSize: [number, number] = bikeLine ? [size, size] : [2*size, size];
     const iconAnchor: [number, number] = [size / 2, size / 2];
     const popupAnchor: [number, number] = [0, -size / 2];
 
@@ -83,7 +85,7 @@ function TripLineItem({tripLine, className}: TripLineItemProps) {
     const tripPolyline = polyline.decode(tripLine.geometryLineEncoded) as [number, number][];
 
     useEffect(() => {
-        if (!map || tripPolyline.length < 2 || !tripLine.trip) return;
+        if (!map || tripPolyline.length < 2 || tripLine.tripMode==TripMode.WALK) return;
 
         const singleMarkerPattern = [
             {
@@ -92,7 +94,7 @@ function TripLineItem({tripLine, className}: TripLineItemProps) {
                 symbol: L.Symbol.marker({
                     rotate: false,
                     markerOptions: {
-                        icon: getLineIcon(tripLine.route, className),
+                        icon: getLineIcon(tripLine.tripMode, tripLine.route ? tripLine.route : null, className),
                         interactive: false
                     }
                 })

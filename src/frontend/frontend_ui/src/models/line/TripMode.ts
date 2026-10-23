@@ -12,7 +12,7 @@ export function toTripMode(str: string) {
     switch (str) {
         case "WALK":
             return TripMode.WALK;
-        case "BIKE":
+        case "BICYCLE":
             return TripMode.BIKE;
         case "BUS":
             return TripMode.BUS;

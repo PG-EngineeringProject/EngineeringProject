@@ -81,3 +81,7 @@
 .tripline-walk {
     stroke: var(--trip-line-walk-color);
 }
+
+.tripline-marker-walk {
+    background: var(--trip-line-walk-color);
+}
