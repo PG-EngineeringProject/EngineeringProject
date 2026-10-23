@@ -70,14 +70,19 @@ function includeDelay(departureTime : number, delay : number){
 }
 
 function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProps) {
+    //ConnectionSearch is not null here
     const connectionSearch = useSyncExternalStore(
         connectionSearchStore.subscribe,
         connectionSearchStore.getSnapshot
     );
+
     const activeTrip = useSyncExternalStore(
         activeTripStore.subscribe,
         activeTripStore.getSnapshot
-    );
+    )
+    console.log("List item");
+    console.log(JSON.parse(JSON.stringify(edge.node.legs)));
+    console.log()
     const delays = useSyncExternalStore(
         delayStore.subscribe,
         delayStore.getSnapshot
@@ -145,13 +150,13 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
     function handleClick() {
         tripStopsStore.clearStops();
         edge.node.legs.forEach((leg) => {
-            if (leg.trip && leg.trip.stops) {
-                const startStop = leg.trip.stops.findIndex((stop) => stop.gtfsId === leg.from.stop.gtfsId);
-                const endStop = leg.trip.stops.findIndex((stop) => stop.gtfsId === leg.to.stop.gtfsId);
+            if (leg.trip && leg.trip.stoptimes && leg.from.stop && leg.to.stop) {
+                const startStop = leg.trip.stoptimes.findIndex((stoptime) => stoptime.stop.gtfsId == leg.from.stop.gtfsId);
+                const endStop = leg.trip.stoptimes.findIndex((stoptime) => stoptime.stop.gtfsId == leg.to.stop.gtfsId);
 
-                const tripStops = leg.trip.stops.slice(startStop, endStop + 1)
+                const tripStops = leg.trip.stoptimes.slice(startStop, endStop + 1)
 
-                tripStops.forEach((stop) => tripStopsStore.addStop(stop));
+                tripStops.forEach((stoptime) => tripStopsStore.addStop(stoptime.stop));
             }
         });
         activeTripStore.setActiveTrip(resultIndex);

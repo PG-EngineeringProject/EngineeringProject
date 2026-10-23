@@ -1,14 +1,19 @@
 import "./TripLineComponent.css";
-import {Polyline} from "react-leaflet";
+import {Polyline, useMap} from "react-leaflet";
 import VehiclePositionComponent from "./VehiclePositionComponent/VehiclePositionComponent.tsx";
-import {Fragment, useSyncExternalStore} from "react";
+import {Fragment, useEffect, useSyncExternalStore} from "react";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import type {TripLine} from "../../models/line/TripLine.ts";
-import {TripMode} from "../../models/line/TripMode.ts";
+import {toTripMode, TripMode} from "../../models/line/TripMode.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {useQuery} from "@tanstack/react-query";
 import {fetchPosition} from "../../utils/Fetch.ts";
 import polyline from '@mapbox/polyline';
+import L from 'leaflet';
+import 'leaflet-polylinedecorator';
+import {renderToStaticMarkup} from "react-dom/server";
+import {BikeIcon, BusFront, FootprintsIcon, TramFront} from "lucide-react";
+import type {Route} from "../../models/Route.ts";
 
 interface TripLineItemProps {
     tripLine: TripLine;
@@ -36,7 +41,41 @@ function nearestLinePointIndex(lineArray: [number, number][], point: [number, nu
     return nearestIndex;
 }
 
+function getLineIcon(tripMode: TripMode, route: Route | null, tripLineNum: string, size: number = 36) {
+    const busLine = tripMode == TripMode.BUS;
+    const tramLine = tripMode == TripMode.TRAM;
+    // const walkLine = tripMode == TripMode.WALK;
+    const bikeLine = tripMode == TripMode.BIKE;
+
+    const iconMarkup = renderToStaticMarkup(
+        <div className={'line-badge'}>
+            {bikeLine && <BikeIcon className={'line-icon'}/>}
+            {/*{walkLine && <FootprintsIcon className={'line-icon'}/>}*/}
+            {busLine && <BusFront className={'line-icon'}/>}
+            {tramLine && <TramFront className={'line-icon'}/>}
+            {route && <span className={'line-number'}>{route.shortName}</span>}
+        </div>
+    );
+
+
+    const iconSize: [number, number] = bikeLine ? [size, size] : [2*size, size];
+    const iconAnchor: [number, number] = [size / 2, size / 2];
+    const popupAnchor: [number, number] = [0, -size / 2];
+
+    const className = `tripline-marker tripline-marker-${tripLineNum}`
+
+    return L.divIcon({
+        html: iconMarkup,
+        className: className,
+        iconSize: iconSize,
+        iconAnchor: iconAnchor,
+        popupAnchor: popupAnchor
+    });
+}
+
 function TripLineItem({tripLine, className}: TripLineItemProps) {
+    const map = useMap();
+
     const {data: vehiclePosition} = useQuery({
         queryKey: ["vehiclePosition", tripLine.id],
         queryFn: () => fetchPosition(tripLine.id),
@@ -45,7 +84,33 @@ function TripLineItem({tripLine, className}: TripLineItemProps) {
 
     const tripPolyline = polyline.decode(tripLine.geometryLineEncoded) as [number, number][];
 
-    if (!tripLine.trip || !tripLine.trip.stops) {
+    useEffect(() => {
+        if (!map || tripPolyline.length < 2 || tripLine.tripMode==TripMode.WALK) return;
+
+        const singleMarkerPattern = [
+            {
+                offset: '50%',
+                repeat: 0,
+                symbol: L.Symbol.marker({
+                    rotate: false,
+                    markerOptions: {
+                        icon: getLineIcon(tripLine.tripMode, tripLine.route ? tripLine.route : null, className),
+                        interactive: false
+                    }
+                })
+            }
+        ];
+
+        const decorator = L.polylineDecorator(tripPolyline, {
+            patterns: singleMarkerPattern
+        }).addTo(map);
+
+        return () => {
+            map.removeLayer(decorator);
+        };
+    }, [map, tripPolyline]);
+
+    if (!tripLine.trip) {
         return (
             <Fragment key={tripLine.id}>
                 <Polyline
@@ -106,7 +171,7 @@ function TripLineComponent() {
         if (tripLine.tripMode === TripMode.WALK) {
             return [tripLine, "walk"];
         } else {
-            return [tripLine, String((i++)%4)];
+            return [tripLine, String((i++) % 4)];
         }
     }) ?? [];
 

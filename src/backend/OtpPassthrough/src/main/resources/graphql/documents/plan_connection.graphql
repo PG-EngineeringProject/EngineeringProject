@@ -20,6 +20,11 @@ query PlanConnection(
                         name
                         lat
                         lon
+                        stop{
+                            gtfsId
+                            name
+                            code
+                        }
                         departure {
                             scheduledTime
                             estimated {
@@ -32,6 +37,11 @@ query PlanConnection(
                         name
                         lat
                         lon
+                        stop{
+                            gtfsId
+                            name
+                            code
+                        }
                         arrival {
                             scheduledTime
                             estimated {
@@ -42,7 +52,7 @@ query PlanConnection(
                     }
                     route {
                         gtfsId
-                        longName
+                        mode
                         shortName
                     }
                     legGeometry {
@@ -50,7 +60,9 @@ query PlanConnection(
                     }
                     trip{
                         gtfsId
-                        geometry
+                        tripGeometry{
+                            points
+                        }
                         stoptimes{
                             realtimeDeparture
                             scheduledDeparture
