@@ -1,13 +1,13 @@
 .user-panel {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    height: 100vh;
     background-color: #1f1f1f;
 }
 
 @media (max-width: 480px) {
     .user-panel {
-        min-height: 100dvh;
+        height: 100dvh;
         transition: 2s;
     }
 
@@ -46,6 +46,7 @@
 
 .user-panel-item:nth-child(3) {
     flex: 7;
+    min-height: 0;
 }
 
 .ellipse {
@@ -84,6 +85,4 @@
 .bus-tram-background {
     background: var(--bus-tram-color);
 }
-
-
 
