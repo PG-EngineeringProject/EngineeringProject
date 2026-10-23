@@ -5,7 +5,7 @@ import {extractHour, getEllipsis} from "../../../utils/ConnectionUtils.tsx";
 import '../ConnectionComponent.css';
 export interface ConnectionDetailsRouteItemProps {
     arrival : string;
-    leg : Leg;
+    leg : Leg | null;
 }
 
 function ConnectionDetailsStopItem({arrival, leg}: ConnectionDetailsRouteItemProps) {
@@ -15,11 +15,11 @@ function ConnectionDetailsStopItem({arrival, leg}: ConnectionDetailsRouteItemPro
     );
 
     function renderHours(){
+        if(!leg){
+            return <div className={"hour end"}>{extractHour(arrival)}</div>
+        }
         if(leg.from.name === "Origin"){
             return <strong className={"hour start"}>{extractHour(leg.from.departure!.scheduledTime)}</strong>;
-        }
-        if(leg.to.name === "Destination"){
-            return <strong className={"hour end"}>{extractHour(leg.to.arrival!.scheduledTime)}</strong>
         }
         return <>
             <div className={"hour transit-end"}>{extractHour(arrival)}</div>
@@ -28,18 +28,18 @@ function ConnectionDetailsStopItem({arrival, leg}: ConnectionDetailsRouteItemPro
     }
 
     function renderName(){
+        if(!leg){
+            return <strong>{connectionSearch[1]!.name}</strong>
+        }
         if(leg.from.name === 'Origin'){
             return <strong>{connectionSearch[0]!.name}</strong>
-        }
-        if(leg.to.name === "Destination"){
-            return <strong>{connectionSearch[1]!.name}</strong>
         }
         return <p>{leg.from.name}</p>
     }
 
     const type = () => {
-        if(leg.from.name === "Origin") return 'source';
-        if(leg.to.name === "Destination") return 'destination';
+        if(!leg) return 'destination';
+        if(leg!.from.name === "Origin") return 'source';
         return 'transit';
     }
     return (

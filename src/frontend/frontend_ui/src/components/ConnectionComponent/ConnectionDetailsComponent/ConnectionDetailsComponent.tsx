@@ -14,17 +14,25 @@ function ConnectionDetailsComponent({detailsStyling}: ConnectionDetailsComponent
     function renderDetails(){
         if(!node) return <></>;
         return node.legs.map((leg,index) => {
-           if(index === 0){ //Start element
+            console.log(leg);
+           if(index === 0){ //First element
                return <>
                    <ConnectionDetailsStopItem arrival={""} leg={leg}/>
                    <ConnectionDetailsRouteItem leg={leg}/>
                </>
            }
-           //Time of arrival
            const arrival = node.legs[index-1].to.arrival!.scheduledTime;
+           if(index === node.legs.length-1){ //Last Element
+               return <>
+                   <ConnectionDetailsStopItem arrival={arrival} leg={leg}/>
+                   <ConnectionDetailsRouteItem leg={leg}/>
+                   <ConnectionDetailsStopItem arrival={leg.to.arrival!.scheduledTime} leg={null} />
+               </>
+           }
+           //Time of arrival
            return <>
                <ConnectionDetailsStopItem arrival={arrival} leg={leg}/>
-               {leg.to.name === "Destination" ? <></> : <ConnectionDetailsRouteItem leg={leg}/>}
+               <ConnectionDetailsRouteItem leg={leg}/>
            </>
         });
     }
