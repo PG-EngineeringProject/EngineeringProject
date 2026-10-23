@@ -90,8 +90,8 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
     const [departureTime, setDepartureTime] = useState<string>();
     const [arrivalTime, setArrivalTime] = useState<string>();
     const [bikeStyling, setBikeStyling] = useState<CSSProperties>({border: "2px solid #fab14d"});
-    const [detailsStyling, setDetailsStyling] = useState<CSSProperties>({maxWidth:"0",overflow:"hidden", transition:"2s"});
-    const [listItemStyling, setListItemStyling] = useState<CSSProperties>({minHeight:"10em", transition:"2s"});
+    const [detailsStyling, setDetailsStyling] = useState<CSSProperties>({maxWidth:"0",display:"none", transition:"2s"});
+    const [listItemStyling, setListItemStyling] = useState<CSSProperties>({});
 
     const legs : Leg[] = useMemo(() => {
         let cutLegs: Leg[] = [...edge.node.legs];
@@ -160,11 +160,22 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
             }
         });
         activeTripStore.setActiveTrip(resultIndex);
+        changeStyling();
+    }
+
+    function handleOnMouseLeave(){
+        if(listItemStyling.minHeight === "20em"){
+            changeStyling();
+        }
+    }
+
+
+    function changeStyling(){
         setDetailsStyling((prev) => {
             if(prev.maxWidth === "100%"){
                 return {maxWidth:"0", display:"none"}
             }else{
-               return {maxWidth:"100%", display:"flex"};
+                return {maxWidth:"100%", display:"flex"};
             }
         });
         setListItemStyling(prev => {
@@ -175,6 +186,10 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
             }
         })
     }
+
+
+
+
 
     function getDepartureTime(){
         if(!noBicycle){
@@ -201,7 +216,9 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
     return (
         <div className={`connection-list-item ${activeTrip === resultIndex ? "connection-list-item-selected" : ""}`}
              onClick={handleClick}
-             style = {!noBicycle ? bikeStyling : listItemStyling}>
+             style = {!noBicycle ? bikeStyling : listItemStyling}
+             onMouseLeave={handleOnMouseLeave}
+        >
             <div className="connection-summary-container">
                 <div className="connection-stop-item">
                     <div className="connection-stop-name">{connectionSearch[0]!.name}</div>

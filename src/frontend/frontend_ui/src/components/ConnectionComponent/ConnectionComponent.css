@@ -34,7 +34,6 @@
     border-radius: 20px;
     margin: 4px;
     max-width: 95%;
-    min-height: 10em;
 }
 
 .connection-list-item:hover{
@@ -65,6 +64,7 @@
     padding-right: 4px;
     margin-left: auto;
 }
+
 .connection-departure p{
     font-size: 0.5em;
 }
