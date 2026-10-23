@@ -16,12 +16,12 @@ export const tripStopsStore = {
     addStop(stop: StopConnection) {
         const currentStops = tripStopsList;
         tripStopsList = [...currentStops, stop];
-        console.log(tripStopsList);
+        //console.log(tripStopsList);
         emitChange();
     },
     setStops(stops: StopConnection[]) {
         tripStopsList = stops;
-        console.log(tripStopsList);
+        //console.log(tripStopsList);
         emitChange();
     },
     clearStops() {

@@ -31,14 +31,14 @@ export async function fetchBikeStations() {
 }
 
 export async function fetchDepartures(selectedMarkerId: string | undefined | null): Promise<Departure[]> {
-    console.log(`Fetching departures http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`);
+    //console.log(`Fetching departures http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`);
     if (!selectedMarkerId) throw new Error("currStop is null");
     const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`, {
         params: {
             numberOfDepartures: 10
         }
     });
-    console.log(`Fetching departures for ${selectedMarkerId}`);
+    //console.log(`Fetching departures for ${selectedMarkerId}`);
     if (response.status === 204) return [];
     if (response.status !== 200) throw new Error(`Fetching departures for ${selectedMarkerId} failed`);
     // console.log("FETCH")
@@ -59,7 +59,7 @@ export async function fetchSchedule(
 }
 
 export async function fetchTrip(tripId: string | undefined): Promise<Trip> {
-    console.log(`Fetching trip http://localhost:8080/api/trips/${tripId}`);
+    //console.log(`Fetching trip http://localhost:8080/api/trips/${tripId}`);
     if (!tripId) throw new Error("tripId is null");
     const res = await fetch(`http://localhost:8080/api/trips/${tripId}`);
     if (!res.ok) throw new Error("Error fetching trip");
@@ -74,7 +74,7 @@ export async function fetchRouteDetails(routeName?: string): Promise<Route> {
 }
 
 export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace) : Promise<PlanConnectionPayload | null>{
-    console.log(`Fetching connection http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`)
+    //console.log(`Fetching connection http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`)
     const response = await axios.get<PlanConnectionPayload>(
         `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`,
     )

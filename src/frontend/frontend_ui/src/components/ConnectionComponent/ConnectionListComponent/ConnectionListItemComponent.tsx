@@ -1,72 +1,19 @@
 import '../ConnectionComponent.css';
-import {BikeIcon, BusFront, ChevronsRightIcon, EllipsisIcon, FootprintsIcon, MoveDown, TramFront} from "lucide-react";
+import {ChevronsRightIcon, EllipsisIcon} from "lucide-react";
 import {type CSSProperties, useMemo, useState, useSyncExternalStore} from "react";
-import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../../models/connection/Leg.ts";
+import ConnectionDetailsComponent from "../ConnectionDetailsComponent/ConnectionDetailsComponent.tsx";
+import {compareTabs, extractHour, getIcon, getTimeDiff, includeDelay} from "../../../utils/ConnectionUtils.tsx";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {delayStore} from "../../../stores/DelayStore.ts";
-import {useViewContext} from "../../../contexts/ViewContext.ts";
-import {Views} from "../../../utils/Views.ts";
 import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
+import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
     resultIndex: number
-}
-
-function extractHour(dateTime : string){
-    const date = new Date(dateTime);
-    const hours = date.getHours();
-    const minutes = date.getMinutes();
-    return (hours < 10 ? '0' + hours : hours) + ":" + (minutes < 10 ? '0' + minutes : minutes);
-}
-
-//In minutes
-function getTimeDiff(startTime : string, destinationTime : string){
-    const sH= new Date(startTime).getHours();
-    const dH= new Date(destinationTime).getHours();
-    const sM= new Date(startTime).getMinutes();
-    const dM=new Date(destinationTime).getMinutes();
-
-    if(sH > dH){ //np. 23:05 -> 00:58
-        return (60*((23-sH)+dH) + (60-sM) + dM);
-    }
-    if(sM > dM){ //np. 10:58 -> 12:01
-        return (60*(dH-sH-1) + (60-sM) + dM);
-    }
-    return 60*(dH-sH) + (dM-sM); //np. 21:04 -> 22:23
-}
-
-function getIcon(mode:string){
-    switch(mode){
-        case 'WALK':
-            return <FootprintsIcon color="yellow"/>
-        case 'BUS':
-            return <BusFront color={"blue"}/>
-        case 'TRAM':
-            return <TramFront color={"red"}/>
-        case 'BICYCLE':
-            return <BikeIcon color="#fab14d"/>
-        default:
-            return <EllipsisIcon/>
-    }
-}
-function compareTabs(tab1 : string[], tab2 : string[]){
-    if(tab1.length != tab2.length) return false;
-    for(let i = 0; i < tab1.length; i++){
-        if(tab1[i] !== tab2[i]) return false;
-    }
-    return true;
-}
-function includeDelay(departureTime : number, delay : number){
-    //console.log("Departure: " + departureTime + " and Delay: " + delay);
-    const fullMinutes = parseInt((delay/60).toFixed());
-    const rounding = delay % 60;
-    const result =  rounding > 30 ? (departureTime+fullMinutes+1) : (departureTime+fullMinutes);
-    //console.log("Departure: " + result);
-    return result;
 }
 
 function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProps) {
@@ -80,13 +27,14 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
         activeTripStore.subscribe,
         activeTripStore.getSnapshot
     )
-    console.log("List item");
-    console.log(JSON.parse(JSON.stringify(edge.node.legs)));
-    console.log()
+    // console.log("List item");
+    // console.log(JSON.parse(JSON.stringify(edge.node.legs)));
+    // console.log()
     const delays = useSyncExternalStore(
         delayStore.subscribe,
         delayStore.getSnapshot
     );
+
     const [departureTime, setDepartureTime] = useState<string>();
     const [arrivalTime, setArrivalTime] = useState<string>();
     const [bikeStyling, setBikeStyling] = useState<CSSProperties>({border: "2px solid #fab14d"});
@@ -160,6 +108,7 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
             }
         });
         activeTripStore.setActiveTrip(resultIndex);
+        activeNodeStore.setActiveNode(edge.node);
         changeStyling();
     }
 
@@ -168,7 +117,6 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
             changeStyling();
         }
     }
-
 
     function changeStyling(){
         setDetailsStyling((prev) => {
@@ -186,10 +134,6 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
             }
         })
     }
-
-
-
-
 
     function getDepartureTime(){
         if(!noBicycle){
@@ -242,76 +186,77 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
                 <div className="connection-stop-item">
                     <div className="connection-stop-name">{connectionSearch[1]!.name}</div>
                 </div>
-                <div
-                    style={detailsStyling}
-                    className="connection-details-container">
-                    <div className="connection-details-item">
-                        <div className="hours-details">
-                            <strong className={"hour start"}>12:45</strong>
-                        </div>
-                        <div id={"source-ellipse-icon"} className={"ellipse"}></div>
-                        <div className="stop-details">
-                            <strong>Abrahama 02</strong>
-                        </div>
-                    </div>
-                    <div className="connection-details-item route">
-                        <div className="transit-details">
-                            <p>3 min</p>
-                            <MoveDown/>
-                        </div>
-                        <div className="route-details">
-                            <strong>181</strong>
-                            <BusFront color={"blue"}/>
-                        </div>
-                    </div>
-                    <div className="connection-details-item">
-                        <div className="hours-details">
-                            <div className={"hour transit-end"}>12:48</div>
-                            <div className={"hour transit-start"}>13:00</div>
-                        </div>
-                        <div id={"transit-ellipse-icon"} className={"ellipse transit"}></div>
-                        <div className="stop-details">
-                            <p>Agrarna 02</p>
-                        </div>
-                    </div>
-                    <div className="connection-details-item route">
-                        <div className="transit-details">
-                            <p>2 min</p>
-                            <MoveDown/>
-                        </div>
-                        <div className="route-details">
-                            <FootprintsIcon color={"yellow"}/>
-                        </div>
-                    </div>
-                    <div className="connection-details-item">
-                        <div className="hours-details">
-                            <div className={"hour transit-end"}>12:48</div>
-                            <div className={"hour transit-start"}>13:00</div>
-                        </div>
-                        <div id={"transit-ellipse-icon"} className={"ellipse transit"}></div>
-                        <div className="stop-details">
-                            <p>Agrarna 01</p>
-                        </div>
-                    </div>
-                    <div className="connection-details-item route">
-                        <div className="transit-details">
-                            <p>20 min</p>
-                            <MoveDown/>
-                        </div>
-                            <div className="route-details">
-                            <strong>6</strong>
-                            <TramFront color={"red"}/>
-                        </div>
-                    </div>
-                    <div className="connection-details-item">
-                        <div className="hours-details">
-                            <strong className={"hour end"}>13:20</strong>
-                        </div>
-                        <div id={"destination-ellipse-icon"} className={"ellipse"}/>
-                        <strong>Kolobrzeska 02</strong>
-                    </div>
+                <ConnectionDetailsComponent detailsStyling={detailsStyling}/>
+                {/*<div*/}
+                {/*    style={detailsStyling}*/}
+                {/*    className="connection-details-container">*/}
+                {/*    <div className="connection-details-item">*/}
+                {/*        <div className="hours-details">*/}
+                {/*            <strong className={"hour start"}>12:45</strong>*/}
+                {/*        </div>*/}
+                {/*        <div id={"source-ellipse-icon"} className={"ellipse"}></div>*/}
+                {/*        <div className="stop-details">*/}
+                {/*            <strong>Abrahama 02</strong>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="connection-details-item route">*/}
+                {/*        <div className="transit-details">*/}
+                {/*            <p>3 min</p>*/}
+                {/*            <MoveDown/>*/}
+                {/*        </div>*/}
+                {/*        <div className="route-details">*/}
+                {/*            <strong>181</strong>*/}
+                {/*            <BusFront color={"blue"}/>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="connection-details-item">*/}
+                {/*        <div className="hours-details">*/}
+                {/*            <div className={"hour transit-end"}>12:48</div>*/}
+                {/*            <div className={"hour transit-start"}>13:00</div>*/}
+                {/*        </div>*/}
+                {/*        <div id={"transit-ellipse-icon"} className={"ellipse transit"}></div>*/}
+                {/*        <div className="stop-details">*/}
+                {/*            <p>Agrarna 02</p>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="connection-details-item route">*/}
+                {/*        <div className="transit-details">*/}
+                {/*            <p>2 min</p>*/}
+                {/*            <MoveDown/>*/}
+                {/*        </div>*/}
+                {/*        <div className="route-details">*/}
+                {/*            <FootprintsIcon color={"yellow"}/>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="connection-details-item">*/}
+                {/*        <div className="hours-details">*/}
+                {/*            <div className={"hour transit-end"}>12:48</div>*/}
+                {/*            <div className={"hour transit-start"}>13:00</div>*/}
+                {/*        </div>*/}
+                {/*        <div id={"transit-ellipse-icon"} className={"ellipse transit"}></div>*/}
+                {/*        <div className="stop-details">*/}
+                {/*            <p>Agrarna 01</p>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="connection-details-item route">*/}
+                {/*        <div className="transit-details">*/}
+                {/*            <p>20 min</p>*/}
+                {/*            <MoveDown/>*/}
+                {/*        </div>*/}
+                {/*            <div className="route-details">*/}
+                {/*            <strong>6</strong>*/}
+                {/*            <TramFront color={"red"}/>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="connection-details-item">*/}
+                {/*        <div className="hours-details">*/}
+                {/*            <strong className={"hour end"}>13:20</strong>*/}
+                {/*        </div>*/}
+                {/*        <div id={"destination-ellipse-icon"} className={"ellipse"}/>*/}
+                {/*        <strong>Kolobrzeska 02</strong>*/}
+                {/*    </div>*/}
 
-                </div>
+                {/*</div>*/}
             </div>
         </div>
     );
