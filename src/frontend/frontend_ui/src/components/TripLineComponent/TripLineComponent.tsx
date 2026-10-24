@@ -4,7 +4,7 @@ import VehiclePositionComponent from "./VehiclePositionComponent/VehiclePosition
 import {Fragment, useEffect, useSyncExternalStore} from "react";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import type {TripLine} from "../../models/line/TripLine.ts";
-import {toTripMode, TripMode} from "../../models/line/TripMode.ts";
+import {TripMode} from "../../models/line/TripMode.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {useQuery} from "@tanstack/react-query";
 import {fetchPosition} from "../../utils/Fetch.ts";
@@ -12,7 +12,7 @@ import polyline from '@mapbox/polyline';
 import L from 'leaflet';
 import 'leaflet-polylinedecorator';
 import {renderToStaticMarkup} from "react-dom/server";
-import {BikeIcon, BusFront, FootprintsIcon, TramFront} from "lucide-react";
+import {BikeIcon, BusFront, TramFront} from "lucide-react";
 import type {Route} from "../../models/Route.ts";
 
 interface TripLineItemProps {
@@ -44,13 +44,11 @@ function nearestLinePointIndex(lineArray: [number, number][], point: [number, nu
 function getLineIcon(tripMode: TripMode, route: Route | null, tripLineNum: string, size: number = 36) {
     const busLine = tripMode == TripMode.BUS;
     const tramLine = tripMode == TripMode.TRAM;
-    // const walkLine = tripMode == TripMode.WALK;
     const bikeLine = tripMode == TripMode.BIKE;
 
     const iconMarkup = renderToStaticMarkup(
         <div className={'line-badge'}>
             {bikeLine && <BikeIcon className={'line-icon'}/>}
-            {/*{walkLine && <FootprintsIcon className={'line-icon'}/>}*/}
             {busLine && <BusFront className={'line-icon'}/>}
             {tramLine && <TramFront className={'line-icon'}/>}
             {route && <span className={'line-number'}>{route.shortName}</span>}

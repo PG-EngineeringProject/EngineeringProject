@@ -9,6 +9,7 @@ import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import {fetchDepartures, fetchSchedule, fetchTrip} from "../../utils/Fetch.ts";
 import {tripToTripLine} from "../../models/line/TripLine.ts";
 import type {Trip} from "../../models/Trip.ts";
+import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 
 
 function formatDateParam(date: Date): string {
@@ -79,6 +80,7 @@ function RoutesListPanelComponent() {
             console.log(tripData);
             const trip = tripData as Trip;
             tripLinesStore.setSingleTrip(tripToTripLine(trip));
+            activeTripStore.setActiveTrip(0);
         }
     }, [tripData, tripId]);
 
