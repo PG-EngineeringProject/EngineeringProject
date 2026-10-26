@@ -160,7 +160,6 @@ function TripLineComponent() {
     )
 
     if (activeTrip == null || !tripLinesMap.get(activeTrip)) {
-        console.log("tripLinesMap.size ", tripLinesMap.size);
         return null;
     }
 

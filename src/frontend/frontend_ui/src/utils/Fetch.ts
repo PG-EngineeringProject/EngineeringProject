@@ -32,7 +32,7 @@ export async function fetchBikeStations() {
 
 export async function fetchDepartures(selectedMarkerId: string | undefined | null): Promise<Departure[]> {
     console.log(`Fetching departures http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`);
-    if (!selectedMarkerId) throw new Error("currStop is null");
+    if (selectedMarkerId == null) throw new Error("currStop is null");
     const response = await axios.get<Departure[]>(`http://localhost:8080/api/stops/${selectedMarkerId}/upcoming-departures`, {
         params: {
             numberOfDepartures: 10

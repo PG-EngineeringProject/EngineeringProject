@@ -16,16 +16,21 @@ function SelectedMarkerComponent() {
         searchedTripStore.subscribe,
         searchedTripStore.getSnapshot,
     );
+
     return (
         <>
             {selectedMarker && isStop(selectedMarker) &&
                 <StopComponent markerPlace={selectedMarker as Stop} forceVisibility={true}/>}
             {selectedMarker && isBikeStation(selectedMarker) &&
                 <BikeStationComponent markerPlace={selectedMarker as BikeStation} forceVisibility={true}/>}
+
+
             {searchedTrip[0] && isStop(searchedTrip[0]) &&
                 <StopComponent markerPlace={searchedTrip[0] as Stop} forceVisibility={true}/>}
             {searchedTrip[0] && isBikeStation(searchedTrip[0]) &&
                 <BikeStationComponent markerPlace={searchedTrip[0] as BikeStation} forceVisibility={true}/>}
+
+
             {searchedTrip[1] && isStop(searchedTrip[1]) &&
                 <StopComponent markerPlace={searchedTrip[1] as Stop} forceVisibility={true}/>}
             {searchedTrip[1] && isBikeStation(searchedTrip[1]) &&

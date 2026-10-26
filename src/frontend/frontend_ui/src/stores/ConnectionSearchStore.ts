@@ -15,6 +15,10 @@ export const connectionSearchStore={
     setSearch(s:[MarkerPlace|null, MarkerPlace|null] ){
         search = s;
         emitChange();
+    },
+    clearSearch(){
+        search = [null, null];
+        emitChange();
     }
 }
 

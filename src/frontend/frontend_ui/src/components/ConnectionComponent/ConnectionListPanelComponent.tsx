@@ -47,11 +47,11 @@ function ConnectionListPanelComponent() {
     useEffect(() => {
         if(connectionData !== undefined){
             let filtered = connectionData!.planConnection;
-            filtered!.edges = filtered!.edges
-                .sort((a,b) => compareDepartures(a,b))
-                .filter((node) => {
-                    return node.node.legs.find((leg) => ['TRAM', 'BUS', 'BICYCLE'].includes(leg.mode))
-                })
+            // filtered!.edges = filtered!.edges
+            //     .sort((a,b) => compareDepartures(a,b))
+            //     .filter((node) => {
+            //         return node.node.legs.find((leg) => ['TRAM', 'BUS', 'BICYCLE'].includes(leg.mode))
+            //     })
             connectionStore.setPlanConnection(filtered);
             delayStore.setDelays([...connectionData!.delays])
         }

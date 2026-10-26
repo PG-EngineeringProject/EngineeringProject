@@ -13,6 +13,8 @@ import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
+import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
+import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 
 export interface StopComponentProps {
     markerPlace: Stop;
@@ -28,18 +30,20 @@ export const StopComponent = memo(function StopComponent({
         () => selectedMarkerStore.getSnapshot() != null && selectedMarkerStore.getSnapshot()?.id === markerPlace.id
     );
 
-    const searchedTrip = useSyncExternalStore(
+    const isSearchedTripSource = useSyncExternalStore(
         searchedTripStore.subscribe,
-        searchedTripStore.getSnapshot,
+        () => searchedTripStore.getSnapshot() && searchedTripStore.getSnapshot()[0] != null && searchedTripStore.getSnapshot()[0]?.id === markerPlace.id
+    );
+
+    const isSearchedTripDestination = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        () => searchedTripStore.getSnapshot() && searchedTripStore.getSnapshot()[1] != null && searchedTripStore.getSnapshot()[1]?.id === markerPlace.id
     );
 
     const inTripStops = useSyncExternalStore(
         tripStopsStore.subscribe,
         () => tripStopsStore.getSnapshot() && tripStopsStore.getSnapshot().find((stop) => markerPlace.id == stop.gtfsId) != undefined
     )
-
-    const isSearchedTripSource = searchedTrip[0]?.id === markerPlace.id;
-    const isSearchedTripDestination = searchedTrip[1]?.id === markerPlace.id;
 
     const markerRef = useRef<L.Marker>(null);
 
@@ -57,8 +61,8 @@ export const StopComponent = memo(function StopComponent({
         });
     }, [markerPlace.routes]);
 
-    function getMarkerClassName(focus: boolean, isSearchedTripSource: boolean, isSearchedTripDestination: boolean, busStop: boolean, tramStop: boolean) {
-        if (!focus && !isSearchedTripSource && !isSearchedTripDestination) {
+    function getMarkerClassName(focus: boolean, busStop: boolean, tramStop: boolean) {
+        if (!focus) {
             return 'custom-leaflet-icon';
         }
 
@@ -108,8 +112,6 @@ export const StopComponent = memo(function StopComponent({
 
         const className = getMarkerClassName(
             focus,
-            isSearchedTripSource,
-            isSearchedTripDestination,
             busStop,
             tramStop);
 
@@ -141,6 +143,9 @@ export const StopComponent = memo(function StopComponent({
             },
             click: () => {
                 tripLinesStore.clearTrips();
+                activeTripStore.clearActiveTrip();
+                searchedTripStore.clearTrip();
+                tripStopsStore.clearStops();
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);
                 }
@@ -149,7 +154,7 @@ export const StopComponent = memo(function StopComponent({
         []
     );
 
-    //console.log(`Rendering marker ID=${markerPlace.id}`);
+    // console.log(`Rendering marker ID=${markerPlace.id}`);
 
     if (isSelected && !forceVisibility) {
         return null;

@@ -48,7 +48,7 @@ function RoutesListPanelComponent() {
         isError: departuresIsError,
         error: departuresError,
     } = useQuery({
-        queryKey: ["departures", selectedMarker?.id],
+        queryKey: ["departures", selectedMarker],
         queryFn: () => fetchDepartures(selectedMarker?.id),
         refetchInterval: 20000,
         enabled: active

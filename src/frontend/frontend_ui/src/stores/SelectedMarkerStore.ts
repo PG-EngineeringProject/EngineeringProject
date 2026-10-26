@@ -14,7 +14,7 @@ export const selectedMarkerStore = {
         }
     },
     setSelectedMarker(marker: MarkerPlace | null) {
-        //console.log(`Setting selectedMarker in store on: ${marker?.id}`);
+        console.log(`Setting selectedMarker in store on: ${marker?.id}`);
         selectedMarker = marker;
         emitChange();
     }

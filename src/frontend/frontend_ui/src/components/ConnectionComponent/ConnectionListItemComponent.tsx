@@ -77,9 +77,8 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
         activeTripStore.subscribe,
         activeTripStore.getSnapshot
     )
-    console.log("List item");
-    console.log(JSON.parse(JSON.stringify(edge.node.legs)));
-    console.log()
+    // console.log("List item");
+    // console.log(JSON.parse(JSON.stringify(edge.node.legs)));
     const delays = useSyncExternalStore(
         delayStore.subscribe,
         delayStore.getSnapshot
@@ -181,8 +180,8 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
             depColor = "red" //delay
         }
         const delayedDep = includeDelay(departuresIn, departureDelay);
-        console.log("Planowy: "+ departuresIn)
-        console.log("Opóźniony: " +delayedDep)
+        // console.log("Planowy: "+ departuresIn)
+        // console.log("Opóźniony: " +delayedDep)
         if(departureDelay === 0){
             return <strong>{delayedDep + " min"}</strong>
         }
