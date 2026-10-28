@@ -13,16 +13,6 @@ import ConnectionDetailsComponent from "./ConnectionDetailsComponent/ConnectionD
 
 function ConnectionComponent(){
     const [view, setView] = useViewContext();
-
-    function renderConnectionView(){
-        switch(view){
-            case Views.CONNECTION_DETAILS:
-                return <ConnectionDetailsComponent />
-            default:
-                return <ConnectionListPanelComponent />
-        }
-    }
-
     return (
         <>
             <div className="connection-container">
@@ -39,7 +29,7 @@ function ConnectionComponent(){
                     </ArrowLeft>
                 </div>
                 <div className="connection-container-item">
-                    {renderConnectionView()}
+                    <ConnectionListPanelComponent />
                 </div>
             </div>
         </>

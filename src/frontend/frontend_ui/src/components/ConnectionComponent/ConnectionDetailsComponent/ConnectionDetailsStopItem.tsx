@@ -18,7 +18,7 @@ function ConnectionDetailsStopItem({arrival, leg}: ConnectionDetailsRouteItemPro
         if(!leg){
             return <div className={"hour end"}>{extractHour(arrival)}</div>
         }
-        if(leg.from.name === "Origin"){
+        if(leg.from.name === "Origin" || leg.from.name === connectionSearch[0]!.name){ //Edge Case
             return <strong className={"hour start"}>{extractHour(leg.from.departure!.scheduledTime)}</strong>;
         }
         return <>
@@ -31,7 +31,7 @@ function ConnectionDetailsStopItem({arrival, leg}: ConnectionDetailsRouteItemPro
         if(!leg){
             return <strong>{connectionSearch[1]!.name}</strong>
         }
-        if(leg.from.name === 'Origin'){
+        if(leg.from.name === 'Origin' || leg.from.name === connectionSearch[0]!.name){
             return <strong>{connectionSearch[0]!.name}</strong>
         }
         return <p>{leg.from.name}</p>
@@ -39,7 +39,7 @@ function ConnectionDetailsStopItem({arrival, leg}: ConnectionDetailsRouteItemPro
 
     const type = () => {
         if(!leg) return 'destination';
-        if(leg!.from.name === "Origin") return 'source';
+        if(leg.from.name === "Origin" || leg.from.name === connectionSearch[0]!.name) return 'source';
         return 'transit';
     }
     return (

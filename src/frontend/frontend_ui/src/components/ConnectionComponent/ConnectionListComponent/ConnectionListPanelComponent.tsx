@@ -2,32 +2,18 @@ import '../ConnectionComponent.css';
 
 import ConnectionListItemComponent from "./ConnectionListItemComponent.tsx";
 import {useEffect, useSyncExternalStore} from "react";
-import {connectionStore} from "../../../stores/ConnectionStore.ts";
 import {fetchConnection} from "../../../utils/Fetch.ts";
 import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
 import {delayStore} from "../../../stores/DelayStore.ts";
-import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
-
-
-function compareDepartures(a: PlanEdge, b: PlanEdge) {
-    const aDep = new Date(a.node.start).getTime();
-    const bDep = new Date(b.node.start).getTime();
-    if(aDep === bDep){
-        return 0;
-    }else if(aDep < bDep){
-        return -1;
-    }else{
-        return 1;
-    }
-}
+import {connectionMiddleware} from "../../../utils/ConnectionUtils.tsx";
+import {edgesStore} from "../../../stores/EdgesStore.ts";
 
 function ConnectionListPanelComponent() {
-    const connection = useSyncExternalStore(
-        connectionStore.subscribe,
-        connectionStore.getSnapshot
-    )
-
+    const edges = useSyncExternalStore(
+        edgesStore.subscribe,
+        edgesStore.getSnapshot
+    );
     const connectionSearch = useSyncExternalStore(
         connectionSearchStore.subscribe,
         connectionSearchStore.getSnapshot
@@ -46,25 +32,25 @@ function ConnectionListPanelComponent() {
 
     useEffect(() => {
         if(connectionData !== undefined){
-            let filtered = connectionData!.planConnection;
-            filtered!.edges = filtered!.edges
-                .sort((a,b) => compareDepartures(a,b))
-                .filter((node) => {
-                    return node.node.legs.find((leg) => ['TRAM', 'BUS', 'BICYCLE'].includes(leg.mode))
-                })
-            connectionStore.setPlanConnection(filtered);
-            delayStore.setDelays([...connectionData!.delays])
+            const [edges, delays] = connectionMiddleware(connectionData!, connectionSearch);
+            edgesStore.setEdges(edges);
+            delayStore.setDelays([...delays])
+            console.log("Delays: ")
+            console.log(delays)
+            console.log("Edges: ")
+            console.log(edges)
         }
-    }, [connectionData]);
+    }, [connectionData, connectionSearch]);
 
     if(connectionIsLoading) return <p>Loading connections...</p>
-    if(connectionIsError) return <p>connectionError</p>
-    if(connection === null) return <p>Brak dostępnych przejazdów</p>
+    if(connectionIsError) return <p>{`Error fetching connections: ${connectionError}`}</p>
+    if(edges.length === 0) return <p>Brak dostępnych przejazdów</p>
 
     return (
         <div className="connection-list-container">
-            {connection.edges.map((edge, index) => {
-                return <ConnectionListItemComponent edge={edge} resultIndex={index}/>
+            {edges.map((edge, index) => {
+                edge.index = index;
+                return <ConnectionListItemComponent edge={edge}/>
             })}
         </div>
     );

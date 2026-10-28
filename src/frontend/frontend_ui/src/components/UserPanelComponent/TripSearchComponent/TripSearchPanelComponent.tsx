@@ -13,6 +13,8 @@ import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 import type {Leg} from "../../../models/connection/Leg.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 import {legToTripLine} from "../../../models/line/TripLine.ts";
+import {filterStore} from "../MarkersListPanelComponent/FilterPanelComponent/FilterStore.ts";
+import {MarkerFilter} from "../../../utils/MarkerFilter.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -121,7 +123,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
             tripLinesStore.clearTrips();
             fetchConnection(searchedTrip[0], searchedTrip[1])
                 .then((result) => {
-                    connectionStore.setPlanConnection(result.planConnection);
+                    //connectionStore.setPlanConnection(result.planConnection);
                     result?.planConnection.edges.forEach((edge: PlanEdge, index: number) => {
                         if (edge.node.legs) {
                             edge.node.legs.forEach((leg: Leg) => {
@@ -168,8 +170,10 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                             placeholder="Przystanek startowy..."
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => {
-                                setActiveElement(MarkerAction.START)
-                                setInputText(startInput)
+                                setActiveElement(MarkerAction.START);
+                                setInputText(startInput);
+                                setView(Views.MARKERS);
+                                filterStore.setFilter(MarkerFilter.ALL)
                             }
                             }
                         />
@@ -192,8 +196,10 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                             placeholder="Przystanek końcowy..."
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => {
-                                setActiveElement(MarkerAction.DESTINATION)
+                                setActiveElement(MarkerAction.DESTINATION);
                                 setInputText(destinationInput);
+                                setView(Views.MARKERS);
+                                filterStore.setFilter(MarkerFilter.ALL);
                             }}
                         />
                     </div>
