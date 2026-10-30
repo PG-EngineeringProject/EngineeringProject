@@ -1,10 +1,11 @@
 import {BikeIcon, BusFront, EllipsisIcon, FootprintsIcon, TramFront} from "lucide-react";
 import '../components/ConnectionComponent/ConnectionComponent.css';
-
+import moment from 'moment';
 import type {PlanConnectionPayload} from "../models/connection/PlanConnectionPayload.ts";
 import type {MarkerPlace} from "../models/MarkerPlace.ts";
 import type {PlanEdge} from "../models/connection/PlanEdge.ts";
 import type {TripDelay} from "../models/connection/TripDelay.ts";
+import type {Leg} from "../models/connection/Leg.ts";
 export function getIcon(mode:string){
     switch(mode){
         case 'WALK':
@@ -30,7 +31,6 @@ export function getEllipsis(type:string){
             return <div style={{height:"10%"}} id={"transit-ellipse-icon"} className={"ellipse"}></div>
     }
 }
-//Function checks if
 export function compareTabs(tab1 : string[], tab2 : string[]){
     if(tab1.length != tab2.length) return false;
     for(let i = 0; i < tab1.length; i++){
@@ -55,68 +55,35 @@ export function includeDelay(departureTime : number, delay : number){
     return result;
 }
 
-export function extractHour(dateTime : string){
-    const date = new Date(dateTime);
-    const hours = date.getHours();
-    const minutes = date.getMinutes();
+//Returns time from date in display-ready format
+export function extractHour(dateTime : string) : string{
+    const date = moment(dateTime);
+    const hours = date.hours()
+    const seconds = date.seconds();
+    const minutes = date.minutes() + (seconds>30 ? 1 : 0);
     return (hours < 10 ? '0' + hours : hours) + ":" + (minutes < 10 ? '0' + minutes : minutes);
 }
 
-export function compareDepartures(a: PlanEdge, b: PlanEdge) {
-    const aDep = new Date(a.node.start).getTime();
-    const bDep = new Date(b.node.start).getTime();
-    if(aDep === bDep){
-        return 0;
-    }else if(aDep < bDep){
-        return -1;
-    }else{
-        return 1;
+//Returns time difference between two moments
+export function getTimeDiff(timeA: string|undefined, timeB: string|undefined): number{
+    if(!timeA || !timeB){
+        return 0; //TODO Proper error handling
     }
+    const dateA = moment(timeA)
+    const dateB = moment(timeB)
+    const duration = moment.duration(dateB.diff(dateA));
+    return Number.parseInt(duration.asMinutes().toFixed());
 }
 
-//Returns how much time passes between startTime and destinationTime (in minutes)
-export function getTimeDiff(startTime : string|undefined, destinationTime : string|undefined){
-    if(!startTime || !destinationTime) return 0;
-    const sH= new Date(startTime).getHours();
-    const dH= new Date(destinationTime).getHours();
-    const sM= new Date(startTime).getMinutes();
-    const dM= new Date(destinationTime).getMinutes();
-    const sS = new Date(startTime).getSeconds();
-    const dS = new Date(destinationTime).getSeconds();
-    let seconds : number = (60-sS) + dS;
-    seconds = seconds > 30 ? 1 : 0;
-    if(sH > dH){ //np. 23:05:45 -> 00:58:12 | 15s + 54min + 58 min 12s = 112min + 27s -> 112 min
-        return (60*((23-sH)+dH) + (60-sM-1) + dM) + seconds;
-    }
-    if(sM > dM){ //np. 10:58:22 -> 12:01:09 |38s 1 min 61 min 9s = 62min 47s = 63min
-        seconds = (60-sS) + dS;
-        seconds = seconds > 30 ? 1 : 0;
-        return (60*(dH-sH-1) + (60-sM-1) + dM) + seconds;
-    }
-    return 60*(dH-sH) + (dM-sM-1) + seconds; //np. 21:04:05 -> 22:23:24 | 55s 55 min 23min 24s = 78min 79s = 79min
+//Returns moment 'minutes' later from 'date'
+function addMinutes(date : string, minutes : number){
+    const dateObject = moment(date);
+    dateObject.minutes(dateObject.minutes() + minutes);
+    const res = dateObject.toISOString();
+    return res;
 }
 
 
-//Function that works as a guard pipeline for every connection data anomaly (redundant legs)
-//Function should return [nodeLegs(cleared and
-// filtered)]
-// Steps to cover:
-// (ListPanelComponent)
-// 1 Filtering nodes, leaving only those with tram,bus or bicycle leg (so the walk path is eliminated)
-// 2 Save the delays for further calculations
-// (ListItemComponent)
-// 3 Check if the first leg is within the same stops (Dworzec Główny 01 - Dworzec Główny 02), if so remove it.
-// There must be logic provided as follows -> If the first leg is walking from similar stops, then it must be checked
-// if the following leg's departure is not delayed
-//
-//
-// 4 Set an hour of connectionStart (legs[0].from.departure.scheduleTime) !!![MUST BE DONE ON A DEEPER LEVEL]!!!
-// 5 Check if the last leg is within area of the same Stop (np. Dworzec Główny). Last leg will probably
-//have 'Destination' as a to.name property, so name of the connection end must be provided. If the last leg is
-//in the range of couple minutes walk
-// (DetailsComponent)
-// 6! Check if the one before last leg's to.name=='Destination'. If so remove the last redundant leg and set
-// the connectionEnd time for new last leg's to.arrival.ScheduleTime
 export function connectionMiddleware(planConnection : PlanConnectionPayload, searchedTrip : [MarkerPlace|null, MarkerPlace|null]) : [PlanEdge[], TripDelay[]]{
     //1
     const nonWalkingEdges = planConnection.planConnection.edges
@@ -153,24 +120,60 @@ export function edgeMiddleware(edge: PlanEdge, delays : TripDelay[]): [string,st
         if(index>0){ //TODO Solving #1
             const a = edge.node.legs[index-1].to.arrival!.scheduledTime;
             const d = leg.from.departure!.scheduledTime;
-            const timeDiff = getTimeDiff(a, d);
+            const anomalyTimeDiff = getTimeDiff(a, d);
             const transitionTime = getTimeDiff(leg.from.departure!.scheduledTime, leg.to.arrival!.scheduledTime);
-            if(timeDiff < 0){ //There is an anomaly, departure should be after arrival. If the leg.mode === WALK it is not a problem, otherwise remove the node?
+            if(anomalyTimeDiff < 0){ //There is an anomaly, departure should be after arrival. If the leg.mode === WALK it is not a problem, otherwise remove the node?
                 if(leg.mode != 'WALK') return null;
                 leg.from.departure!.scheduledTime = a;
-                const destDateObj = new Date(leg.to.arrival!.scheduledTime)
-                destDateObj.setMinutes(destDateObj.getMinutes() + transitionTime); //TODO #2 Check what if there is an hour transition
-                leg.to.arrival!.scheduledTime = destDateObj.toISOString();
+                leg.to.arrival!.scheduledTime = addMinutes(leg.to.arrival!.scheduledTime, Math.abs(anomalyTimeDiff));
+                console.log("Helo")
             }
-
         }
         //Add delay to leg if there is one
         const scheduled = leg.from.departure!.scheduledTime
         const estimated = leg.from.departure!.estimated ? leg.from.departure!.estimated!.time : undefined;
         leg.from.delay = getTimeDiff(scheduled, estimated);
+        //We assume that the bus will not leave the stop before scheduled departure
         return leg;
     }).filter(leg => leg!==null);
+
+    //TODO Recompute departure,arrival times with delays considered
+    //handleDelays(filteredLegs, delays);
+
     edge.node.legs = filteredLegs;
     const tripEndHour: string = edge.node.legs[edge.node.legs.length-1].to.arrival!.scheduledTime;
     return [tripStartHour, tripEndHour, edge];
+}
+function handleDelays(legs : Leg[], delays: TripDelay[]): Leg[]{
+
+    let currDelay : number = 0;
+    let lastArrival : string = legs[0].from.departure!.scheduledTime;
+    let index : number = 0;
+    for(let l of legs){
+        if (index == 0 && l.mode !== 'WALK'){
+           continue;
+        }
+        let transitionStart = l.from.departure!.scheduledTime;
+        let transitionEnd = l.to.arrival!.scheduledTime;
+
+        if (getTimeDiff(lastArrival, transitionStart) < 0){ //lastArrival is before currDeparture
+            if(l.mode !== 'WALK') return null;
+            l.from.departure!.scheduledTime = addMinutes(l.from.departure!.scheduledTime, currDelay);
+            l.to.arrival!.scheduledTime = addMinutes(l.to.arrival!.scheduledTime, currDelay);
+        }
+        let tmpDelay : TripDelay|null = null;
+        if(['BUS','TRAM'].includes(l.mode)){
+            tmpDelay = delays.find(del => {
+                return del.tripId === l.trip.gtfsId;
+            }) as TripDelay
+        }
+        currDelay = tmpDelay?.delay ?? 0;
+        transitionStart = addMinutes(l.from.departure!.scheduledTime, currDelay);
+        transitionEnd = addMinutes(l.to.arrival!.scheduledTime, currDelay);
+        lastArrival = transitionEnd;
+        l.from.departure!.scheduledTime = transitionStart;
+        l.to.arrival!.scheduledTime = transitionEnd;
+        index++;
+    }
+    return legs;
 }
