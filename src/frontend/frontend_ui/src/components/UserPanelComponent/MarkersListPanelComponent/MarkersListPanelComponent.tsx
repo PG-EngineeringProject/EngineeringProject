@@ -3,11 +3,15 @@ import MarkersListComponent from "./MarkersListComponent/MarkersListComponent.ts
 import "./MarkersListPanelComponent.css";
 import type {Stop} from "../../../models/Stop.ts";
 import type {BikeStation} from "../../../models/BikeStation.ts";
-import {useMemo, useState, useSyncExternalStore} from "react";
+import {useEffect, useMemo, useState, useSyncExternalStore} from "react";
 import {MarkerFilter} from "../../../utils/MarkerFilter.ts";
 import type {Route} from "../../../models/Route.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
 import {filterStore} from "./FilterPanelComponent/FilterStore.ts";
+import {Views} from "../../../utils/Views.ts";
+import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
+import {useViewContext} from "../../../contexts/ViewContext.ts";
+import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 
 export interface MarkersListPanelComponentProps {
     inputText: string;
@@ -15,23 +19,28 @@ export interface MarkersListPanelComponentProps {
     bikeStations: BikeStation[];
 }
 
-function MarkersListPanelComponent({   inputText,
+function MarkersListPanelComponent({
+                                       inputText,
                                        stops,
                                        bikeStations,
                                    }: MarkersListPanelComponentProps) {
+
+    const [, setView] = useViewContext();
+
     const filter = useSyncExternalStore(
         filterStore.subscribe,
         filterStore.getSnapshot
     )
-    function compareNames(a : string, b : string): number {
+
+    function compareNames(a: string, b: string): number {
         let index = 0;
-        while((a.charCodeAt(index) === b.charCodeAt(index))) index++;
+        while ((a.charCodeAt(index) === b.charCodeAt(index))) index++;
         return a.charCodeAt(index) - b.charCodeAt(index);
     }
 
     //Sorting markers
     const stopMarkers = useMemo(() => {
-       return stops
+        return stops
             .sort((a, b) => compareNames(a.name.toLowerCase(), b.name.toLowerCase()))
     }, [stops])
 
@@ -42,9 +51,9 @@ function MarkersListPanelComponent({   inputText,
 
     //Filtering markers
     const markers = useMemo(() => {
-        let result : MarkerPlace[];
+        let result: MarkerPlace[];
         if (filter == MarkerFilter.BIKE) {
-            result =  bikeStationsMarkers;
+            result = bikeStationsMarkers;
         } else if (filter == MarkerFilter.BUS) {
             result = stopMarkers.filter((stop: Stop) =>
                 stop.routes.some((route: Route) => route.mode === "BUS"),
@@ -57,8 +66,8 @@ function MarkersListPanelComponent({   inputText,
             result = [...stopMarkers,
                 ...bikeStationsMarkers];
         }
-        return result.filter((marker : MarkerPlace) =>
-            ((inputText==="") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //TODO consider removing lowerCase handling for better performance
+        return result.filter((marker: MarkerPlace) =>
+            ((inputText === "") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //TODO consider removing lowerCase handling for better performance
     }, [filter, inputText, stopMarkers, bikeStationsMarkers]);
 
     return (

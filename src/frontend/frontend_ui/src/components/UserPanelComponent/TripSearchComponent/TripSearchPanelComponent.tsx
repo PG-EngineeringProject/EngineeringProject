@@ -6,7 +6,6 @@ import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {connectionStore} from "../../../stores/ConnectionStore.ts";
-import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import {fetchConnection} from "../../../utils/Fetch.ts";
 import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
@@ -15,6 +14,7 @@ import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 import {legToTripLine} from "../../../models/line/TripLine.ts";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
+import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInputBarStore.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -29,7 +29,11 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
 
     const [startInput, setStartInput] = useState<string>("");
     const [destinationInput, setDestinationInput] = useState<string>("");
-    const [activeElement, setActiveElement] = useState<MarkerAction>(MarkerAction.NONE);
+    // const [activeElement, setActiveElement] = useState<MarkerAction>(MarkerAction.NONE);
+    const activeElement = useSyncExternalStore(
+        activeTripSearchInputBarStore.subscribe,
+        activeTripSearchInputBarStore.getSnapshot
+    );
     const selectedMarker = useSyncExternalStore(
         selectedMarkerStore.subscribe,
         selectedMarkerStore.getSnapshot
@@ -38,11 +42,9 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
         connectionStore.subscribe,
         connectionStore.getSnapshot
     );
-    const connectionSearch = useSyncExternalStore(
-        connectionSearchStore.subscribe,
-        connectionSearchStore.getSnapshot
-    );
+
     const [view, setView] = useViewContext();
+
     //const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
     // const [trip, setTrip] = useTripContext();
     const searchedTrip = useSyncExternalStore(
@@ -50,18 +52,13 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
         searchedTripStore.getSnapshot
     )
 
-    // useEffect(() => {
-    //     if (trip[0] != null && trip[1] != null){ //
-    //         fetchConnection(trip[0], trip[1])
-    //             .then((result) => {
-    //                 // console.log(result);
-    //                 connectionStore.setPlanConnection(result);
-    //                 result?.edges.forEach((edge: PlanEdge)=> {
-    //                     console.log(edge)
-    //                 })
-    //             });
-    //     }
-    // }, [trip])
+    if (searchedTrip[0] == null && activeElement !== MarkerAction.START && startInput !== "") {
+        setStartInput("");
+    }
+
+    if (searchedTrip[1] == null && activeElement !== MarkerAction.DESTINATION && destinationInput !== "") {
+        setDestinationInput("");
+    }
 
     const handleInputBlur = (element: MarkerAction) => {
         if (element == MarkerAction.START && searchedTrip[0] == null) {
@@ -77,16 +74,16 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
             switch (activeElement) {
                 case MarkerAction.START:
                     setStartInput(selectedMarker.name)
-                    connectionSearchStore.setSearch([selectedMarker, connectionSearch[1]])
+
                     //setTrip((prev) => [selectedMarker, prev[1]])
                     searchedTripStore.setTripSource(selectedMarker);
                     selectedMarkerStore.setSelectedMarker(null);
-                    setActiveElement(MarkerAction.DESTINATION)
+                    // setActiveElement(MarkerAction.DESTINATION);
+                    activeTripSearchInputBarStore.setActiveInputBar(MarkerAction.DESTINATION);
                     setInputText("");
                     break;
                 case MarkerAction.DESTINATION:
                     setDestinationInput(selectedMarker.name)
-                    connectionSearchStore.setSearch([connectionSearch[0], selectedMarker])
                     //setTrip((prev) => [prev[0], selectedMarker])
                     searchedTripStore.setTripDestination(selectedMarker);
                     selectedMarkerStore.setSelectedMarker(null);
@@ -98,7 +95,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                     break;
             }
         }
-    }, [selectedMarker, activeElement, setView, setInputText, connectionSearch]);
+    }, [selectedMarker, activeElement, setView, setInputText]);
 
     function handleInputChange(e: React.ChangeEvent<HTMLInputElement>) {
         setView(Views.MARKERS);
@@ -133,7 +130,8 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
     function onClickActiveElementReset(e: any) {
         if (e.target.id !== MarkerAction.START && e.target.id !== MarkerAction.DESTINATION && e.target.className !== "marker-list-item" && e.target.className !== "marker-title") {
             // console.log("ActiveElement reset")
-            setActiveElement(MarkerAction.NONE)
+            // setActiveElement(MarkerAction.NONE);
+            activeTripSearchInputBarStore.clearActiveInputBar()
             setInputText("");
         }
     }
@@ -158,13 +156,14 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
     }
 
     function handleChangeClick() {
-        if (searchedTrip[0] != null && searchedTrip[1] != null) {
-            const oldStartInput = startInput;
-            setStartInput(destinationInput);
-            setDestinationInput(oldStartInput);
-            searchedTripStore.setTrip(searchedTrip[1], searchedTrip[0]);
-            tripLinesStore.clearTrips();
-        }
+        // if (searchedTrip[0] != null && searchedTrip[1] != null) {
+        const oldStartInput = startInput;
+        setStartInput(destinationInput);
+        setDestinationInput(oldStartInput);
+        searchedTripStore.setTrip(searchedTrip[1], searchedTrip[0]);
+        tripLinesStore.clearTrips();
+        setView(Views.MARKERS);
+        // }
     }
 
     return (
@@ -194,7 +193,8 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                             onBlur={() => handleInputBlur(MarkerAction.START)}
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => {
-                                setActiveElement(MarkerAction.START)
+                                // setActiveElement(MarkerAction.START);
+                                activeTripSearchInputBarStore.setActiveInputBar(MarkerAction.START);
                                 setInputText(startInput)
                             }
                             }
@@ -219,7 +219,8 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                             onBlur={() => handleInputBlur(MarkerAction.DESTINATION)}
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => {
-                                setActiveElement(MarkerAction.DESTINATION)
+                                // setActiveElement(MarkerAction.DESTINATION);
+                                activeTripSearchInputBarStore.setActiveInputBar(MarkerAction.DESTINATION);
                                 setInputText(destinationInput);
                             }}
                         />

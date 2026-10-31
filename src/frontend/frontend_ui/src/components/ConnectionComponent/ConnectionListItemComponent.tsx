@@ -1,12 +1,13 @@
 import './ConnectionComponent.css';
 import {BikeIcon, BusFront, ChevronsRightIcon, EllipsisIcon, FootprintsIcon, TramFront} from "lucide-react";
 import {type CSSProperties, useMemo, useState, useSyncExternalStore} from "react";
-import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
+// import {connectionSearchStore} from "../../stores/ConnectionSearchStore.ts";
 import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../models/connection/Leg.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../stores/TripStopsStore.ts";
 import {delayStore} from "../../stores/DelayStore.ts";
+import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
@@ -69,8 +70,8 @@ function includeDelay(departureTime : number, delay : number){
 function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProps) {
     //ConnectionSearch is not null here
     const connectionSearch = useSyncExternalStore(
-        connectionSearchStore.subscribe,
-        connectionSearchStore.getSnapshot
+        searchedTripStore.subscribe,
+        searchedTripStore.getSnapshot
     );
 
     const activeTrip = useSyncExternalStore(
@@ -90,7 +91,7 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
         let cutLegs: Leg[] = [];
         if(edge.node.legs[0].mode === 'WALK'){ //Leg describes transition between the same Stops, with different numbers
             const start = edge.node.legs[0].to.name.split(' ').slice(0, -1); //Remove stops number
-            const searchStart = connectionSearchStore.getSnapshot()[0]!.name.split(' ').slice(0, -1);
+            const searchStart = connectionSearch[0]!.name.split(' ').slice(0, -1);
             if(compareTabs(start, searchStart)){
                  cutLegs =[...edge.node.legs].slice(1); //Remove first element
 
@@ -106,7 +107,7 @@ function ConnectionListItemComponent({edge, resultIndex}: ConnectionListItemProp
         }
         if(edge.node.legs[edge.node.legs.length-1].mode === 'WALK'){
             const end = edge.node.legs[edge.node.legs.length-1].from.name.split(' ').slice(0, -1);
-            const searchEnd = connectionSearchStore.getSnapshot()[1]!.name.split(' ').slice(0, -1);
+            const searchEnd = connectionSearch[1]!.name.split(' ').slice(0, -1);
             if(compareTabs(end, searchEnd)){
                 cutLegs = [...cutLegs].slice(0,-1); //remove last element
                 const arrTime = cutLegs[cutLegs.length-1].to.arrival!.scheduledTime;

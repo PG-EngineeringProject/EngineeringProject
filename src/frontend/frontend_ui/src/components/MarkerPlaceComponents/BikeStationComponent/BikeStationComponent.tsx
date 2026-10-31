@@ -12,6 +12,8 @@ import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
+import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInputBarStore.ts";
+import {MarkerAction} from "../../../utils/MarkerAction.ts";
 
 export interface BikeStationComponentProps {
     markerPlace: BikeStation;
@@ -108,7 +110,7 @@ export const BikeStationComponent = memo(function BikeStationComponent({
             click: () => {
                 tripLinesStore.clearTrips();
                 activeTripStore.clearActiveTrip();
-                searchedTripStore.clearTrip();
+                // searchedTripStore.clearTrip();
                 tripStopsStore.clearStops();
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);

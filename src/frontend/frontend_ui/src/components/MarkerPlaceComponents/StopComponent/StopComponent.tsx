@@ -14,7 +14,8 @@ import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
-import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
+import {MarkerAction} from "../../../utils/MarkerAction.ts";
+import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInputBarStore.ts";
 
 export interface StopComponentProps {
     markerPlace: Stop;
@@ -144,8 +145,10 @@ export const StopComponent = memo(function StopComponent({
             click: () => {
                 tripLinesStore.clearTrips();
                 activeTripStore.clearActiveTrip();
-                searchedTripStore.clearTrip();
                 tripStopsStore.clearStops();
+                if (activeTripSearchInputBarStore.getSnapshot() == MarkerAction.NONE) {
+                    searchedTripStore.clearTrip();
+                }
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);
                 }
@@ -154,7 +157,7 @@ export const StopComponent = memo(function StopComponent({
         []
     );
 
-    // console.log(`Rendering marker ID=${markerPlace.id}`);
+    console.log(`Rendering marker ID=${markerPlace.id}`);
 
     if (isSelected && !forceVisibility) {
         return null;

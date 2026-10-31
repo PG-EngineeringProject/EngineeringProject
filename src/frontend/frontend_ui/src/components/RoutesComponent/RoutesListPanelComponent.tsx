@@ -10,6 +10,7 @@ import {fetchDepartures, fetchSchedule, fetchTrip} from "../../utils/Fetch.ts";
 import {tripToTripLine} from "../../models/line/TripLine.ts";
 import type {Trip} from "../../models/Trip.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
+import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
 
 
 function formatDateParam(date: Date): string {
@@ -96,6 +97,8 @@ function RoutesListPanelComponent() {
 
     if (departuresIsLoading || selectedMarker?.id === null) return <p>Loading...</p>;
     if (departuresIsError) return <p>{"Error message: " + departuresError.message}</p>;
+
+    searchedTripStore.clearTrip();
 
     return (
         <div
