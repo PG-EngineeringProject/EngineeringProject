@@ -45,11 +45,6 @@
     padding: 0px;
 }
 
-.markers-list-container {
-    max-height: 100%;
-    overflow: scroll;
-}
-
 .button {
     cursor: pointer;
 }

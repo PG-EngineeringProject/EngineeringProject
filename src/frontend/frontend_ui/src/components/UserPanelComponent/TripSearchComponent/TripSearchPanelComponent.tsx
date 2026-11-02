@@ -147,13 +147,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
             <div className="user-panel-search-container"
                  onClick={((e) => onClickActiveElementReset(e))}
             >
-                <div
-                    style={{
-                        flex: 1,
-                        display: "flex",
-                        flexDirection: "column",
-                    }}
-                >
+                <div className="user-panel-search-fields">
                     <div className="user-panel-search-bar"
                          style={activeElement === MarkerAction.START ? {
                              border: "2px solid #767676",

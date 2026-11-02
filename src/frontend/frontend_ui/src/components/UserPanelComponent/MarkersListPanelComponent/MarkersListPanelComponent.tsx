@@ -2,8 +2,8 @@ import FilterPanelComponent from "./FilterPanelComponent/FilterPanelComponent.ts
 import MarkersListComponent from "./MarkersListComponent/MarkersListComponent.tsx";
 import "./MarkersListPanelComponent.css";
 import type {Stop} from "../../../models/Stop.ts";
-import type {BikeStation} from "../../../models/BikeStation.ts";
-import {useMemo, useState, useSyncExternalStore} from "react";
+import {isBikeStation, type BikeStation} from "../../../models/BikeStation.ts";
+import {useMemo, useSyncExternalStore} from "react";
 import {MarkerFilter} from "../../../utils/MarkerFilter.ts";
 import type {Route} from "../../../models/Route.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
@@ -57,8 +57,11 @@ function MarkersListPanelComponent({   inputText,
             result = [...stopMarkers,
                 ...bikeStationsMarkers];
         }
-        return result.filter((marker : MarkerPlace) =>
-            ((inputText==="") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //TODO consider removing lowerCase handling for better performance
+        const searchText = inputText.toLowerCase();
+        return result.filter((marker: MarkerPlace) =>
+            inputText === "" ||
+            marker.name.toLowerCase().includes(searchText) ||
+            (isBikeStation(marker) && Boolean(marker.address?.toLowerCase().includes(searchText))));
     }, [filter, inputText, stopMarkers, bikeStationsMarkers]);
 
     return (
