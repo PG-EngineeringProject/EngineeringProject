@@ -6,11 +6,14 @@ import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
-import {fetchDepartures, fetchSchedule, fetchTrip} from "../../utils/Fetch.ts";
+import {fetchBikeStationDetails, fetchDepartures, fetchSchedule, fetchTrip} from "../../utils/Fetch.ts";
 import {tripToTripLine} from "../../models/line/TripLine.ts";
 import type {Trip} from "../../models/Trip.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
+import {isStop} from "../../models/Stop.ts";
+import {type BikeStation, isBikeStation} from "../../models/BikeStation.ts";
+import {activeTripSearchInputBarStore} from "../../stores/ActiveTripSearchInputBarStore.ts";
 
 
 function formatDateParam(date: Date): string {
@@ -52,8 +55,21 @@ function RoutesListPanelComponent() {
         queryKey: ["departures", selectedMarker],
         queryFn: () => fetchDepartures(selectedMarker?.id),
         refetchInterval: 20000,
-        enabled: active
+        enabled: active && isStop(selectedMarker)
     });
+
+    const {
+        data: bikeStationData,
+        isLoading: bikeStationIsLoading,
+        isError: bikeStationIsError,
+        error: bikeStationError,
+    } = useQuery({
+        queryKey: ["bikeStationDetails", selectedMarker],
+        queryFn: () => fetchBikeStationDetails(selectedMarker?.id),
+        refetchInterval: 20000,
+        enabled: active && isBikeStation(selectedMarker)
+    });
+
     const {
         data: tripData,
     } = useQuery({
@@ -115,15 +131,19 @@ function RoutesListPanelComponent() {
                 <div className="stop-name">
                     <p>{selectedMarker?.name}</p>
                 </div>
-                <button
-                    aria-expanded={scheduleVisible}
-                    className="schedule-button"
-                    onClick={() => {
-                        setScheduleVisible((visible) => !visible);
-                        setExpandedRouteId(null);
-                    }}>
-                    Rozkład
-                </button>
+                {isStop(selectedMarker) ?
+                    <button
+                        aria-expanded={scheduleVisible}
+                        className="schedule-button"
+                        onClick={() => {
+                            setScheduleVisible((visible) => !visible);
+                            setExpandedRouteId(null);
+                        }}>
+                        Rozkład
+                    </button>
+                    :
+                    <span className="schedule-placeholder"/>
+                }
             </div>
             {scheduleVisible ? (
                 <div className="routes-container-item schedule-container">
@@ -187,10 +207,11 @@ function RoutesListPanelComponent() {
                                     );
                                 })}
                 </div>
-            ) : (
+            ) : isStop(selectedMarker) ? (
                 <div className="routes-container-item departures-container">
                     {departures.length === 0 ?
-                        <div style={{color: "white", textAlign: "center", margin: "16px"}}>Brak planowanych odjazdów</div> :
+                        <div style={{color: "white", textAlign: "center", margin: "16px"}}>Brak planowanych
+                            odjazdów</div> :
                         <div className="routes-list">
                             {departures
                                 .sort((a: Departure, b: Departure) => a.arrivesIn - b.arrivesIn)
@@ -218,6 +239,55 @@ function RoutesListPanelComponent() {
                         </div>
                     }
                 </div>
+            ) : (
+                <>
+                    {bikeStationData &&
+                        <>
+                            <div className="bike-station-details-header">
+                                <div className="bike-station-name">
+                                    <span>Stacja rowerowa {(bikeStationData as BikeStation).name}</span>
+                                </div>
+
+                                <div className={`bike-station-availability-marker ${
+                                    (bikeStationData as BikeStation).operative
+                                        ? "operative"
+                                        : "inoperative"
+                                }`}
+                                >
+                                    <span className="status-dot"></span>
+                                    {(bikeStationData as BikeStation).operative
+                                        ? "Dostępna"
+                                        : "Niedostępna"}
+                                </div>
+                            </div>
+                            <div className="routes-container-item departures-container">
+                                <div className="routes-list">
+                                    <div className="available-bikes-container">
+                                        {(bikeStationData as BikeStation).availableVehicles.byType.map((type) => {
+                                            if (type.vehicleType.propulsionType == "HUMAN") {
+                                                return <div className="routes-list-item">
+                                                    <div className="route-info">
+                                                        Rowery zwykłe {type.count}
+                                                    </div>
+                                                </div>
+                                            } else {
+                                                return <div className="routes-list-item">
+                                                    <div className="route-info">
+                                                        Rowery elektryczne {type.count}
+                                                    </div>
+                                                </div>
+                                            }
+                                        })}
+                                    </div>
+                                    <div className="routes-list-item">
+                                        <div className="route-info">Dostępne
+                                            miejsca: {(bikeStationData as BikeStation).availableSpaces.total}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </>
+                    }
+                </>
             )}
         </div>
     );

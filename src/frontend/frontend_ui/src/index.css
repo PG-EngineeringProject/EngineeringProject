@@ -102,6 +102,12 @@ body {
     --delay-negative-color: rgb(19 152 19);
     --delay-positive-color: rgb(213 32 32);
 
+    --available-primary-color: rgb(17 192 81);
+    --available-secondary-color: rgb(16 77 34);
+
+    --unavailable-primary-color: rgb(218 17 17);
+    --unavailable-secondary-color: rgb(96 21 21);
+
     --primary-front-color: rgb(167, 167, 167);
     --primary-background-color: rgb(63, 63, 63);
     --primary-background-hover-color: rgb(86, 86, 86);

@@ -20,6 +20,9 @@ export const activeTripSearchInputBarStore = {
     clearActiveInputBar() {
         activeInputBar = MarkerAction.NONE;
         emitChange();
+    },
+    isSet(){
+        return activeInputBar != MarkerAction.NONE
     }
 }
 

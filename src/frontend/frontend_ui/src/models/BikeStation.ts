@@ -47,6 +47,9 @@ export interface BikeStation extends MarkerPlace {
     rentalUri: RentalUris
 }
 
-export function isBikeStation(marker: MarkerPlace) {
-    return 'rentalNetwork' in marker;
+export function isBikeStation(marker: MarkerPlace | null) {
+    if (marker) {
+        return 'rentalNetwork' in marker;
+    }
+    return false;
 }
