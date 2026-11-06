@@ -56,12 +56,11 @@ export function includeDelay(departureTime : number, delay : number){
 }
 
 //Returns time from date in display-ready format
+//TODO https://www.geeksforgeeks.org/javascript/how-to-round-up-round-down-a-moment-to-nearest-minute/
 export function extractHour(dateTime : string) : string{
     const date = moment(dateTime);
-    const hours = date.hours()
-    const seconds = date.seconds();
-    const minutes = date.minutes() + (seconds>30 ? 1 : 0);
-    return (hours < 10 ? '0' + hours : hours) + ":" + (minutes < 10 ? '0' + minutes : minutes);
+    const rounded = date.startOf('minute');
+    return rounded.format('HH:mm');
 }
 
 //Returns time difference between two moments
@@ -121,12 +120,10 @@ export function edgeMiddleware(edge: PlanEdge, delays : TripDelay[]): [string,st
             const a = edge.node.legs[index-1].to.arrival!.scheduledTime;
             const d = leg.from.departure!.scheduledTime;
             const anomalyTimeDiff = getTimeDiff(a, d);
-            const transitionTime = getTimeDiff(leg.from.departure!.scheduledTime, leg.to.arrival!.scheduledTime);
             if(anomalyTimeDiff < 0){ //There is an anomaly, departure should be after arrival. If the leg.mode === WALK it is not a problem, otherwise remove the node?
                 if(leg.mode != 'WALK') return null;
                 leg.from.departure!.scheduledTime = a;
                 leg.to.arrival!.scheduledTime = addMinutes(leg.to.arrival!.scheduledTime, Math.abs(anomalyTimeDiff));
-                console.log("Helo")
             }
         }
         //Add delay to leg if there is one
@@ -145,7 +142,6 @@ export function edgeMiddleware(edge: PlanEdge, delays : TripDelay[]): [string,st
     return [tripStartHour, tripEndHour, edge];
 }
 function handleDelays(legs : Leg[], delays: TripDelay[]): Leg[]{
-
     let currDelay : number = 0;
     let lastArrival : string = legs[0].from.departure!.scheduledTime;
     let index : number = 0;

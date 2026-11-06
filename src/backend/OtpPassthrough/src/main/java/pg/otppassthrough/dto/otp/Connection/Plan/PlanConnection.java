@@ -12,4 +12,4 @@ import java.util.Collection;
 //                             Collection<PlanViaLocationInput> via, PlanLabeledLocationInput origin,
 //                             PlanLabeledLocationInput destination) {
 //}
-public record PlanConnection(Collection<PlanEdge> edges){}
+public record PlanConnection(Collection<PlanEdge> edges, PlanPageInfo pageInfo) {}

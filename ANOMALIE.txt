@@ -1,0 +1,16 @@
+ANOMALIE
+
+1. Ostatni odcinek to marsz z przystanku A na przystanek A
+2. Jeden z odcinków, zaczyna się zanim poprzedni się skończył
+3. Gdy ostatnim odcinkiem jest marsz, to godzina przyjazdu na miejsce go nie uwzględnia [DONE]
+4. Na liście pojawiają się trasy, które mają 0 min do odjazdu
+5. Trasa piesza nie jest fltrowana
+6. Pojawia się 0 min trasa z przystanku A na przystanek A [DONE]
+7. Dwie piesze odnogi następujące bezpośrednio po sobie
+8. Są połączenia, które zaczynają pieszo, ale z jakiegoś powodu dopiero a np. 10 min, przez co odnoga dociera na kolejną z opóźnieniem, powodując to połączenie zostaje odrzucone (bo middleware wykrywa anomalię). Jednak wystarczyłoby po prostu wcześniej rozpocząć marsz (a nie czekać 10 min żeby zacząć iść).
+
+TODO Todos
+1. Przy wyświetlaniu godzin odjazdu/przyjazdu koniecznie uwzględnić sekundy (zaokrąglenia do 1min, gdy time > 30s)
+
+TODO Questions
+1. Względem czego sortowane powinny być przychodzące połączenia.

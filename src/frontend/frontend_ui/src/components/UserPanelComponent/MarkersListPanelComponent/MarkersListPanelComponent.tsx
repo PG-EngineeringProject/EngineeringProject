@@ -3,7 +3,7 @@ import MarkersListComponent from "./MarkersListComponent/MarkersListComponent.ts
 import "./MarkersListPanelComponent.css";
 import type {Stop} from "../../../models/Stop.ts";
 import type {BikeStation} from "../../../models/BikeStation.ts";
-import {useMemo, useState, useSyncExternalStore} from "react";
+import {useMemo, useSyncExternalStore} from "react";
 import {MarkerFilter} from "../../../utils/MarkerFilter.ts";
 import type {Route} from "../../../models/Route.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";

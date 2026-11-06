@@ -3,12 +3,18 @@ query PlanConnection(
     $destination: PlanLabeledLocationInput!
     $modes: PlanModesInput
     $origin: PlanLabeledLocationInput!
+    $searchWindow: Duration
+    $after: String
+    $first: Int
 ) {
     planConnection(
         dateTime: $dateTime
         destination: $destination
         modes: $modes
         origin: $origin
+        searchWindow: $searchWindow
+        after: $after
+        first: $first
     ) {
         edges {
             node {
@@ -79,6 +85,13 @@ query PlanConnection(
                     }
                 }
             }
+        }
+        pageInfo{
+            endCursor
+            hasNextPage
+            hasPreviousPage
+            searchWindowUsed
+            startCursor
         }
     }
 }

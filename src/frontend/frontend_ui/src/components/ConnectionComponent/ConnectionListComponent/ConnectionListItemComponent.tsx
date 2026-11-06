@@ -128,8 +128,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
             </>
         )
     }
-    console.log(`Edge: ${edge.index}`);
-    console.log(resultEdge);
+
     return (
         <div className={`connection-list-item ${activeTrip === edge.index ? "connection-list-item-selected" : ""}`}
              onClick={handleClick}
