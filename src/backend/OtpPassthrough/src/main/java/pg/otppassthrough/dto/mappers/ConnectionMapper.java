@@ -17,7 +17,6 @@ import java.util.List;
 
 public class ConnectionMapper {
     public static Map<String, Object> toQueryArguments(ConnectionDto connection){
-        Map<String,Object> arguments = new HashMap<>();
         PlanDateTimeInput dateTime = new PlanDateTimeInput(connection.earliestDeparture());
         PlanLabeledLocationInput destination = new PlanLabeledLocationInput(new PlanLocationInput(
                 new PlanCoordinateInput(connection.destination().lat(), connection.destination().lon())
@@ -35,7 +34,6 @@ public class ConnectionMapper {
                                 )
                 )
         );
-        Duration duration = Duration.ofHours(10);
         return Map.of(
                 "dateTime", dateTime,
                 "destination", destination,
@@ -47,19 +45,19 @@ public class ConnectionMapper {
     }
 
     public static Map<String, Object> toQueryArguments(PlanConnectionPage page){
-        Map<String,Object> arguments = new HashMap<>();
-        int first = 5;
         PlanLabeledLocationInput destination = new PlanLabeledLocationInput(new PlanLocationInput(
                 new PlanCoordinateInput(page.destination().lat(), page.destination().lon())
         ));
         PlanLabeledLocationInput origin = new PlanLabeledLocationInput(new PlanLocationInput(
                 new PlanCoordinateInput(page.origin().lat(), page.origin().lon())
         ));
+        String searchWindow = "PT15H";
         return Map.of(
                 "origin", origin,
                 "destination", destination,
                 "after", page.after(),
-                "first", first
+                "searchWindow", searchWindow,
+                "first", page.first()
         );
     }
 

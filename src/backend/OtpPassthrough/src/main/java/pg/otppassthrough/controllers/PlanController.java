@@ -69,9 +69,10 @@ public class PlanController {
                                                @RequestParam float originLat,
                                                @RequestParam float destinationLon,
                                                @RequestParam float destinationLat,
-                                               @RequestParam String after
+                                               @RequestParam String after,
+                                               @RequestParam int first
                                                ) {
-        PlanConnectionPage page = new PlanConnectionPage(new ConnectionStopDto(originLon, originLat), new ConnectionStopDto(destinationLon, destinationLat), after);
+        PlanConnectionPage page = new PlanConnectionPage(new ConnectionStopDto(originLon, originLat), new ConnectionStopDto(destinationLon, destinationLat), after, first);
         try{
             Map<String, Object> arguments = ConnectionMapper.toQueryArguments(page);
             var connections = graphQlClient

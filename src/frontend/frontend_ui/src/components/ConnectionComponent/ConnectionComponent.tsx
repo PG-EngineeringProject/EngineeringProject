@@ -17,7 +17,7 @@ function ConnectionComponent(){
     const [displaySize, setDisplaySize] = useState<number>(5);
 
     function updateFirst(){
-        setFirst(prev => prev+15);
+        setFirst(prev => prev+5);
     }
 
     function updateDisplaySize(){

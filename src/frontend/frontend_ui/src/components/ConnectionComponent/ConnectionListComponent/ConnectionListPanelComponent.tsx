@@ -49,11 +49,12 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         isLoading: connectionPageIsLoading,
         error: connectionPageError
     } = useQuery({
-        queryKey: ["connectionPage", connectionSearch[0], connectionSearch[1], first],
-        queryFn: () => fetchConnection(connectionSearch[0]!, connectionSearch[1]!, first+15),
+        queryKey: ["connectionPage", connectionSearch[0], connectionSearch[1], pageInfo],
+        queryFn: () => fetchConnectionPage(connectionSearch[0]!, connectionSearch[1]!, pageInfo),
         enabled: fetchPage
     })
 
+    // Scheduled fetch
     useEffect(() => {
         if(connectionData !== undefined){
             const [edges, ] = connectionMiddleware(connectionData!, connectionSearch);
@@ -62,29 +63,26 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         }
     }, [connectionData, connectionSearch]);
 
-    //
+    //InView-triggered fetch
     useEffect(() => {
         if(connectionPage !== undefined && fetchPage){
-            console.log("Fetching new page");
-            const [edges, ] = connectionMiddleware(connectionPage!, connectionSearch);
-            edgesStore.setEdges(edges);
+            const [edgePage, ] = connectionMiddleware(connectionPage!, connectionSearch);
+            edgesStore.setEdges([...edges, ...edgePage]);
             pageInfoStore.setPageInfo(connectionPage!.planConnection.pageInfo)
             updateFirst();
             setFetchPage(false);
         }else if(connectionPageError){
             console.log("Error fetching connection page");
         }
-    }, [connectionPage,connectionPageError, connectionSearch, fetchPage, updateFirst]);
+    }, [connectionPage,connectionPageError, connectionSearch, fetchPage, updateFirst, edges]);
 
 
-    //
+    //InView displayed list size update
     useEffect(()=>{
         if (inView){
             if(displaySize < first){
-                console.log("Another 5")
                 updateDisplaySize();
             }else{
-                console.log("Next 15 must be fetched");
                 setFetchPage(true);
             }
         }

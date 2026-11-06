@@ -6,6 +6,7 @@ import type {Route} from "../models/Route.ts";
 import type {MarkerPlace} from "../models/MarkerPlace.ts";
 import type { Schedule } from "../models/Schedule.ts";
 import type {PlanConnectionPayload} from "../models/connection/PlanConnectionPayload.ts";
+import type {PageInfo} from "../models/connection/PageInfo.ts";
 
 export async function fetchPosition(tripId: string): Promise<VehiclePosition> {
     if (!tripId) throw new Error("tripId is null");
@@ -84,12 +85,14 @@ export async function fetchConnection(origin : MarkerPlace, destination : Marker
     return response.data as PlanConnectionPayload;
 }
 
-export async function fetchConnectionPage(origin : MarkerPlace, destination : MarkerPlace,  after : string): Promise<PlanConnectionPayload | null>{
+export async function fetchConnectionPage(origin : MarkerPlace, destination : MarkerPlace,  pageInfo: PageInfo|null): Promise<PlanConnectionPayload | null>{
+    const after = pageInfo ? pageInfo.endCursor: null;
+    if(!after) throw new Error("Error fetching connection page");
     const response = await axios.get<PlanConnectionPayload>(
-        `http://localhost:8083/api/plans/page?originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}&after=${after}`
+        `http://localhost:8083/api/plans/page?originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}&after=${after}&first=${5}`
     )
     if(response.status !== 200){
-        throw new Error("Error during connection page fetching");
+        throw new Error("Error fetching connection page");
     }
     return response.data as PlanConnectionPayload;
 }
