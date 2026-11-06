@@ -34,22 +34,19 @@
     border-radius: 20px;
     margin: 4px;
     max-width: 95%;
-    transition: 0.5s;
 }
 
 .connection-list-item:hover{
     border: 2px solid white;
-    transition: 0.5s;
     cursor: pointer;
 }
 
 .connection-list-item-selected{
     border: 2px solid white;
-    transition: 0.5s;
     cursor: pointer;
 }
 
-.connection-details-container{
+.connection-summary-container{
     display: flex;
     flex-direction: column;
     align-content: center;
@@ -65,7 +62,9 @@
     text-align: center;
     font-size: 1.2em;
     padding-right: 4px;
+    margin-left: auto;
 }
+
 .connection-departure p{
     font-size: 0.5em;
 }
@@ -89,16 +88,15 @@
 }
 
 .connection-stop-time{
-    border: 2px solid lawngreen;
+    border: 2px solid #0e940e;
     border-radius: 20px;
     padding: 4px;
-    color: #f8f9fa;
+    color: white;
 }
 
 .connection-routes-container{
     display: flex;
     align-items: center;
-    flex-grow: 1;
     flex-basis: 4em;
 }
 
@@ -125,3 +123,79 @@
     text-align: center;
 }
 
+.connection-details-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.connection-details-item{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 90%;
+    margin-left:62px;
+}
+
+.stop-details{
+    display: flex;
+}
+
+.hours-details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px;
+}
+
+.hour{
+    border-radius: 30px;
+    padding: 4px;
+    font-size: 14px;
+    margin: 2px 0;
+    color: white;
+}
+
+.transit-start{
+    background-color: #036e03;
+    border: 2px solid #048804;
+}
+
+.transit-end{
+    background-color: #983a22;
+    border: 2px solid #b74326;
+}
+
+.start{
+    background-color: #1DB954;
+    border: 2px solid #00FF00;
+}
+
+.end{
+    background-color: #C40233;
+    border: 2px solid #FF033E;
+}
+
+.route{
+    justify-content: flex-start;
+    margin-left: 0;
+}
+
+.route-details{
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9em;
+    text-align: center;
+    color: white;
+}
+
+
+.transit-details{
+    display: flex;
+    font-size: 14px;
+}
+
+.transit{
+    max-height: 10%;
+}

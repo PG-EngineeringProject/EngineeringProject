@@ -1,4 +1,3 @@
-import "./TripSearchPanelComponent.css";
 import {ArrowDownUp, Search} from "lucide-react";
 import {type SetStateAction, useEffect, useState, useSyncExternalStore} from "react";
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
@@ -15,6 +14,8 @@ import {legToTripLine} from "../../../models/line/TripLine.ts";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInputBarStore.ts";
+import "./TripSearchPanelComponent.css";
+import "../UserPanelComponent.css";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -196,20 +197,14 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
             <div className="user-panel-search-container"
                  onClick={((e) => onClickActiveElementReset(e))}
             >
-                <div
-                    style={{
-                        flex: 1,
-                        display: "flex",
-                        flexDirection: "column",
-                    }}
-                >
+                <div className="user-panel-search-fields">
                     <div className="user-panel-search-bar"
                          style={activeElement === MarkerAction.START ? {
                              border: "2px solid #767676",
                              transition: "0.5s"
                          } : {}}
                     >
-                        <div id={"source-ellipse-icon"} className={"ellipse"}/>
+                        <div id="source-ellipse-icon" className="ellipse"/>
                         <input
                             id="start"
                             className="search-bar-input"
@@ -232,7 +227,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                              transition: "0.5s"
                          } : {}}
                     >
-                        <div id={"destination-ellipse-icon"} className={"ellipse"}/>
+                        <div id="destination-ellipse-icon" className="ellipse"/>
                         <input
                             id="destination"
                             ref={(input) => {

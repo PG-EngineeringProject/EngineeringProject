@@ -6,6 +6,14 @@ body {
     margin: 0;
 }
 
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
 .route-popup-info{
     width: fit-content;
     padding: 2px 5px;
@@ -97,7 +105,8 @@ body {
     --season-line-color: rgb(0, 140, 0);
 
     --source-input-ellipse-color: rgb(69, 152, 34);
-    --destination-input-ellipse-color: rgb(152, 58, 34);
+    --destination-input-ellipse-color: rgb(152 58 34);
+    --transit-input-ellipse-color: rgb(231 176 13);
 
     --delay-negative-color: rgb(19 152 19);
     --delay-positive-color: rgb(213 32 32);

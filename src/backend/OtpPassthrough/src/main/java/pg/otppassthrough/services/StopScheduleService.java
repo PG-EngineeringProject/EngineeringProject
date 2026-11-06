@@ -13,6 +13,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class StopScheduleService {
+    private record RouteScheduleKey(String routeGtfsId, String routeShortName, String routeMode, String routeHeadsign) {}
+
     private static String formatSecondsTimeString(int totalSeconds) {
         int secondsInDay = Math.floorMod(totalSeconds, 86400);
 
@@ -26,27 +28,40 @@ public class StopScheduleService {
         String stopGtfsId = stopSchedule.gtfsId();
         String stopName = stopSchedule.name();
 
-        Map<String, List<ScheduleDeparture>> scheduleMap = new HashMap<>();
+        Map<RouteScheduleKey, List<ScheduleDeparture>> scheduleMap = new HashMap<>();
 
         for (StoptimesForServiceDate stoptimesForServiceDate : stopSchedule.stoptimesForServiceDate()) {
             for (ScheduleStopTime scheduleStopTime : stoptimesForServiceDate.stoptimes()) {
                 String routeId = scheduleStopTime.trip().route().gtfsId();
+                String routeShortName = scheduleStopTime.trip().route().shortName();
+                String routeMode = scheduleStopTime.trip().route().mode();
+                String routeHeadsign = scheduleStopTime.headsign();
+                RouteScheduleKey routeScheduleKey = new RouteScheduleKey(routeId, routeShortName, routeMode, routeHeadsign);
 
-                scheduleMap.computeIfAbsent(routeId, _ -> new ArrayList<>());
-                scheduleMap.get(routeId).add(new ScheduleDeparture(scheduleStopTime.trip().gtfsId(), formatSecondsTimeString(scheduleStopTime.scheduledDeparture())));
+                scheduleMap.computeIfAbsent(routeScheduleKey, _ -> new ArrayList<>());
+                scheduleMap.get(routeScheduleKey).add(new ScheduleDeparture(scheduleStopTime.trip().gtfsId(), formatSecondsTimeString(scheduleStopTime.scheduledDeparture())));
             }
         }
 
         List<RouteSchedule> routeSchedules = new ArrayList<>();
-        for (Map.Entry<String, List<ScheduleDeparture>> entry : scheduleMap.entrySet()) {
+        for (Map.Entry<RouteScheduleKey, List<ScheduleDeparture>> entry : scheduleMap.entrySet()) {
             List<ScheduleDeparture> sortedScheduleDepartures = entry.getValue().stream()
                     .sorted(Comparator.comparing(ScheduleDeparture::departureTime))
                     .collect(Collectors.toList());
 
-            routeSchedules.add(new RouteSchedule(entry.getKey(), sortedScheduleDepartures));
+            routeSchedules.add(new RouteSchedule(
+                    entry.getKey().routeGtfsId(),
+                    entry.getKey().routeShortName(),
+                    entry.getKey().routeMode(),
+                    entry.getKey().routeHeadsign(),
+                    sortedScheduleDepartures
+            ));
         }
 
-        routeSchedules.sort(Comparator.comparing(RouteSchedule::routeGtfsId));
+        routeSchedules.sort(Comparator
+                .comparing(RouteSchedule::routeShortName)
+                .thenComparing(RouteSchedule::routeHeadsign)
+                .thenComparing(RouteSchedule::routeGtfsId));
 
         return new Schedule(
                 stopGtfsId,

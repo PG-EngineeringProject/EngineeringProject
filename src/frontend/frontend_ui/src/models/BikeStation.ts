@@ -41,6 +41,7 @@ export interface BikeStation extends MarkerPlace {
     lat: number
     lon: number
     name: string
+    address?: string | null
     rentalNetwork: RentalNetwork
     operative: boolean
     realtime: boolean

@@ -4,6 +4,8 @@
     justify-content: space-evenly;
     color: white;
     width: 100%;
+    min-height: 0;
+    flex: 1;
 }
 
 .routes-header-item {
@@ -24,7 +26,8 @@
 .departures-container {
     flex: 13;
     position: relative;
-    overflow-y: scroll;
+    min-height: 0;
+    overflow-y: auto;
     /* max-height: 400px; */
 }
 
@@ -44,19 +47,33 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    padding: 6px 2px;
-    border: 1px solid white;
-    border-radius: 6px;
+    min-width: 0;
+    padding: 8px 4px;
+    border: 1px solid transparent;
+    border-radius: 10px;
     background-color: var(--primary-background-color);
-    color: white;
+    color: var(--primary-front-color);
     font: inherit;
     font-size: 0.75rem;
     cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.schedule-day-button-selected,
 .schedule-day-button:hover {
-    background-color: var(--secondary-background-hover-color);
+    background-color: var(--primary-background-hover-color);
+    transform: translateY(-1px);
+}
+
+.schedule-day-button-selected {
+    border-color: var(--primary-front-color);
+    background-color: var(--icon-background-color);
+    color: white;
+    font-weight: 700;
+}
+
+.schedule-day-button:focus-visible {
+    outline: 2px solid var(--primary-front-color);
+    outline-offset: 2px;
 }
 
 .routes-list {
@@ -68,32 +85,54 @@
 }
 
 .schedule-route {
-    padding: 8px;
-    margin: 4px;
-    border-radius: 10px;
-    background-color: var(--primary-background-color);
+    padding: 0;
 }
 
 .schedule-route-toggle {
-    width: 100%;
-    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: calc(100% - 8px);
+    aspect-ratio: 10 / 1;
+    min-height: 30px;
+    margin: 4px 4px 15px;
+    padding: 4px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 9999px;
     background-color: var(--primary-background-color);
-    color: white;
+    color: var(--primary-front-color);
     font: inherit;
     font-weight: bold;
+    font-family: Lato, sans-serif;
     text-align: left;
     cursor: pointer;
+    transition: 1s;
+}
+
+.schedule-route-toggle .route-info:nth-child(1) {
+    flex: 0 0 3.5rem;
+    width: 3.5rem;
+    margin: 6px 0;
+    text-align: center;
 }
 
 .schedule-route-toggle:hover {
-    background-color: var(--secondary-background-hover-color);
+    aspect-ratio: 8 / 1;
+    background-color: var(--primary-background-hover-color);
+}
+
+.schedule-route-toggle > span:nth-child(2) {
+    flex: 1;
+    padding: 4px;
 }
 
 .schedule-timetable {
-    overflow-x: auto;
-    padding-top: 8px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    padding: 4px 12px 12px;
 }
 
 .schedule-route p {
@@ -102,32 +141,63 @@
 }
 
 .schedule-table {
-    border-collapse: collapse;
+    width: max-content;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    color: white;
+    font-family: Lato, sans-serif;
 }
 
 .schedule-table th,
 .schedule-table td {
-    min-width: 32px;
-    padding: 4px 6px;
-    border: 1px solid white;
+    min-width: 0;
+    width: 42px;
+    max-width: 42px;
+    padding: 6px 2px;
+    border: 0;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
 .schedule-table th {
-    background-color: var(--secondary-background-hover-color);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 42px;
+    max-width: 42px;
+    border-radius: 8px 0 0 8px;
+    background-color: var(--icon-background-color);
+    color: white;
+    font-weight: 700;
+}
+
+.schedule-table td {
+    background-color: var(--primary-background-color);
+}
+
+.schedule-table td:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.schedule-table tr:hover td,
+.schedule-table tr:hover th {
+    background-color: var(--primary-background-hover-color);
 }
 
 .routes-list-item{
     background-color: var(--primary-background-color);
     padding: 4px;
-    margin-bottom: 4px;
-    border-radius: 10px;
+    margin: 4px 4px 15px;
+    border-radius: 9999px;
     transition: 1s;
     display:flex;
-    width: 100%;
+    width: calc(100% - 8px);
     justify-content: space-evenly;
     align-items: center;
-    aspect-ratio: 5/1;
+    aspect-ratio: 10 / 1;
+    min-height: 30px;
 }
 
 .available-bikes-container{
@@ -137,7 +207,8 @@
 
 .routes-list-item:hover {
     cursor: pointer;
-    background-color: var(--secondary-background-hover-color);
+    background-color: var(--primary-background-hover-color);
+    aspect-ratio: 8 / 1;
     transition: 1s;
 }
 
@@ -223,7 +294,8 @@
     padding: 2px;
     margin: 6px;
     border-radius: 6px;
-    font-size: 20px;
+    font-family: Lato, sans-serif;
+    font-size: 1.1em;
 }
 
 .route-info:nth-child(1){
@@ -265,6 +337,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+    max-height: 150px;
 }
 
 .stop-name p{

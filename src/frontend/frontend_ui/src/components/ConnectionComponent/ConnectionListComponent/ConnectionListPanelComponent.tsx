@@ -1,16 +1,17 @@
-import './ConnectionComponent.css';
+import '../ConnectionComponent.css';
 
 import ConnectionListItemComponent from "./ConnectionListItemComponent.tsx";
 import {useEffect, useSyncExternalStore} from "react";
-import {connectionStore} from "../../stores/ConnectionStore.ts";
-import {fetchConnection} from "../../utils/Fetch.ts";
+import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
-import {delayStore} from "../../stores/DelayStore.ts";
-import type {PlanEdge} from "../../models/connection/PlanEdge.ts";
-import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
-import {useViewContext} from "../../contexts/ViewContext.ts";
-import {Views} from "../../utils/Views.ts";
-import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
+import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
+import {useViewContext} from "../../../contexts/ViewContext.ts";
+import {connectionStore} from "../../../stores/ConnectionStore.ts";
+import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
+import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
+import {Views} from "../../../utils/Views.ts";
+import {fetchConnection} from "../../../utils/Fetch.ts";
+import {delayStore} from "../../../stores/DelayStore.ts";
 
 
 function compareDepartures(a: PlanEdge, b: PlanEdge) {
@@ -62,21 +63,21 @@ function ConnectionListPanelComponent() {
     });
 
     useEffect(() => {
-        if (connectionData !== undefined) {
+        if(connectionData !== undefined){
             let filtered = connectionData!.planConnection;
-            // filtered!.edges = filtered!.edges
-            //     .sort((a,b) => compareDepartures(a,b))
-            //     .filter((node) => {
-            //         return node.node.legs.find((leg) => ['TRAM', 'BUS', 'BICYCLE'].includes(leg.mode))
-            //     })
+            filtered!.edges = filtered!.edges
+                .sort((a,b) => compareDepartures(a,b))
+                .filter((node) => {
+                    return node.node.legs.find((leg) => ['TRAM', 'BUS', 'BICYCLE'].includes(leg.mode))
+                })
             connectionStore.setPlanConnection(filtered);
             delayStore.setDelays([...connectionData!.delays])
         }
     }, [connectionData]);
 
-    if (connectionIsLoading) return <p>Loading connections...</p>
-    if (connectionIsError) return <p>connectionError</p>
-    if (connection === null) return <p>Brak dostępnych przejazdów</p>
+    if(connectionIsLoading) return <p>Loading connections...</p>
+    if(connectionIsError) return <p>connectionError</p>
+    if(connection === null) return <p>Brak dostępnych przejazdów</p>
 
     return (
         <div className="connection-list-container">

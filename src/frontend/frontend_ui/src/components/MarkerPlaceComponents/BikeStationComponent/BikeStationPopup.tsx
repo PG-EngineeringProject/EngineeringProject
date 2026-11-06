@@ -13,6 +13,12 @@ function BikeStationPopup({bikeStation}: BikeStationPopupProps) {
                 <strong>
                     {bikeStation.name}
                 </strong>
+                {bikeStation.address && (
+                    <>
+                        <br/>
+                        Address: {bikeStation.address}
+                    </>
+                )}
                 <br/>
                 Available bikes
                 {bikeStation.availableVehicles.byType.map((dict: AvailableVehicleTypesDict) => {

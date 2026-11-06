@@ -13,7 +13,6 @@ import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
 import {isStop} from "../../models/Stop.ts";
 import {type BikeStation, isBikeStation} from "../../models/BikeStation.ts";
-import {activeTripSearchInputBarStore} from "../../stores/ActiveTripSearchInputBarStore.ts";
 
 
 function formatDateParam(date: Date): string {
@@ -25,6 +24,15 @@ function formatDateParam(date: Date): string {
 
 function formatDateKey(date: Date): string {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function routeNumberClass(shortName: string, mode: string): string {
+    if (shortName.startsWith("N")) return `number_Night_${mode}`;
+    if (shortName.startsWith("T") || (shortName.startsWith("9") && shortName.length > 1)) {
+        return `number_SubTram_${mode}`;
+    }
+    if (shortName.startsWith("6") && shortName.length > 1) return `number_Season_${mode}`;
+    return `number_${mode}`;
 }
 
 function RoutesListPanelComponent() {
@@ -52,7 +60,7 @@ function RoutesListPanelComponent() {
         isError: departuresIsError,
         error: departuresError,
     } = useQuery({
-        queryKey: ["departures", selectedMarker],
+        queryKey: ["departures", selectedMarker?.id],
         queryFn: () => fetchDepartures(selectedMarker?.id),
         refetchInterval: 20000,
         enabled: active && isStop(selectedMarker)
@@ -245,7 +253,7 @@ function RoutesListPanelComponent() {
                         <>
                             <div className="bike-station-details-header">
                                 <div className="bike-station-name">
-                                    <span>Stacja rowerowa {(bikeStationData as BikeStation).name}</span>
+                                    <span>{(bikeStationData as BikeStation).address}</span>
                                 </div>
 
                                 <div className={`bike-station-availability-marker ${
