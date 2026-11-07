@@ -1,9 +1,13 @@
 package pg.otppassthrough.services;
 
+import io.lettuce.core.KeyValue;
+import org.springframework.graphql.client.GraphQlClient;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnection;
-import pg.otppassthrough.dto.otp.Connection.Plan.PlanEdgeZip;
+import pg.otppassthrough.dto.mappers.ConnectionMapper;
+import pg.otppassthrough.dto.otp.Connection.Plan.*;
 import pg.otppassthrough.dto.otp.Trip.TripDelay;
+import pg.otppassthrough.repositories.StopsRepository;
 import pg.otppassthrough.repositories.VehiclePositionsRepository;
 
 import java.util.Arrays;
@@ -15,15 +19,14 @@ import java.util.stream.Collectors;
 @Service
 public class PlanConnectionService {
     private final VehiclePositionsRepository vehiclePositionsRepository;
-    public PlanConnectionService(VehiclePositionsRepository vehiclePositionsRepository) {
+    private final StopsRepository stopsRepository;
+    private final GraphQlClient graphQlClient;
+
+    public PlanConnectionService(VehiclePositionsRepository vehiclePositionsRepository, StopsRepository stopsRepository,GraphQlClient graphQlClient) {
         this.vehiclePositionsRepository = vehiclePositionsRepository;
+        this.stopsRepository = stopsRepository;
+        this.graphQlClient = graphQlClient;
     }
-
-    public String generateId(String base){
-        return UUID.fromString(base).toString();
-    }
-
-
 
     public List<TripDelay> getPlanTripsDelays(PlanConnection plan){
         return plan.edges().stream().map((edge) -> {
@@ -38,17 +41,43 @@ public class PlanConnectionService {
         .toList();
     }
 
-    /*
-    * #1 Jeśli pierwszy odcinek jest pieszy odcinek: from:Miszewskiego 01 to:Miszewskiego 01 mode:WALk to pominąć?
-    * #2 Jeśli przedostatni odcinek kończy się u Celu, a kolejny zaczyna u Celu i kończy u Celu i jest pieszy, to ostatnia noga w ogóle ma nie być brana pod uwagę
-    * #3 Jeśli ostatni odcinek zaczyna sie u Celu i kończy u Celu i jest pieszy, jest do wyrzucenia
-    * #4
-    * */
-    public void parseConnections(PlanConnection plan, List<TripDelay> delays) {
-//        var zipNodes = plan.edges().stream()
-//                .map(edge -> {
-//                    return new PlanEdgeZip(edge.node().)
-//                })
+
+    public Map<String, Object> getConnectionPlan(PlanConnectionRequest connection){
+        //Fetch the lon,lat from Redis
+        List<KeyValue<String,String>> origin = stopsRepository.getStopPosition(connection.getOriginName());
+        List<KeyValue<String,String>> destination = stopsRepository.getStopPosition(connection.getDestinationName());
+        Map<String,Object> arguments = ConnectionMapper.toQueryArguments(connection, origin, destination);
+
+        PlanConnection connections = graphQlClient
+                .documentName("plan_connection")
+                .variables(arguments)
+                .retrieve("planConnection")
+                .toEntity(PlanConnection.class)
+                .block();
+        if(connections == null){
+            throw new RuntimeException("No connections found for trip: "+ connection.getOriginName() +" -> "+ connection.getDestinationName());
+        }
+        List<TripDelay> delays = getPlanTripsDelays(connections);
+        return Map.of("planConnection", connections, "delays", delays);
     }
 
+//    public void connectionMiddleware(PlanConnection plan){
+//        List<PlanEdge> nonWalkingEdges = plan.edges()
+//                .stream()
+//                //Eliminate walking edge
+//                .filter(edge -> edge.node().legs().stream().anyMatch(leg -> Arrays.asList("TRAM","BUS","BICYCLE").contains(leg.mode().name())))
+//                .map(node -> {
+//                    String endStop = node.node().legs().getLast().to().name();
+//                    String startStop = node.node().legs().getFirst().to().name();
+//                    if(startStop.equals("Origin")){
+//                        startStop =
+//                    }
+//                })
+//    }
+
+    public void parseConnections(PlanConnection plan, List<TripDelay> delays) {
+
+
+
+    }
 }

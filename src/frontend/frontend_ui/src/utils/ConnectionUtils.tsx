@@ -75,11 +75,10 @@ export function getTimeDiff(timeA: string|undefined, timeB: string|undefined): n
 }
 
 //Returns moment 'minutes' later from 'date'
-function addMinutes(date : string, minutes : number){
+export function addMinutes(date : string, minutes : number){
     const dateObject = moment(date);
     dateObject.minutes(dateObject.minutes() + minutes);
-    const res = dateObject.toISOString();
-    return res;
+    return dateObject.toISOString();
 }
 
 
@@ -89,7 +88,7 @@ export function connectionMiddleware(planConnection : PlanConnectionPayload, sea
         .filter((edge) => { //If any leg in the is non-walking = true
             return edge.node.legs.find(leg => ['TRAM','BUS','BICYCLE'].includes(leg.mode))
         })
-        .map((node) => { //3 Remove walking stop, keep any other option
+        .map((node) => {
             let endStop:string = node.node.legs[node.node.legs.length-1].to.name;
             let startStop:string = node.node.legs[0].from.name;
             if(startStop === 'Origin'){
@@ -101,7 +100,7 @@ export function connectionMiddleware(planConnection : PlanConnectionPayload, sea
             if(endStop === 'Destination'){
                 endStop = searchedTrip[1]!.name; //Name of the searched trip destination stop
             }
-            //Removal of redundant leg
+            //Removal of redundant leg (Walking from A to A)
             if(areStopsRelated(node.node.legs[node.node.legs.length-1].from.name, endStop)){
                 node.node.legs = [...node.node.legs].slice(0,-1);
             }
@@ -109,6 +108,27 @@ export function connectionMiddleware(planConnection : PlanConnectionPayload, sea
         });
     return [nonWalkingEdges, planConnection.delays];
 }
+
+function anomalyFilter(edge: PlanEdge): void{
+    edge.node.legs.map((leg,index) => {
+        if(leg.mode == 'WALK'){ //This assumes, there is no walking edge.
+            if(index==0){
+              //First walking leg handling
+                const currArr = leg.to.arrival!.scheduledTime;
+                const nextDep = edge.node.legs[]
+            }else{
+                const prevArr = edge.node.legs[index-1].to.arrival!.scheduledTime;
+                const currDep = leg.from.departure!.scheduledTime;
+                const timeDiff = getTimeDiff(prevArr, currDep);
+                if (timeDiff < 0){
+                    //There is an anomaly
+                }
+            }
+
+        }
+    })
+}
+
 
 //Function that update departures hours for every leg within an edge
 export function edgeMiddleware(edge: PlanEdge, delays : TripDelay[]): [string,string,PlanEdge]{

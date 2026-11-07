@@ -42,15 +42,16 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     const [detailsStyling, setDetailsStyling] = useState<CSSProperties>({maxWidth:"0",display:"none", transition:"2s"});
     const [listItemStyling, setListItemStyling] = useState<CSSProperties>({});
 
-    const resultEdge = useMemo(() => {
-        const [tripStartHour, tripEndHour, edgeResult] = edgeMiddleware(edge, delays);
-        setDepartureHour(tripStartHour);
-        setArrivalHour(tripEndHour);
-        return edgeResult;
-    }, [edge, delays]);
+    // const resultEdge = useMemo(() => {
+    //     const [tripStartHour, tripEndHour, edgeResult] = edgeMiddleware(edge, delays);
+    //     setDepartureHour(tripStartHour);
+    //     setArrivalHour(tripEndHour);
+    //     return edgeResult;
+    // }, [edge, delays]);
+    const resultEdge = edge;
 
     //If there is no BUS or TRAM leg
-    const noBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
+    const noBicycle = resultEdge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
     function getRoute(legs : Leg[]){
         const routes =  legs.map((leg) => {
             const icon = getIcon(leg.mode);
@@ -73,7 +74,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
 
     function handleClick() {
         tripStopsStore.clearStops();
-        edge.node.legs.forEach((leg) => {
+        resultEdge.node.legs.forEach((leg) => {
             if (leg.trip && leg.trip.stoptimes && leg.from.stop && leg.to.stop) {
                 const startStop = leg.trip.stoptimes.findIndex((stoptime) => stoptime.stop.gtfsId == leg.from.stop.gtfsId);
                 const endStop = leg.trip.stoptimes.findIndex((stoptime) => stoptime.stop.gtfsId == leg.to.stop.gtfsId);
@@ -119,11 +120,10 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         }
         const delayedDep = includeDelay(departuresIn, departureDelay);
         if(departureDelay === 0){
-            return <strong>{delayedDep + " min"}</strong>
+            return <strong>{delayedDep<60 ? delayedDep + " min" : extractHour(resultEdge.node.legs[0].from.departure!.scheduledTime)}</strong>
         }
         return (
             <>
-                <del><strong>{departuresIn + " min"}</strong></del>
                 <strong style={{color:depColor}}>{delayedDep + " min"}</strong>
             </>
         )
