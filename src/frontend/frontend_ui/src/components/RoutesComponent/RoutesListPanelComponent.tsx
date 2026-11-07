@@ -13,6 +13,7 @@ import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
 import {isStop} from "../../models/Stop.ts";
 import {type BikeStation, isBikeStation} from "../../models/BikeStation.ts";
+import {formatAddress} from "../../utils/AddressFormatter.ts";
 
 
 function formatDateParam(date: Date): string {
@@ -123,6 +124,10 @@ function RoutesListPanelComponent() {
     if (departuresIsError) return <p>{"Error message: " + departuresError.message}</p>;
 
     searchedTripStore.clearTrip();
+
+    if(!departuresData && !bikeStationData){
+        return null;
+    }
 
     return (
         <div
@@ -249,11 +254,20 @@ function RoutesListPanelComponent() {
                 </div>
             ) : (
                 <>
+                    {!bikeStationData &&
+                        <div className="routes-container-item departures-container"/>
+                    }
                     {bikeStationData &&
                         <>
-                            <div className="bike-station-details-header">
+                            <div className="bike-station-details header">
                                 <div className="bike-station-name">
-                                    <span>{(bikeStationData as BikeStation).address}</span>
+                                        {bikeStationData.address && (
+                                            <>
+                                                {formatAddress(bikeStationData.address)
+                                                    .map(addressLine => <div>{addressLine}</div>
+                                                    )}
+                                            </>
+                                        )}
                                 </div>
 
                                 <div className={`bike-station-availability-marker ${
@@ -273,13 +287,13 @@ function RoutesListPanelComponent() {
                                     <div className="available-bikes-container">
                                         {(bikeStationData as BikeStation).availableVehicles.byType.map((type) => {
                                             if (type.vehicleType.propulsionType == "HUMAN") {
-                                                return <div className="routes-list-item">
+                                                return <div className="bike-station-details">
                                                     <div className="route-info">
                                                         Rowery zwykłe {type.count}
                                                     </div>
                                                 </div>
                                             } else {
-                                                return <div className="routes-list-item">
+                                                return <div className="bike-station-details">
                                                     <div className="route-info">
                                                         Rowery elektryczne {type.count}
                                                     </div>
@@ -287,7 +301,7 @@ function RoutesListPanelComponent() {
                                             }
                                         })}
                                     </div>
-                                    <div className="routes-list-item">
+                                    <div className="bike-station-details">
                                         <div className="route-info">Dostępne
                                             miejsca: {(bikeStationData as BikeStation).availableSpaces.total}</div>
                                     </div>

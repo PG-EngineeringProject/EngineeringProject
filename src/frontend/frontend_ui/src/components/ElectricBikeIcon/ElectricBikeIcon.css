@@ -1,0 +1,10 @@
+.electric-bike-icon-wrapper {
+    position: relative;
+}
+
+.zap-badge {
+    position: absolute;
+    display: flex;
+    top: -1px;
+    right: +13px;
+}

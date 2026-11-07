@@ -20,8 +20,26 @@ body,
     margin: 2px 0;
     border-radius: 6px;
     font-size: 20px;
-    min-width: 50px;
+    min-width: 60px;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
 }
+
+.number_BIKE{
+    border: 0.5px solid var(--bike-color);
+    background-color: var(--bike-color);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+.number_BIKE_ELECTRIC{
+    border: 0.5px solid var(--bike-electric-color);
+    background-color: var(--bike-electric-color);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
 
 .number_BUS{
     border: 0.5px solid var(--bus-color);
@@ -79,8 +97,8 @@ body,
     --bus-color-background: rgb(0 32 114);
     --bike-color: rgb(253 163 42);
     --bike-color-background: rgb(110 52 0);
-    /*--bike-color: rgb(40, 200, 100);*/
-    /*--bike-color-background: rgb(10, 65, 30);*/
+    --bike-electric-color: rgb(31 197 94);
+    --bike-electric-color-background: rgb(10, 65, 30);
     --bus-tram-color: linear-gradient(90deg, var(--bus-color) 0 50%, var(--tram-color) 50% 100%);
     --bus-tram-color-background: linear-gradient(90deg, var(--bus-color-background) 0 50%, var(--tram-color-background) 50% 100%);
 
@@ -122,4 +140,17 @@ body,
     --primary-background-hover-color: rgb(86, 86, 86);
     --secondary-background-hover-color: rgb(78, 78, 78);
     --icon-background-color: rgb(103, 103, 103);
+
+    background-color: var(--primary-background-color);
+}
+
+
+.leaflet-popup-content-wrapper {
+    background-color: var(--secondary-background-hover-color);
+    color: rgb(255, 255, 255);
+    border-radius: 8px;
+}
+
+.leaflet-popup-tip {
+    background-color: var(--secondary-background-hover-color);
 }
