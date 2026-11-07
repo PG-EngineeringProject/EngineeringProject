@@ -1,6 +1,7 @@
 package pg.otppassthrough.services;
 
 import io.lettuce.core.KeyValue;
+import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.client.GraphQlClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -17,19 +18,15 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class PlanConnectionService {
     private final VehiclePositionsRepository vehiclePositionsRepository;
     private final StopsRepository stopsRepository;
     private final GraphQlClient graphQlClient;
+    private final PlanConnectionMiddleware planConnectionMiddleware;
 
-    public PlanConnectionService(VehiclePositionsRepository vehiclePositionsRepository, StopsRepository stopsRepository,GraphQlClient graphQlClient) {
-        this.vehiclePositionsRepository = vehiclePositionsRepository;
-        this.stopsRepository = stopsRepository;
-        this.graphQlClient = graphQlClient;
-    }
-
-    public List<TripDelay> getPlanTripsDelays(PlanConnection plan){
-        return plan.edges().stream().map((edge) -> {
+    public List<TripDelay> getPlanTripsDelays(List<PlanEdge> edges){
+        return edges.stream().map((edge) -> {
             return edge.node().legs().stream()
                     .filter(leg -> Arrays.asList("BUS","TRAM").contains(leg.mode().name()))
                     .map(leg -> {
@@ -57,27 +54,10 @@ public class PlanConnectionService {
         if(connections == null){
             throw new RuntimeException("No connections found for trip: "+ connection.getOriginName() +" -> "+ connection.getDestinationName());
         }
-        List<TripDelay> delays = getPlanTripsDelays(connections);
-        return Map.of("planConnection", connections, "delays", delays);
+        List<PlanEdge> connectionEdges = planConnectionMiddleware.anomaliesFilter(connections);
+        List<TripDelay> delays = getPlanTripsDelays(connectionEdges);
+        return Map.of("planConnection", new PlanConnection(connectionEdges, connections.pageInfo()), "delays", delays);
     }
 
-//    public void connectionMiddleware(PlanConnection plan){
-//        List<PlanEdge> nonWalkingEdges = plan.edges()
-//                .stream()
-//                //Eliminate walking edge
-//                .filter(edge -> edge.node().legs().stream().anyMatch(leg -> Arrays.asList("TRAM","BUS","BICYCLE").contains(leg.mode().name())))
-//                .map(node -> {
-//                    String endStop = node.node().legs().getLast().to().name();
-//                    String startStop = node.node().legs().getFirst().to().name();
-//                    if(startStop.equals("Origin")){
-//                        startStop =
-//                    }
-//                })
-//    }
 
-    public void parseConnections(PlanConnection plan, List<TripDelay> delays) {
-
-
-
-    }
 }

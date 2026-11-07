@@ -53,14 +53,17 @@ public class StopsRepository {
     }
 
     //TODO Fix redis key naming
-    public String getKey(String stopName){
+    public String getKeyFromName(String stopName){
         return "1:" + stopName.replace(' ','_');
     }
 
+    public String getKeyFromPosition(Float lat, Float lon){
+        return "1: " + lat.toString() + "_" + lon.toString();
+    }
 
     public List<KeyValue<String, String>> getStopPosition(String stopName){
         try{
-            String stopKey = getKey(stopName);
+            String stopKey = getKeyFromName(stopName);
             List<KeyValue<String, String>> stopPosition = async.hmget(stopKey, "lat","lon").get();
             if(stopPosition.get(0).isEmpty() || stopPosition.get(1).isEmpty()){
                 logger.error("Error. Provided stop: {} does not exist",stopName);
@@ -70,6 +73,19 @@ public class StopsRepository {
         }catch (Exception e){
             logger.error("Error fetching stop position for {}: {}",stopName, e.getMessage());
             return Collections.emptyList();
+        }
+    }
+
+    public String getStopNameByPosition(float lat, float lon) {
+        try{
+            String key = getKeyFromPosition(lat,lon);
+            String value = async.get(key).get();
+            if(value.isEmpty()){
+                logger.error("Error fetching stop name for {}: {}",lat,lon);
+            }
+            return value;
+        }catch (Exception e){
+            return "";
         }
     }
 
@@ -83,17 +99,23 @@ public class StopsRepository {
         List<StopPersist> stopsPersists = stops.stream()
                 .map(stop -> new StopPersist(stop.gtfsId(),stop.id(),stop.code(), stop.name(),stop.lat(),stop.lon()))
                 .toList();
+
+
+
         logger.debug("Stops fetched");
         Map<String, Map<String,String>> stopsMap = new HashMap<>();
+        Map<String, String> stopNameIndexes = new HashMap<>();
         for(StopPersist stop : stopsPersists) {
-           String key = getKey(stop.name());
+           String key = getKeyFromName(stop.name());
            Map<String,String> sMap = objectMapper.convertValue(
                    stop,
                    new TypeReference<>() {}
            );
            stopsMap.put(key, sMap);
+           stopNameIndexes.put(getKeyFromPosition(stop.lat(), stop.lon()), stop.name());
         }
         stopsMap.forEach(async::hset);
+        stopNameIndexes.forEach(async::set);
         logger.info("Stops data persisted");
     }
 }
