@@ -54,9 +54,12 @@ public class PlanConnectionService {
         if(connections == null){
             throw new RuntimeException("No connections found for trip: "+ connection.getOriginName() +" -> "+ connection.getDestinationName());
         }
-        List<PlanEdge> connectionEdges = planConnectionMiddleware.anomaliesFilter(connections);
-        List<TripDelay> delays = getPlanTripsDelays(connectionEdges);
-        return Map.of("planConnection", new PlanConnection(connectionEdges, connections.pageInfo()), "delays", delays);
+        List<PlanEdge> filteredEdges = planConnectionMiddleware.initMiddleware(connections);
+        filteredEdges.forEach(planConnectionMiddleware::anomaliesMiddleware);
+
+
+        List<TripDelay> delays = getPlanTripsDelays(filteredEdges);
+        return Map.of("planConnection", new PlanConnection(filteredEdges, connections.pageInfo()), "delays", delays);
     }
 
 
