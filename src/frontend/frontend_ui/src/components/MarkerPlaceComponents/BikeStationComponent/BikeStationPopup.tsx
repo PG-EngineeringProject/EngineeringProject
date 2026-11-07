@@ -31,13 +31,16 @@ function BikeStationPopup({bikeStation}: BikeStationPopupProps) {
                 <div className="row-display">
                     {bikeStation.availableVehicles.byType.map((dict: AvailableVehicleTypesDict, index: number) => {
                         const isElectric = dict.vehicleType.propulsionType === 'ELECTRIC_ASSIST';
+                        const availableBikesCount = dict.count;
                         return (
                             <div className="bike-popup-info">
                                 <div
                                     key={index}
                                     className={`route-popup-info bike-popup-info-badge number_BIKE${isElectric ? "_ELECTRIC" : ""}`}>
                                     {isElectric ? <ElectricBikeIcon/> : <Bike/>}
-                                    <span>{dict.count}</span>
+                                    <span className={`${availableBikesCount == 0 ? 'no-available-bikes' : ''}`}>
+                                        {availableBikesCount}
+                                    </span>
                                 </div>
                                 {isElectric ? <div>Elektryczny</div> : <div>Zwykły</div>}
                             </div>

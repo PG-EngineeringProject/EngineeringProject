@@ -25,6 +25,11 @@
     gap: 4px;
 }
 
+.no-available-bikes{
+    color: rgb(255 0 0);
+    font-weight: bold;
+}
+
 .bike-popup-info{
     display: block;
 }

@@ -14,6 +14,8 @@ import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
 import {isStop} from "../../models/Stop.ts";
 import {type BikeStation, isBikeStation} from "../../models/BikeStation.ts";
 import {formatAddress} from "../../utils/AddressFormatter.ts";
+import {Bike} from "lucide-react";
+import {ElectricBikeIcon} from "../ElectricBikeIcon/ElectricBikeIcon.tsx";
 
 
 function formatDateParam(date: Date): string {
@@ -125,7 +127,7 @@ function RoutesListPanelComponent() {
 
     searchedTripStore.clearTrip();
 
-    if(!departuresData && !bikeStationData){
+    if (!departuresData && !bikeStationData) {
         return null;
     }
 
@@ -259,17 +261,17 @@ function RoutesListPanelComponent() {
                     }
                     {bikeStationData &&
                         <>
-                            <div className="bike-station-details header">
+                            <div
+                                className="bike-station-details header">
                                 <div className="bike-station-name">
-                                        {bikeStationData.address && (
-                                            <>
-                                                {formatAddress(bikeStationData.address)
-                                                    .map(addressLine => <div>{addressLine}</div>
-                                                    )}
-                                            </>
-                                        )}
+                                    {bikeStationData.address && (
+                                        <>
+                                            {formatAddress(bikeStationData.address)
+                                                .map(addressLine => <div>{addressLine}</div>
+                                                )}
+                                        </>
+                                    )}
                                 </div>
-
                                 <div className={`bike-station-availability-marker ${
                                     (bikeStationData as BikeStation).operative
                                         ? "operative"
@@ -282,28 +284,57 @@ function RoutesListPanelComponent() {
                                         : "Niedostępna"}
                                 </div>
                             </div>
+                            <div className="available-bikes-route-label">
+                                Dostępne rowery
+                            </div>
                             <div className="routes-container-item departures-container">
                                 <div className="routes-list">
                                     <div className="available-bikes-container">
                                         {(bikeStationData as BikeStation).availableVehicles.byType.map((type) => {
-                                            if (type.vehicleType.propulsionType == "HUMAN") {
-                                                return <div className="bike-station-details">
-                                                    <div className="route-info">
-                                                        Rowery zwykłe {type.count}
+                                            const isElectric = type.vehicleType.propulsionType === 'ELECTRIC_ASSIST'
+                                            const availableBikesCount = type.count;
+                                            if (isElectric) {
+                                                return (
+                                                    <div
+                                                        className={`bike-station-details number_BIKE${isElectric ? "_ELECTRIC" : ""}`}>
+                                                        <div>
+                                                            <ElectricBikeIcon className="electric-bike-icon" size={84}/>
+                                                        </div>
+                                                        <div className="bike-station-details-item">
+                                                            <div className="bike-counter">
+                                                                {availableBikesCount == 0 ?
+                                                                    <span className="no-available-bikes">Brak</span>
+                                                                    :
+                                                                    availableBikesCount}
+                                                            </div>
+                                                            <div className="bike-counter-label">
+                                                                Elektryczne
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                );
                                             } else {
-                                                return <div className="bike-station-details">
-                                                    <div className="route-info">
-                                                        Rowery elektryczne {type.count}
+                                                return (
+                                                    <div
+                                                        className={`bike-station-details number_BIKE${isElectric ? "_ELECTRIC" : ""}`}>
+                                                        <div className="item">
+                                                            <Bike className="classic-bike-icon" size={84}/>
+                                                        </div>
+                                                        <div className="bike-station-details-item">
+                                                            <div className="bike-counter">
+                                                                {availableBikesCount == 0 ?
+                                                                    <span className="no-available-bikes">Brak</span>
+                                                                    :
+                                                                    availableBikesCount}
+                                                            </div>
+                                                            <div className="bike-counter-label">
+                                                                Zwykłe
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                );
                                             }
                                         })}
-                                    </div>
-                                    <div className="bike-station-details">
-                                        <div className="route-info">Dostępne
-                                            miejsca: {(bikeStationData as BikeStation).availableSpaces.total}</div>
                                     </div>
                                 </div>
                             </div>
