@@ -51,22 +51,4 @@ public class PlanController {
             return ResponseEntity.notFound().build();
         }
     }
-
-//    @GetMapping("/page")
-//    public ResponseEntity<?> getConnectionPage(@RequestParam String originName,
-//                                               @RequestParam String destinationName,
-//                                               @RequestParam String after,
-//                                               @RequestParam int first
-//                                               ) {
-//        PlanConnectionPage page = new PlanConnectionPage(originName,destinationName, after, first);
-//        try{
-//            Map<String, Object> result = planConnectionService.getConnectionPage(page);
-//            return ResponseEntity.ok(result);
-//        }catch(Exception e){
-//            return ResponseEntity.badRequest().body(e.getMessage());
-//        }
-//    }
-
-
-
 }

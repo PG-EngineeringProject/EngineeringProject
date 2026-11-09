@@ -1,12 +1,10 @@
 import '../ConnectionComponent.css';
 import {ChevronsRightIcon, EllipsisIcon} from "lucide-react";
-import {type CSSProperties, useEffect, useMemo, useState, useSyncExternalStore} from "react";
+import {type CSSProperties,useState, useSyncExternalStore} from "react";
 import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../../models/connection/Leg.ts";
 import ConnectionDetailsComponent from "../ConnectionDetailsComponent/ConnectionDetailsComponent.tsx";
 import {
-    compareTabs,
-    edgeMiddleware,
     extractHour,
     getIcon,
     getTimeDiff,
@@ -14,7 +12,6 @@ import {
 } from "../../../utils/ConnectionUtils.tsx";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
-import {delayStore} from "../../../stores/DelayStore.ts";
 import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
 import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 
@@ -31,13 +28,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         activeTripStore.subscribe,
         activeTripStore.getSnapshot
     )
-    const delays = useSyncExternalStore(
-        delayStore.subscribe,
-        delayStore.getSnapshot
-    );
 
-    const [departureHour, setDepartureHour] = useState<string>();
-    const [arrivalHour, setArrivalHour] = useState<string>();
     const [bikeStyling, ] = useState<CSSProperties>({border: "2px solid #fab14d"});
     const [detailsStyling, setDetailsStyling] = useState<CSSProperties>({maxWidth:"0",display:"none", transition:"2s"});
     const [listItemStyling, setListItemStyling] = useState<CSSProperties>({});
@@ -84,7 +75,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                 tripStops.forEach((stoptime) => tripStopsStore.addStop(stoptime.stop));
             }
         });
-        activeTripStore.setActiveTrip(edge.index!);
+        //activeTripStore.setActiveTrip(edge.node.id!);
         activeNodeStore.setActiveNode(edge.node);
         changeStyling();
     }
@@ -109,9 +100,9 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         if(!noBicycle){
             return <></>
         }
-        const departureDelay = resultEdge.node.legs[0].from.delay!;
+        const departureDelay = 0; //TODO CHANGE
         //How much time is left for bus to leave (in minutes)
-        const departuresIn = getTimeDiff(new Date().toISOString(), resultEdge.node.legs[0].from.departure!.scheduledTime);
+        const departuresIn = getTimeDiff(new Date().toISOString(), resultEdge.node.start);
         let depColor :string =  "";
         if(departureDelay < 0){
             depColor = "green"
@@ -130,7 +121,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     }
 
     return (
-        <div className={`connection-list-item ${activeTrip === edge.index ? "connection-list-item-selected" : ""}`}
+        <div className={`connection-list-item ${activeTrip === edge.node.id ? "connection-list-item-selected" : ""}`}
              onClick={handleClick}
              style = {!noBicycle ? bikeStyling : listItemStyling}
         >
@@ -142,13 +133,13 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                     <div
                         style={{backgroundColor: "#1DB954", border: "2px solid #00FF00"}}
                         className="connection-stop-time connection-route connection-route-item">
-                        <strong>{extractHour(departureHour!)}</strong>
+                        <strong>{extractHour(edge.node.start!)}</strong>
                     </div>
                     {getRoute(resultEdge.node.legs)}
                     <div
                         style={{backgroundColor: "#983a22", border: "2px solid red"}}
                         className="connection-stop-time connection-route-item">
-                        <strong>{extractHour(arrivalHour!)}</strong>
+                        <strong>{extractHour(edge.node.end!)}</strong>
                     </div>
                     <div className="connection-departure">
                         {minutesToLeave()}

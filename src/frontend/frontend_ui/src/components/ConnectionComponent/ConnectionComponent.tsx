@@ -12,7 +12,7 @@ import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {useState} from "react";
 
 function ConnectionComponent(){
-    const [view, setView] = useViewContext();
+    const [, setView] = useViewContext();
     const [first, setFirst] = useState(5);
     const [displaySize, setDisplaySize] = useState<number>(5);
 

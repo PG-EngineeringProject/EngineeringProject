@@ -40,7 +40,7 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         error: connectionError,
     } = useQuery({
         queryKey: ["connection", connectionSearch[0], connectionSearch[1]],
-        queryFn: () => fetchConnection(connectionSearch[0]!, connectionSearch[1]!, first),
+        queryFn: () => fetchConnection(connectionSearch[0]!, connectionSearch[1]!),
         refetchInterval: 20000
     });
 
@@ -57,8 +57,8 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     // Scheduled fetch
     useEffect(() => {
         if(connectionData !== undefined){
-            const [edges, ] = connectionMiddleware(connectionData!, connectionSearch);
-            edgesStore.setEdges(edges);
+            // const [edges, ] = connectionMiddleware(connectionData!, connectionSearch);
+            edgesStore.setEdges(connectionData!.planConnection.edges);
             pageInfoStore.setPageInfo(connectionData!.planConnection!.pageInfo);
         }
     }, [connectionData, connectionSearch]);
@@ -66,8 +66,8 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     //InView-triggered fetch
     useEffect(() => {
         if(connectionPage !== undefined && fetchPage){
-            const [edgePage, ] = connectionMiddleware(connectionPage!, connectionSearch);
-            edgesStore.setEdges([...edges, ...edgePage]);
+            //const [edgePage, ] = connectionMiddleware(connectionPage!, connectionSearch);
+            edgesStore.setEdges([...edges, ...connectionPage!.planConnection.edges]);
             pageInfoStore.setPageInfo(connectionPage!.planConnection.pageInfo)
             updateFirst();
             setFetchPage(false);
@@ -94,9 +94,8 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     if(edges.length === 0) return <p>Brak dostępnych przejazdów</p>
     return (
         <div className="connection-list-container">
-            {(edges.slice(0, (displaySize))).map((edge, index) => {
-                edge.index = index;
-                return <ConnectionListItemComponent key={edge.index} edge={edge}/>
+            {(edges.slice(0, (displaySize))).map((edge) => {
+                return <ConnectionListItemComponent key={edge.node.id} edge={edge}/>
             })}
             {connectionPageIsLoading && <div style={{color:"white"}}>Loading...</div>}
             <div style={{color:"#1f1f1f"}} ref={ref}>.</div>

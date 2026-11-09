@@ -11,4 +11,10 @@ public class TimeUtil {
         Duration diff = Duration.between(timeA, timeB);
         return diff.toMinutes();
     }
+
+    public static OffsetDateTime addMinutes(OffsetDateTime moment, long minutes){
+        return moment.plus(Duration.ofMinutes(minutes));
+    }
+
+
 }

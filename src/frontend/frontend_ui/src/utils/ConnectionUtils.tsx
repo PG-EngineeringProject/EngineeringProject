@@ -109,25 +109,25 @@ export function connectionMiddleware(planConnection : PlanConnectionPayload, sea
     return [nonWalkingEdges, planConnection.delays];
 }
 
-function anomalyFilter(edge: PlanEdge): void{
-    edge.node.legs.map((leg,index) => {
-        if(leg.mode == 'WALK'){ //This assumes, there is no walking edge.
-            if(index==0){
-              //First walking leg handling
-                const currArr = leg.to.arrival!.scheduledTime;
-                const nextDep = edge.node.legs[]
-            }else{
-                const prevArr = edge.node.legs[index-1].to.arrival!.scheduledTime;
-                const currDep = leg.from.departure!.scheduledTime;
-                const timeDiff = getTimeDiff(prevArr, currDep);
-                if (timeDiff < 0){
-                    //There is an anomaly
-                }
-            }
-
-        }
-    })
-}
+// function anomalyFilter(edge: PlanEdge): void{
+//     edge.node.legs.map((leg,index) => {
+//         if(leg.mode == 'WALK'){ //This assumes, there is no walking edge.
+//             if(index==0){
+//               //First walking leg handling
+//                 const currArr = leg.to.arrival!.scheduledTime;
+//                 const nextDep = edge.node.legs[]
+//             }else{
+//                 const prevArr = edge.node.legs[index-1].to.arrival!.scheduledTime;
+//                 const currDep = leg.from.departure!.scheduledTime;
+//                 const timeDiff = getTimeDiff(prevArr, currDep);
+//                 if (timeDiff < 0){
+//                     //There is an anomaly
+//                 }
+//             }
+//
+//         }
+//     })
+// }
 
 
 //Function that update departures hours for every leg within an edge

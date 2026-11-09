@@ -11,4 +11,6 @@ import java.util.List;
 //                        LocalDateTime start, Collection<SystemNotice> systemNotice,
 //                        long waitingTime, float walkDistance, long walkTime) {
 //}
-public record Itinerary(String id, OffsetDateTime start, OffsetDateTime end, List<Leg> legs){}
+public record Itinerary(String id, OffsetDateTime start, OffsetDateTime end, List<Leg> legs){
+
+}

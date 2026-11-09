@@ -74,23 +74,20 @@ export async function fetchRouteDetails(routeName?: string): Promise<Route> {
     return res.json();
 }
 
-export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace, first:number = 10) : Promise<PlanConnectionPayload | null>{
-    //console.log(`Fetching connection http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}`)
+export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace, first:number = 10, searchWindow:string = "PT5H") : Promise<PlanConnectionPayload | null>{
     const response = await axios.get<PlanConnectionPayload>(
-        `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}&searchWindow=PT${12}H&first=${first}`,
-    )
+        `http://localhost:8083/api/plans?earliestDeparture=${new Date().toISOString()}&originName=${origin.name}&destinationName=${destination.name}&searchWindow=${searchWindow}&first=${first}`)
     if(response.status !== 200){
         throw new Error("Error during connection establishing");
     }
     return response.data as PlanConnectionPayload;
 }
 
-export async function fetchConnectionPage(origin : MarkerPlace, destination : MarkerPlace,  pageInfo: PageInfo|null): Promise<PlanConnectionPayload | null>{
+export async function fetchConnectionPage(origin : MarkerPlace, destination : MarkerPlace,  pageInfo: PageInfo|null, first:number = 10, searchWindow:string = "PT5H"): Promise<PlanConnectionPayload | null>{
     const after = pageInfo ? pageInfo.endCursor: null;
     if(!after) throw new Error("Error fetching connection page");
     const response = await axios.get<PlanConnectionPayload>(
-        `http://localhost:8083/api/plans/page?originLon=${origin.lon}&originLat=${origin.lat}&destinationLon=${destination.lon}&destinationLat=${destination.lat}&after=${after}&first=${5}`
-    )
+        `http://localhost:8083/api/plans?originName=${origin.name}&destinationName=${destination.name}&searchWindow=${searchWindow}&first=${first}&after=${after}`)
     if(response.status !== 200){
         throw new Error("Error fetching connection page");
     }

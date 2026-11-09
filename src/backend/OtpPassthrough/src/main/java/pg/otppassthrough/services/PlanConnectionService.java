@@ -11,10 +11,8 @@ import pg.otppassthrough.dto.otp.Trip.TripDelay;
 import pg.otppassthrough.repositories.StopsRepository;
 import pg.otppassthrough.repositories.VehiclePositionsRepository;
 
-import java.util.Arrays;
-import java.util.Map;
-import java.util.List;
-import java.util.UUID;
+import java.time.OffsetDateTime;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -25,19 +23,18 @@ public class PlanConnectionService {
     private final GraphQlClient graphQlClient;
     private final PlanConnectionMiddleware planConnectionMiddleware;
 
-    public List<TripDelay> getPlanTripsDelays(List<PlanEdge> edges){
-        return edges.stream().map((edge) -> {
-            return edge.node().legs().stream()
-                    .filter(leg -> Arrays.asList("BUS","TRAM").contains(leg.mode().name()))
-                    .map(leg -> {
-                        int delay = Integer.parseInt(vehiclePositionsRepository.getVehicleDelay(leg.trip().gtfsId()));
-                        return new TripDelay(leg.trip().gtfsId(), delay);
-                    }).toList();
-        }).filter(list -> !list.isEmpty())
-        .flatMap((list) -> list.stream())
-        .toList();
-    }
-
+//    public Map<String, Integer> getPlanTripsDelays(List<PlanEdge> edges){
+//        Map<String, Integer> delays = new HashMap<>();
+//        edges.forEach((edge) -> {
+//                 edge.node().legs().stream()
+//                    .filter(leg -> Arrays.asList("BUS","TRAM").contains(leg.mode().name()))
+//                    .forEach(leg -> {
+//                        int delay = Integer.parseInt(vehiclePositionsRepository.getVehicleDelay(leg.trip().gtfsId()));
+//                       delays.put(leg.trip().gtfsId(), delay);
+//                    });
+//        });
+//        return delays;
+//    }
 
     public Map<String, Object> getConnectionPlan(PlanConnectionRequest connection){
         //Fetch the lon,lat from Redis
@@ -54,9 +51,12 @@ public class PlanConnectionService {
         if(connections == null){
             throw new RuntimeException("No connections found for trip: "+ connection.getOriginName() +" -> "+ connection.getDestinationName());
         }
-        List<PlanEdge> filteredEdges = planConnectionMiddleware.initMiddleware(connections);
-        filteredEdges.forEach(planConnectionMiddleware::anomaliesMiddleware);
-
+        Map<String, Integer> delays = getPlanTripsDelays(connections.edges());
+        List<PlanEdge> delayedEdges = planConnectionMiddleware.delaysMiddleware(connections.edges(), delays);
+        List<PlanEdge> filteredEdges = planConnectionMiddleware.initMiddleware(connections).stream()
+            .map(planConnectionMiddleware::edgeMiddleware)
+            //.map(planConnectionMiddleware::anomaliesMiddleware)
+            .toList();
 
         List<TripDelay> delays = getPlanTripsDelays(filteredEdges);
         return Map.of("planConnection", new PlanConnection(filteredEdges, connections.pageInfo()), "delays", delays);
