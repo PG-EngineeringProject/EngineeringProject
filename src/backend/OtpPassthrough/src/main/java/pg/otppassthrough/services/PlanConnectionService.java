@@ -45,6 +45,4 @@ public class PlanConnectionService {
             .toList();
         return Map.of("planConnection", new PlanConnection(filteredEdges, connections.pageInfo()));
     }
-
-
 }

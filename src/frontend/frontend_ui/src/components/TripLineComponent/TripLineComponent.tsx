@@ -101,14 +101,14 @@ function TripLineItem({tripLine, className}: TripLineItemProps) {
             }
         ];
 
-        const decorator = L.polylineDecorator(tripPolyline, {
+        const decorator = L.polylineDecorator(polyline.decode(tripLine.geometryLineEncoded) as [number, number], {
             patterns: singleMarkerPattern
         }).addTo(map);
 
         return () => {
             map.removeLayer(decorator);
         };
-    }, [map, tripPolyline]);
+    }, [map, tripPolyline, tripLine, className]);
 
     if (!tripLine.trip) {
         return (
@@ -162,7 +162,6 @@ function TripLineComponent() {
     )
 
     if (activeTrip == null || !tripLinesMap.get(activeTrip)) {
-        //console.log("tripLinesMap.size ", tripLinesMap.size);
         return null;
     }
 
@@ -175,6 +174,8 @@ function TripLineComponent() {
         }
     }) ?? [];
 
+    console.log("Current trip lines")
+    console.log(tripLines)
     return (
         <>
             {tripLines.map(([tripLine, className]) => (

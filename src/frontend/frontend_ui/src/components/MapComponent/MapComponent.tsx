@@ -39,22 +39,22 @@ function MapComponent({markers}: MapComponentProps) {
                 style={{height: "100%", width: "100%"}}>
 
                 {/* MAPBOX MAP LAYER */}
-                <TileLayer
-                    attribution='© <a href="https://www.mapbox.com/about/maps">Mapbox</a> ©
-                    <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>
-                    <strong
-                      ><a href="https://apps.mapbox.com/feedback/" target="_blank"
-                        >Improve this map</a
-                      ></strong
-                    >'
-                    url={MAPBOX_MAP_URL + "?access_token=" + MAPBOX_API_KEY}
-                />
+                {/*<TileLayer*/}
+                {/*    attribution='© <a href="https://www.mapbox.com/about/maps">Mapbox</a> ©*/}
+                {/*    <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>*/}
+                {/*    <strong*/}
+                {/*      ><a href="https://apps.mapbox.com/feedback/" target="_blank"*/}
+                {/*        >Improve this map</a*/}
+                {/*      ></strong*/}
+                {/*    >'*/}
+                {/*    url={MAPBOX_MAP_URL + "?access_token=" + MAPBOX_API_KEY}*/}
+                {/*/>*/}
 
                 {/* OSM MAP LAYER */}
-                {/*<TileLayer*/}
-                {/*    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'*/}
-                {/*    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"*/}
-                {/*/>*/}
+                <TileLayer
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
 
                 <MapHandler/>
 

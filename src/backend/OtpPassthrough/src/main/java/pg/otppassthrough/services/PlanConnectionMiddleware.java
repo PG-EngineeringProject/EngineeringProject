@@ -30,7 +30,7 @@ public class PlanConnectionMiddleware {
     /// 4. Generates unique ID for each edge.
     ///
     public List<PlanEdge> initMiddleware(List<PlanEdge> edges){
-       return edges
+       var result =  edges
                 .stream()
                 //Eliminate walking edge
                 .filter(edge -> edge.node().legs().stream().anyMatch(leg -> Arrays.asList("TRAM","BUS","BICYCLE").contains(leg.mode().name())))
@@ -45,13 +45,15 @@ public class PlanConnectionMiddleware {
                         nNode = node.withLegs(new ArrayList<>(node.node().legs().subList(1, node.node().legs().size())));
                     }
                     if(endStop.equals("Destination")){
-                        endStop = stopsRepository.getStopNameByPosition(node.node().legs().getLast().from().lat(), node.node().legs().getLast().from().lon());
-                    }
-                    if(node.node().legs().getLast().to().name().equals(endStop)){//#2 Anomaly Guard
-                        nNode = node.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
+                        endStop = stopsRepository.getStopNameByPosition(node.node().legs().getLast().to().lat(), node.node().legs().getLast().to().lon());
+                        if(node.node().legs().getLast().from().name().equals(endStop)){
+                            //Remove last leg
+                            nNode = nNode.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
+                        }
                     }
                     return nNode.withId();
                 }).toList();
+       return result;
     }
 
 
@@ -89,6 +91,7 @@ public class PlanConnectionMiddleware {
         OffsetDateTime tripStartHour = edge.node().legs().getFirst().from().departure().estimated().time();
         List<Leg> filteredLegs = IntStream.range(0, edge.node().legs().size())
                 .mapToObj(i -> {
+                    //TODO Check the algorithm for delays because it does not work at all
                     Leg leg =  edge.node().legs().get(i);
                     if(i == 0) return leg;
                     OffsetDateTime arr = edge.node().legs().get(i-1).to().arrival().estimated().time();

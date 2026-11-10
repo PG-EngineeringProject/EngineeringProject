@@ -14,6 +14,7 @@ import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
 import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
+import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
@@ -33,16 +34,8 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     const [detailsStyling, setDetailsStyling] = useState<CSSProperties>({maxWidth:"0",display:"none", transition:"2s"});
     const [listItemStyling, setListItemStyling] = useState<CSSProperties>({});
 
-    // const resultEdge = useMemo(() => {
-    //     const [tripStartHour, tripEndHour, edgeResult] = edgeMiddleware(edge, delays);
-    //     setDepartureHour(tripStartHour);
-    //     setArrivalHour(tripEndHour);
-    //     return edgeResult;
-    // }, [edge, delays]);
-    const resultEdge = edge;
-
     //If there is no BUS or TRAM leg
-    const noBicycle = resultEdge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
+    const noBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
     function getRoute(legs : Leg[]){
         const routes =  legs.map((leg) => {
             const icon = getIcon(leg.mode);
@@ -64,8 +57,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     }
 
     function handleClick() {
-        tripStopsStore.clearStops();
-        resultEdge.node.legs.forEach((leg) => {
+        edge.node.legs.forEach((leg) => {
             if (leg.trip && leg.trip.stoptimes && leg.from.stop && leg.to.stop) {
                 const startStop = leg.trip.stoptimes.findIndex((stoptime) => stoptime.stop.gtfsId == leg.from.stop.gtfsId);
                 const endStop = leg.trip.stoptimes.findIndex((stoptime) => stoptime.stop.gtfsId == leg.to.stop.gtfsId);
@@ -75,7 +67,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                 tripStops.forEach((stoptime) => tripStopsStore.addStop(stoptime.stop));
             }
         });
-        //activeTripStore.setActiveTrip(edge.node.id!);
+        activeTripStore.setActiveTrip(edge.node.id!);
         activeNodeStore.setActiveNode(edge.node);
         changeStyling();
     }
@@ -102,7 +94,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         }
         const departureDelay = 0; //TODO CHANGE
         //How much time is left for bus to leave (in minutes)
-        const departuresIn = getTimeDiff(new Date().toISOString(), resultEdge.node.start);
+        const departuresIn = getTimeDiff(new Date().toISOString(), edge.node.start);
         let depColor :string =  "";
         if(departureDelay < 0){
             depColor = "green"
@@ -111,7 +103,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         }
         const delayedDep = includeDelay(departuresIn, departureDelay);
         if(departureDelay === 0){
-            return <strong>{delayedDep<60 ? delayedDep + " min" : extractHour(resultEdge.node.legs[0].from.departure!.scheduledTime)}</strong>
+            return <strong>{delayedDep<60 ? delayedDep + " min" : extractHour(edge.node.legs[0].from.departure!.scheduledTime)}</strong>
         }
         return (
             <>
@@ -135,7 +127,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                         className="connection-stop-time connection-route connection-route-item">
                         <strong>{extractHour(edge.node.start!)}</strong>
                     </div>
-                    {getRoute(resultEdge.node.legs)}
+                    {getRoute(edge.node.legs)}
                     <div
                         style={{backgroundColor: "#983a22", border: "2px solid red"}}
                         className="connection-stop-time connection-route-item">

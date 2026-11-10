@@ -120,14 +120,12 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
 
     function handleSearchClick() {
         if (searchedTrip[0] != null && searchedTrip[1] != null) {
-            tripLinesStore.clearTrips();
             fetchConnection(searchedTrip[0], searchedTrip[1])
                 .then((result) => {
-                    //connectionStore.setPlanConnection(result.planConnection);
-                    result?.planConnection.edges.forEach((edge: PlanEdge, index: number) => {
+                    result?.planConnection.edges.forEach((edge: PlanEdge) => {
                         if (edge.node.legs) {
                             edge.node.legs.forEach((leg: Leg) => {
-                                tripLinesStore.addTrip(index, legToTripLine(leg));
+                                tripLinesStore.addTrip(edge.node.id, legToTripLine(leg));
                             })
                         }
                     })
