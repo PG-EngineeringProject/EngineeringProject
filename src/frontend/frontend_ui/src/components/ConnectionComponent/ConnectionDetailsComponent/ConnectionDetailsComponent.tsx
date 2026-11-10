@@ -21,21 +21,20 @@ function ConnectionDetailsComponent({detailsStyling}: ConnectionDetailsComponent
         if(!node) return <></>;
         let flag = false;
         return node.legs.map((leg,index) => {
-            //console.log(leg)
             if(flag) return <></>;
-           const arrival = (index===0) ? "" : node.legs[index-1].to.arrival!.scheduledTime;
+           const arrival = (index===0) ? node.start : node.legs[index-1].to.arrival!.estimated.time;
            if(index > 0 && node.legs[index-1].to.name === connectionSearch[1]!.name){ //Edge Case #2 (Redundant leg)
                flag=true;
-               return <ConnectionDetailsStopItem arrival={leg.to.arrival!.scheduledTime} leg={null} />
+               return <ConnectionDetailsStopItem arrival={leg.to.arrival!.estimated.time} leg={null} />
            }
            if(index === node.legs.length-1){ //Last Element
                if((leg.from.name === connectionSearch[1]!.name)){ //Edge Case #1 (0 min walk from source to source)
-                   return <ConnectionDetailsStopItem arrival={leg.to.arrival!.scheduledTime} leg={null} />
+                   return <ConnectionDetailsStopItem arrival={leg.to.arrival!.estimated.time} leg={null} />
                }
                return <>
                    <ConnectionDetailsStopItem arrival={arrival} leg={leg}/>
                    <ConnectionDetailsRouteItem leg={leg}/>
-                   <ConnectionDetailsStopItem arrival={leg.to.arrival!.scheduledTime} leg={null} />
+                   <ConnectionDetailsStopItem arrival={leg.to.arrival!.estimated.time} leg={null} />
                </>
            }
            return <>

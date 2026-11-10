@@ -19,11 +19,11 @@ function ConnectionDetailsStopItem({arrival, leg}: ConnectionDetailsRouteItemPro
             return <div className={"hour end"}>{extractHour(arrival)}</div>
         }
         if(leg.from.name === "Origin" || leg.from.name === connectionSearch[0]!.name){ //Edge Case
-            return <strong className={"hour start"}>{extractHour(leg.from.departure!.scheduledTime)}</strong>;
+            return <strong className={"hour start"}>{extractHour(leg.from.departure!.estimated.time)}</strong>;
         }
         return <>
             <div className={"hour transit-end"}>{extractHour(arrival)}</div>
-            <div className={"hour transit-start"}>{extractHour(leg.from.departure!.scheduledTime)}</div>
+            <div className={"hour transit-start"}>{extractHour(leg.from.departure!.estimated.time)}</div>
         </>
     }
 

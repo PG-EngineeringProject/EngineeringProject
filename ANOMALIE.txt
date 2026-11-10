@@ -7,10 +7,13 @@ ANOMALIE
 5. Trasa piesza nie jest fltrowana
 6. Pojawia się 0 min trasa z przystanku A na przystanek A [DONE]
 7. Dwie piesze odnogi następujące bezpośrednio po sobie
+
 8. Są połączenia, które zaczynają pieszo, ale z jakiegoś powodu dopiero a np. 10 min, przez co odnoga dociera na kolejną z opóźnieniem, powodując to połączenie zostaje odrzucone (bo middleware wykrywa anomalię). Jednak wystarczyłoby po prostu wcześniej rozpocząć marsz (a nie czekać 10 min żeby zacząć iść).
+#8 If the first leg is a walking leg, then set its start to (leg+1).start-(leg.transtionTime) (The latest moment possible which allows you to get on time for leg+1 start)
 
-TODO Todos
+TODO
 1. Przy wyświetlaniu godzin odjazdu/przyjazdu koniecznie uwzględnić sekundy (zaokrąglenia do 1min, gdy time > 30s)
-
-TODO Questions
-1. Względem czego sortowane powinny być przychodzące połączenia.
+2. Trasa rowerowa musi KOŃCZYĆ SIĘ NA TRAISE ROWEROWEJ.
+3. Opóźnienia z Redisa
+4. Przejście z widoku connections na widok przystanu z rozkładem.
+5. Przy przeglądaniu details połączenia, nie jest aktualizowany czas do odjazdu

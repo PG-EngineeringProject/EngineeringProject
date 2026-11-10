@@ -12,8 +12,8 @@ public class TimeUtil {
         return diff.toMinutes();
     }
 
-    public static OffsetDateTime addMinutes(OffsetDateTime moment, long minutes){
-        return moment.plus(Duration.ofMinutes(minutes));
+    public static OffsetDateTime addSeconds(OffsetDateTime moment, long seconds){
+        return moment.plus(Duration.ofSeconds(seconds));
     }
 
 

@@ -23,19 +23,6 @@ public class PlanConnectionService {
     private final GraphQlClient graphQlClient;
     private final PlanConnectionMiddleware planConnectionMiddleware;
 
-//    public Map<String, Integer> getPlanTripsDelays(List<PlanEdge> edges){
-//        Map<String, Integer> delays = new HashMap<>();
-//        edges.forEach((edge) -> {
-//                 edge.node().legs().stream()
-//                    .filter(leg -> Arrays.asList("BUS","TRAM").contains(leg.mode().name()))
-//                    .forEach(leg -> {
-//                        int delay = Integer.parseInt(vehiclePositionsRepository.getVehicleDelay(leg.trip().gtfsId()));
-//                       delays.put(leg.trip().gtfsId(), delay);
-//                    });
-//        });
-//        return delays;
-//    }
-
     public Map<String, Object> getConnectionPlan(PlanConnectionRequest connection){
         //Fetch the lon,lat from Redis
         List<KeyValue<String,String>> origin = stopsRepository.getStopPosition(connection.getOriginName());
@@ -48,18 +35,15 @@ public class PlanConnectionService {
                 .retrieve("planConnection")
                 .toEntity(PlanConnection.class)
                 .block();
+
         if(connections == null){
             throw new RuntimeException("No connections found for trip: "+ connection.getOriginName() +" -> "+ connection.getDestinationName());
         }
-        Map<String, Integer> delays = getPlanTripsDelays(connections.edges());
-        List<PlanEdge> delayedEdges = planConnectionMiddleware.delaysMiddleware(connections.edges(), delays);
-        List<PlanEdge> filteredEdges = planConnectionMiddleware.initMiddleware(connections).stream()
+        List<PlanEdge> delayedEdges = planConnectionMiddleware.delaysMiddleware(connections.edges());
+        List<PlanEdge> filteredEdges = planConnectionMiddleware.initMiddleware(delayedEdges).stream()
             .map(planConnectionMiddleware::edgeMiddleware)
-            //.map(planConnectionMiddleware::anomaliesMiddleware)
             .toList();
-
-        List<TripDelay> delays = getPlanTripsDelays(filteredEdges);
-        return Map.of("planConnection", new PlanConnection(filteredEdges, connections.pageInfo()), "delays", delays);
+        return Map.of("planConnection", new PlanConnection(filteredEdges, connections.pageInfo()));
     }
 
 

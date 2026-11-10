@@ -1,5 +1,6 @@
 package pg.otppassthrough.controllers;
 
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.graphql.client.GraphQlClient;
@@ -14,17 +15,9 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/plans")
+@RequiredArgsConstructor
 public class PlanController {
-    private final GraphQlClient graphQlClient;
-    private static final Logger log = LoggerFactory.getLogger(PlanController.class);
     private final PlanConnectionService planConnectionService;
-    private final StopsRepository stopsRepository;
-    public PlanController(GraphQlClient graphQlClient, PlanConnectionService planConnectionService, StopsRepository stopsRepository) {
-        this.planConnectionService = planConnectionService;
-        this.graphQlClient = graphQlClient;
-        this.stopsRepository= stopsRepository;
-    }
-
 
     @GetMapping
     public ResponseEntity<?> getConnectionPlans(
@@ -43,7 +36,6 @@ public class PlanController {
                 .after(after)
                 .earliestDeparture(earliestDeparture)
                 .build();
-
         try{
             Map<String, Object> result = planConnectionService.getConnectionPlan(planConnectionRequest);
             return ResponseEntity.ok(result);

@@ -60,7 +60,8 @@ export function includeDelay(departureTime : number, delay : number){
 export function extractHour(dateTime : string) : string{
     const date = moment(dateTime);
     const rounded = date.startOf('minute');
-    return rounded.format('HH:mm');
+    const result =  rounded.format('HH:mm');
+    return result;
 }
 
 //Returns time difference between two moments
