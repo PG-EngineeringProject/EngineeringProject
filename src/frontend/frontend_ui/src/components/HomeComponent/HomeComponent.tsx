@@ -32,6 +32,7 @@ function HomeComponent() {
     } = useQuery({
         queryKey: ["bike_stations"],
         queryFn: fetchBikeStations,
+        refetchInterval: 60_000
     });
 
     useEffect(() => {
