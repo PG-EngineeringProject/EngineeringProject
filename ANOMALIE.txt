@@ -1,6 +1,7 @@
 BUGS
 #1 Odnoga piesza się nie filtruje
 #2 Anomalie czasowe ze spóźnieniami dalej występują
+#3 Mama nie czyści poprzedniego połączenia
 TODO
 1. Przy wyświetlaniu godzin odjazdu/przyjazdu koniecznie uwzględnić sekundy (zaokrąglenia do 1min, gdy time > 30s)
 2. Trasa rowerowa musi KOŃCZYĆ SIĘ NA TRAISE ROWEROWEJ.

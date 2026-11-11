@@ -6,6 +6,7 @@ import type {Leg} from "../../../models/connection/Leg.ts";
 import ConnectionDetailsComponent from "../ConnectionDetailsComponent/ConnectionDetailsComponent.tsx";
 import {
     extractHour,
+    getDelay,
     getIcon,
     getTimeDiff,
     includeDelay
@@ -92,7 +93,8 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         if(!noBicycle){
             return <></>
         }
-        const departureDelay = 0; //TODO CHANGE
+        const depLeg = edge.node.legs[0];
+        const departureDelay =  getDelay(depLeg.from.departure!.estimated.delay); //TODO CHANGE
         //How much time is left for bus to leave (in minutes)
         const departuresIn = getTimeDiff(new Date().toISOString(), edge.node.start);
         let depColor :string =  "";
@@ -101,13 +103,13 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         }else if (departureDelay > 0){
             depColor = "red"
         }
-        const delayedDep = includeDelay(departuresIn, departureDelay);
         if(departureDelay === 0){
-            return <strong>{delayedDep<60 ? delayedDep + " min" : extractHour(edge.node.legs[0].from.departure!.scheduledTime)}</strong>
+            return <strong>{departuresIn<60 ? departuresIn + " min" : extractHour(edge.node.legs[0].from.departure!.scheduledTime)}</strong>
         }
         return (
             <>
-                <strong style={{color:depColor}}>{delayedDep + " min"}</strong>
+                <div style={{color:depColor}}>{`+ ${departureDelay}`}</div>
+                <strong>{departuresIn + " min"}</strong>
             </>
         )
     }

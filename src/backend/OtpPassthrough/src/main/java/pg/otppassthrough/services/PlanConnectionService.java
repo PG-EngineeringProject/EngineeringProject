@@ -42,6 +42,7 @@ public class PlanConnectionService {
         List<PlanEdge> delayedEdges = planConnectionMiddleware.delaysMiddleware(connections.edges());
         List<PlanEdge> filteredEdges = planConnectionMiddleware.initMiddleware(delayedEdges).stream()
             .map(planConnectionMiddleware::edgeMiddleware)
+            .filter(Objects::nonNull)
             .toList();
         return Map.of("planConnection", new PlanConnection(filteredEdges, connections.pageInfo()));
     }

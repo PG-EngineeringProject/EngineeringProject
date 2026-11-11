@@ -72,7 +72,6 @@ public class PlanConnectionMiddleware {
                                 }else{
                                     delay = Integer.parseInt(vehiclePositionsRepository.getVehicleDelay(leg.trip().gtfsId()));
                                 }
-                                long transitionTime = TimeUtil.getTimeDiff(leg.from().departure().scheduledTime(), leg.to().arrival().scheduledTime());
                                 OffsetDateTime nStart = TimeUtil.addSeconds(leg.from().departure().scheduledTime(), delay);
                                 OffsetDateTime nEnd = TimeUtil.addSeconds(leg.to().arrival().scheduledTime(), delay);
                                 return leg.withDepartureEstimated(nStart, delay).withArrivalEstimated(nEnd, delay);
@@ -88,26 +87,35 @@ public class PlanConnectionMiddleware {
     /// 2. Sets the final start, end parameters for an edge.
     ///
     public PlanEdge edgeMiddleware(PlanEdge edge){
-        OffsetDateTime tripStartHour = edge.node().legs().getFirst().from().departure().estimated().time();
-        List<Leg> filteredLegs = IntStream.range(0, edge.node().legs().size())
-                .mapToObj(i -> {
-                    //TODO Check the algorithm for delays because it does not work at all
-                    Leg leg =  edge.node().legs().get(i);
-                    if(i == 0) return leg;
-                    OffsetDateTime arr = edge.node().legs().get(i-1).to().arrival().estimated().time();
-                    OffsetDateTime dep = leg.from().departure().estimated().time();
-                    long timeDiff = TimeUtil.getTimeDiff(arr, dep);
-                    if(timeDiff < 0){ //leg(i).arrTime > leg(i).depTime
-                        if(!leg.mode().equals(Mode.WALK)) return null;
-                        return leg.withDepartureEstimated(dep, Math.abs(timeDiff))
-                                .withArrivalEstimated(leg.to().arrival().estimated().time(), Math.abs(timeDiff));
-                    }
-                    return leg;
-                })
-                .filter(Objects::nonNull)
-                .toList();
+        OffsetDateTime tripStartHour = edge.node().legs().getFirst().from().departure().scheduledTime();
+        List<Leg> filteredLegs = new ArrayList<>();
+        IntStream.range(0, edge.node().legs().size())
+        .forEach(i -> {
+            //TODO Check the algorithm for delays because it does not work at all
+            Leg leg =  edge.node().legs().get(i);
+            if(i == 0){
+                filteredLegs.addLast(leg);
+                return;
+            }
+            OffsetDateTime arr = filteredLegs.get(i-1).to().arrival().estimated().time();
+            OffsetDateTime dep = leg.from().departure().estimated().time();
+            long timeDiff = TimeUtil.getTimeDiff(arr, dep); //in Minutes
+            if(timeDiff < 0){ //leg(i).arrTime > leg(i).depTime
+                if(!leg.mode().equals(Mode.WALK)){
+                    filteredLegs.addLast(leg);
+                    return;
+                }
+               leg = leg.withDepartureEstimated(dep, Math.abs(timeDiff))
+                        .withArrivalEstimated(leg.to().arrival().estimated().time(), Math.abs(timeDiff));
+            }
+            filteredLegs.addLast(leg);
+        });
+        //If list contains any null value, edge must be discarded
+        if (filteredLegs.stream().anyMatch(Objects::isNull)){
+            return null;
+        }
         PlanEdge newEdge = edge.withLegs(filteredLegs);
-        OffsetDateTime tripEndHour = edge.node().legs().getLast().to().arrival().estimated().time();
+        OffsetDateTime tripEndHour = edge.node().legs().getLast().to().arrival().scheduledTime();
         return newEdge.withStart(tripStartHour).withEnd(tripEndHour);
     }
 }

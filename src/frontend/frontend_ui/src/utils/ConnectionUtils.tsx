@@ -48,11 +48,13 @@ export function areStopsRelated(stop1: string, stop2: string, shorten: number = 
 }
 
 export function includeDelay(departureTime : number, delay : number){
-    const fullMinutes = parseInt((delay/60).toFixed());
-    const rounding = delay % 60;
-    const result =  rounding > 30 ? (departureTime+fullMinutes+1) : (departureTime+fullMinutes);
-    //console.log("Departure: " + result);
-    return result;
+    const depMoment = moment.duration(departureTime).add(delay, 'minutes');
+    return Number.parseInt(depMoment.asMinutes().toFixed());
+}
+
+export function getDelay(delay: string) : number{
+    const delayInMinutes = moment.duration(delay).asMinutes().toFixed();
+    return Number.parseInt(delayInMinutes);
 }
 
 //Returns time from date in display-ready format
@@ -71,8 +73,12 @@ export function getTimeDiff(timeA: string|undefined, timeB: string|undefined): n
     }
     const dateA = moment(timeA)
     const dateB = moment(timeB)
+    const aRounding = dateA.seconds() > 30 ? 1 : 0;
+    const bRounding = dateB.seconds() > 30 ? 1 : 0;
+    dateA.startOf('minute').add(aRounding, 'minutes');
+    dateB.startOf('minute').add(bRounding, 'minutes');
     const duration = moment.duration(dateB.diff(dateA));
-    return Number.parseInt(duration.asMinutes().toFixed());
+    return duration.asMinutes();
 }
 
 //Returns moment 'minutes' later from 'date'
