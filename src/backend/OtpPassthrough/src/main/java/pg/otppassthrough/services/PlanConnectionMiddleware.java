@@ -35,30 +35,29 @@ public class PlanConnectionMiddleware {
                 //Eliminate walking edge
                 .filter(edge -> edge.node().legs().stream().anyMatch(leg -> Arrays.asList("TRAM","BUS","BICYCLE").contains(leg.mode().name())))
                 .map(node -> {
-                    PlanEdge nNode = node;
                     String startStopTo = node.node().legs().getFirst().to().name();
                     String startStopFrom = node.node().legs().getFirst().from().name();
                     String endStopTo = node.node().legs().getLast().to().name();
                     String endStopFrom = node.node().legs().getLast().from().name();
                     if(startStopFrom.equals(startStopTo)){ //#1 Anomaly Guard
-                        nNode = node.withLegs(new ArrayList<>(node.node().legs().subList(1, node.node().legs().size())));
+                        node = node.withLegs(new ArrayList<>(node.node().legs().subList(1, node.node().legs().size())));
                     }
                     if(startStopFrom.equals("Origin")){ //#2 Anomaly Guard
                         startStopFrom = stopsRepository.getStopNameByPosition(node.node().legs().getFirst().from().lat(), node.node().legs().getFirst().from().lon());
                         if(startStopFrom.equals(startStopTo)){
-                            nNode = node.withLegs(new ArrayList<>(node.node().legs().subList(1, node.node().legs().size())));
+                            node = node.withLegs(new ArrayList<>(node.node().legs().subList(1, node.node().legs().size())));
                         }
                     }
                     if(endStopFrom.equals(endStopTo)){ //#3 Anomaly Guard
-                        nNode = nNode.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
+                        node = node.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
                     }
                     if(endStopTo.equals("Destination")){ //#4 Anomaly Guard
                         endStopTo = stopsRepository.getStopNameByPosition(node.node().legs().getLast().to().lat(), node.node().legs().getLast().to().lon());
                         if(endStopTo.equals(endStopFrom)){
-                            nNode = nNode.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
+                            node = node.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
                         }
                     }
-                    return nNode.withId();
+                    return node.withId();
                 }).toList();
        return result;
     }
@@ -98,18 +97,35 @@ public class PlanConnectionMiddleware {
         List<Leg> filteredLegs = new ArrayList<>();
         IntStream.range(0, edge.node().legs().size())
         .forEach(i -> {
-            //TODO Check the algorithm for delays because it does not work at all
             Leg leg =  edge.node().legs().get(i);
+            OffsetDateTime arr,dep;
             if(i == 0){
+                dep = leg.from().departure().estimated().time();
+                arr = leg.to().arrival().estimated().time();
+                OffsetDateTime followingDep = edge.node().legs().get(i+1).from().departure().estimated().time();
+                if (followingDep.isBefore(arr)) {
+                    long transitionDuration = TimeUtil.getTimeDiff(dep, arr) * (-1);
+                    OffsetDateTime lastMoment = TimeUtil.addMinutes(followingDep, transitionDuration);
+                    OffsetDateTime currTime = OffsetDateTime.now();
+                    if(lastMoment.isAfter(currTime)){
+                        leg = leg.withDepartureEstimated(lastMoment, 0)
+                                .withArrivalEstimated(followingDep, 0);
+                    }else{
+                        //There is no way to be on time for followingDep
+                        leg = null;
+                    }
+                }
                 filteredLegs.addLast(leg);
                 return;
             }
-            OffsetDateTime arr = filteredLegs.get(i-1).to().arrival().estimated().time();
-            OffsetDateTime dep = leg.from().departure().estimated().time();
+            if(filteredLegs.getFirst() == null) return;
+            arr = filteredLegs.get(i-1).to().arrival().estimated().time();
+            dep = leg.from().departure().estimated().time();
             long timeDiff = TimeUtil.getTimeDiff(arr, dep); //in Minutes
             if(timeDiff < 0){ //leg(i).arrTime > leg(i).depTime
                 if(!leg.mode().equals(Mode.WALK)){
-                    filteredLegs.addLast(leg);
+                    //There is a delay so we discard the edge
+                    filteredLegs.addLast(null);
                     return;
                 }
                leg = leg.withDepartureEstimated(dep, Math.abs(timeDiff))

@@ -299,9 +299,9 @@
               "arrival": {
                 "estimated": {
                   "delay": "PT0S",
-                  "time": "2026-11-11T14:06:00Z"
+                  "time": "2026-11-11T14:08:00Z"
                 },
-                "scheduledTime": "2026-11-11T14:06:00Z"
+                "scheduledTime": "2026-11-11T14:08:00Z"
               }
             },
             "route": null,
@@ -469,7 +469,7 @@
                   "delay": "PT0S",
                   "time": "2026-11-11T14:39:00Z"
                 },
-                "scheduledTime": "2026-11-11T14:39:00Z"
+                "scheduledTime": "2026-11-11T14:44:00Z"
               }
             },
             "route": null,

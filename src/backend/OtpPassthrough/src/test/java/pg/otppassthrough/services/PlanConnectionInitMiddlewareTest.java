@@ -1,13 +1,11 @@
 package pg.otppassthrough.services;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import org.springframework.core.io.ResourceLoader;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnection;
 import pg.otppassthrough.dto.otp.Connection.Plan.PlanEdge;
 import tools.jackson.databind.ObjectMapper;
@@ -18,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
-class PlanConnectionMiddlewareTest {
+class PlanConnectionInitMiddlewareTest {
     private List<PlanEdge> testEdges;
     private List<PlanEdge> resultEdges;
 
@@ -40,7 +38,7 @@ class PlanConnectionMiddlewareTest {
     }
 
     @Test
-    void initMiddlewareShouldReturnFilteredEdges(){
+    void initMiddlewareShouldReturnResultEdges(){
         //Act
         List<PlanEdge> result = planConnectionMiddleware.initMiddleware(testEdges);
         //Assert
