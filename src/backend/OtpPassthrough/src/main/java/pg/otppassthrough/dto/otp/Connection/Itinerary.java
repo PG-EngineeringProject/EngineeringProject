@@ -2,6 +2,7 @@ package pg.otppassthrough.dto.otp.Connection;
 
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 

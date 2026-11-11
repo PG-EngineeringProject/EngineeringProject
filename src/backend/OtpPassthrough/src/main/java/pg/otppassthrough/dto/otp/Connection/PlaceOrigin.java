@@ -28,15 +28,4 @@ public record PlaceOrigin(String gtfsId, StopMin stop, String name, float lat, f
                 d
         );
     }
-    public PlaceOrigin withName(String name){
-        return new PlaceOrigin(
-                this.gtfsId,
-                this.stop,
-                name,
-                this.lat,
-                this.lon,
-                this.departure
-        );
-    }
-
 }

@@ -33,5 +33,6 @@ public record PlanEdge(Itinerary node) {
                 new Itinerary(this.node.id(), this.node.start(), this.node.end(), legs)
         );
     }
+
 }
 

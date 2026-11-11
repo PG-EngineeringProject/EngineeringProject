@@ -26,4 +26,5 @@ public record Leg(Mode mode, PlaceOrigin from, PlaceDestination to, Route route,
         return new Leg(mode, from, nTo, route, legGeometry, trip);
     }
 
+
 }

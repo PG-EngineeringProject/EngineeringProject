@@ -36,18 +36,25 @@ public class PlanConnectionMiddleware {
                 .filter(edge -> edge.node().legs().stream().anyMatch(leg -> Arrays.asList("TRAM","BUS","BICYCLE").contains(leg.mode().name())))
                 .map(node -> {
                     PlanEdge nNode = node;
-                    String startStop = node.node().legs().getFirst().from().name();
-                    String endStop = node.node().legs().getLast().to().name();
-                    if(startStop.equals("Origin")){
-                        startStop = stopsRepository.getStopNameByPosition(node.node().legs().getFirst().from().lat(), node.node().legs().getFirst().from().lon());
-                    }
-                    if(startStop.equals(node.node().legs().getFirst().to().name())){ //#1 Anomaly Guard
+                    String startStopTo = node.node().legs().getFirst().to().name();
+                    String startStopFrom = node.node().legs().getFirst().from().name();
+                    String endStopTo = node.node().legs().getLast().to().name();
+                    String endStopFrom = node.node().legs().getLast().from().name();
+                    if(startStopFrom.equals(startStopTo)){ //#1 Anomaly Guard
                         nNode = node.withLegs(new ArrayList<>(node.node().legs().subList(1, node.node().legs().size())));
                     }
-                    if(endStop.equals("Destination")){
-                        endStop = stopsRepository.getStopNameByPosition(node.node().legs().getLast().to().lat(), node.node().legs().getLast().to().lon());
-                        if(node.node().legs().getLast().from().name().equals(endStop)){
-                            //Remove last leg
+                    if(startStopFrom.equals("Origin")){ //#2 Anomaly Guard
+                        startStopFrom = stopsRepository.getStopNameByPosition(node.node().legs().getFirst().from().lat(), node.node().legs().getFirst().from().lon());
+                        if(startStopFrom.equals(startStopTo)){
+                            nNode = node.withLegs(new ArrayList<>(node.node().legs().subList(1, node.node().legs().size())));
+                        }
+                    }
+                    if(endStopFrom.equals(endStopTo)){ //#3 Anomaly Guard
+                        nNode = nNode.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
+                    }
+                    if(endStopTo.equals("Destination")){ //#4 Anomaly Guard
+                        endStopTo = stopsRepository.getStopNameByPosition(node.node().legs().getLast().to().lat(), node.node().legs().getLast().to().lon());
+                        if(endStopTo.equals(endStopFrom)){
                             nNode = nNode.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
                         }
                     }
