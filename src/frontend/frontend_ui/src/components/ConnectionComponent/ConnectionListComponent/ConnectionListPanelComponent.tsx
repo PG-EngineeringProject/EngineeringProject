@@ -1,11 +1,10 @@
 import '../ConnectionComponent.css';
 
 import ConnectionListItemComponent from "./ConnectionListItemComponent.tsx";
-import {useEffect, useMemo, useState, useSyncExternalStore} from "react";
+import {useEffect, useState, useSyncExternalStore} from "react";
 import {fetchConnection, fetchConnectionPage} from "../../../utils/Fetch.ts";
 import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
-import {connectionMiddleware, getTimeDiff} from "../../../utils/ConnectionUtils.tsx";
 import {edgesStore} from "../../../stores/EdgesStore.ts";
 import {useInView} from "react-intersection-observer";
 import { pageInfoStore } from '../../../stores/PageInfoStore.ts';
@@ -36,11 +35,6 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         pageInfoStore.subscribe,
         pageInfoStore.getSnapshot
     );
-    const tripline = useSyncExternalStore(
-        tripLinesStore.subscribe,
-        tripLinesStore.getSnapshot
-    );
-
     const {
         data: connectionData,
         isLoading: connectionIsLoading,

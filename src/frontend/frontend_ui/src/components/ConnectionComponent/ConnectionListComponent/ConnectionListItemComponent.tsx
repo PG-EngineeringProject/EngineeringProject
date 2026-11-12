@@ -5,17 +5,17 @@ import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../../models/connection/Leg.ts";
 import ConnectionDetailsComponent from "../ConnectionDetailsComponent/ConnectionDetailsComponent.tsx";
 import {
+    areDayEquals,
     extractHour,
+    formatDate,
     getDelay,
     getIcon,
-    getTimeDiff,
-    includeDelay
+    getTimeDiff
 } from "../../../utils/ConnectionUtils.tsx";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
 import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
-import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
@@ -38,6 +38,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     //If there is no BUS or TRAM leg
     const noBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
 
+    const isToday = areDayEquals(new Date().toISOString(), edge.node.start);
 
     function getRoute(legs : Leg[]){
         const routes =  legs.map((leg) => {
@@ -99,21 +100,17 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         const departureDelay =  getDelay(depLeg.from.departure!.estimated.delay); //TODO CHANGE
         //How much time is left for bus to leave (in minutes)
         const departuresIn = getTimeDiff(new Date().toISOString(), edge.node.start);
-        let depColor :string =  "";
+        let depColor :string =  "#a5a5a5";
         if(departureDelay < 0){
             depColor = "green"
         }else if (departureDelay > 0){
             depColor = "red"
         }
-        if(departureDelay === 0){
-            return <strong>{departuresIn<60 ? (departuresIn==0 ? "<1min" : departuresIn + " min") : extractHour(edge.node.legs[0].from.departure!.estimated.time)}</strong>
-        }
-        return (
-            <>
-                <div style={{color:depColor}}>{`+ ${departureDelay}`}</div>
-                <strong>{(departuresIn==0 ? "<1min" : departuresIn + " min")}</strong>
-            </>
-        )
+        return <strong style={{color:depColor}}>{departuresIn<60 ?
+            (departuresIn==0 ? "<1 min" : departuresIn + " min") :
+            extractHour(edge.node.legs[0].from.departure!.estimated.time)}
+        </strong>
+
     }
 
     return (
@@ -124,6 +121,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
             <div className="connection-summary-container">
                 <div className="connection-stop-item">
                     <div className="connection-stop-name">{connectionSearch[0]!.name}</div>
+                    {!isToday && <div>{formatDate(edge.node.start)}</div>}
                 </div>
                 <div className="connection-routes-container">
                     <div
