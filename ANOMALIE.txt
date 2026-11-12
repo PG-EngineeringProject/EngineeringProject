@@ -1,10 +1,8 @@
 BUGS
-#1 Odnoga piesza się nie filtruje
 #2 Anomalie czasowe ze spóźnieniami dalej występują
-#3 Mama nie czyści poprzedniego połączenia
+#3 Mapa nie czyści poprzedniego połączenia
+#4 Startowa stacja rowerowa wyświetla się jako 'Electric Bike'
 TODO
-1. Przy wyświetlaniu godzin odjazdu/przyjazdu koniecznie uwzględnić sekundy (zaokrąglenia do 1min, gdy time > 30s)
 2. Trasa rowerowa musi KOŃCZYĆ SIĘ NA TRAISE ROWEROWEJ.
-3. Opóźnienia z Redisa
 4. Przejście z widoku connections na widok przystanu z rozkładem.
 5. Przy przeglądaniu details połączenia, nie jest aktualizowany czas do odjazdu

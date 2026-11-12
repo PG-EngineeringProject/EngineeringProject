@@ -11,7 +11,7 @@ function ConnectionDetailsRouteItem({leg}: ConnectionDetailsRouteItemProps) {
     return (
         <div className="connection-details-item route">
             <div className="transit-details">
-                <p>{getTimeDiff(leg.from.departure!.scheduledTime, leg.to.arrival!.scheduledTime)} min</p>
+                <p>{getTimeDiff(leg.from.departure!.estimated.time, leg.to.arrival!.estimated.time)} min</p>
                 <MoveDown/>
             </div>
             <div className="route-details">

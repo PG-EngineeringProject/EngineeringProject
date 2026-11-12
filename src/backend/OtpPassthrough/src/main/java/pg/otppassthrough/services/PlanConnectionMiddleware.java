@@ -93,7 +93,6 @@ public class PlanConnectionMiddleware {
     /// 2. Sets the final start, end parameters for an edge.
     ///
     public PlanEdge edgeMiddleware(PlanEdge edge){
-        OffsetDateTime tripStartHour = edge.node().legs().getFirst().from().departure().scheduledTime();
         List<Leg> filteredLegs = new ArrayList<>();
         IntStream.range(0, edge.node().legs().size())
         .forEach(i -> {
@@ -138,7 +137,8 @@ public class PlanConnectionMiddleware {
             return null;
         }
         PlanEdge newEdge = edge.withLegs(filteredLegs);
-        OffsetDateTime tripEndHour = edge.node().legs().getLast().to().arrival().scheduledTime();
+        OffsetDateTime tripStartHour = newEdge.node().legs().getFirst().from().departure().estimated().time();
+        OffsetDateTime tripEndHour = newEdge.node().legs().getLast().to().arrival().estimated().time();
         return newEdge.withStart(tripStartHour).withEnd(tripEndHour);
     }
 }

@@ -37,6 +37,8 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
 
     //If there is no BUS or TRAM leg
     const noBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
+
+
     function getRoute(legs : Leg[]){
         const routes =  legs.map((leg) => {
             const icon = getIcon(leg.mode);
@@ -47,7 +49,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                 </div>
                 <div className="connection-transit connection-route-item">
                     <ChevronsRightIcon />
-                    <p>{getTimeDiff(leg.from.departure!.scheduledTime, leg.to.arrival!.scheduledTime)} min</p>
+                    <p>{getTimeDiff(leg.from.departure!.estimated.time, leg.to.arrival!.estimated.time)} min</p>
                 </div>
             </>
         });
@@ -104,12 +106,12 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
             depColor = "red"
         }
         if(departureDelay === 0){
-            return <strong>{departuresIn<60 ? departuresIn + " min" : extractHour(edge.node.legs[0].from.departure!.scheduledTime)}</strong>
+            return <strong>{departuresIn<60 ? (departuresIn==0 ? "<1min" : departuresIn + " min") : extractHour(edge.node.legs[0].from.departure!.estimated.time)}</strong>
         }
         return (
             <>
                 <div style={{color:depColor}}>{`+ ${departureDelay}`}</div>
-                <strong>{departuresIn + " min"}</strong>
+                <strong>{(departuresIn==0 ? "<1min" : departuresIn + " min")}</strong>
             </>
         )
     }
