@@ -16,6 +16,8 @@ import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInputBarStore.ts";
 import "./TripSearchPanelComponent.css";
 import "../UserPanelComponent.css";
+import {filterStore} from "../MarkersListPanelComponent/FilterPanelComponent/FilterStore.ts";
+import {MarkerFilter} from "../../../utils/MarkerFilter.ts";
 
 export interface TripSearchPanelComponentProps {
     startInput: string;
@@ -168,11 +170,10 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
             tripLinesStore.clearTrips();
             fetchConnection(searchedTrip[0], searchedTrip[1])
                 .then((result) => {
-                    connectionStore.setPlanConnection(result.planConnection);
-                    result?.planConnection.edges.forEach((edge: PlanEdge, index: number) => {
+                    result?.planConnection.edges.forEach((edge: PlanEdge) => {
                         if (edge.node.legs) {
                             edge.node.legs.forEach((leg: Leg) => {
-                                tripLinesStore.addTrip(index, legToTripLine(leg));
+                                tripLinesStore.addTrip(edge.node.id, legToTripLine(leg));
                             })
                         }
                     })
@@ -204,7 +205,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                              transition: "0.5s"
                          } : {}}
                     >
-                        <div id="source-ellipse-icon" className="ellipse"/>
+                        <div id={"source-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="start"
                             className="search-bar-input"
@@ -213,7 +214,10 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                             onBlur={() => handleInputBlur(MarkerAction.START)}
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => {
-                                // setActiveElement(MarkerAction.START);
+                                setInputText(startInput);
+                                setView(Views.MARKERS);
+                                filterStore.setFilter(MarkerFilter.ALL)
+                                // setActiveElement(MarkerAction.START); //TODO USED BY RYSIEK
                                 activeTripSearchInputBarStore.setActiveInputBar(MarkerAction.START);
                                 setInputText(startInput)
                             }
@@ -227,7 +231,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                              transition: "0.5s"
                          } : {}}
                     >
-                        <div id="destination-ellipse-icon" className="ellipse"/>
+                        <div id={"destination-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="destination"
                             ref={(input) => {
@@ -242,6 +246,8 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                                 // setActiveElement(MarkerAction.DESTINATION);
                                 activeTripSearchInputBarStore.setActiveInputBar(MarkerAction.DESTINATION);
                                 setInputText(destinationInput);
+                                // setView(Views.MARKERS); //TODO Used by rysiek
+                                // filterStore.setFilter(MarkerFilter.ALL);
                             }}
                         />
                     </div>

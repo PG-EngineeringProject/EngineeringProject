@@ -8,4 +8,5 @@ export interface Place{
     stop: StopMin
     departure? : LegTime,
     arrival? : LegTime,
+    delay?: number
 }

@@ -1,89 +1,120 @@
 import '../ConnectionComponent.css';
 
 import ConnectionListItemComponent from "./ConnectionListItemComponent.tsx";
-import {useEffect, useSyncExternalStore} from "react";
+import {useEffect, useState, useSyncExternalStore} from "react";
+import {fetchConnection, fetchConnectionPage} from "../../../utils/Fetch.ts";
 import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
+import {edgesStore} from "../../../stores/EdgesStore.ts";
+import {useInView} from "react-intersection-observer";
+import { pageInfoStore } from '../../../stores/PageInfoStore.ts';
 import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
-import {useViewContext} from "../../../contexts/ViewContext.ts";
-import {connectionStore} from "../../../stores/ConnectionStore.ts";
-import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
-import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
-import {Views} from "../../../utils/Views.ts";
-import {fetchConnection} from "../../../utils/Fetch.ts";
-import {delayStore} from "../../../stores/DelayStore.ts";
+import type {Leg} from "../../../models/connection/Leg.ts";
+import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
+import {legToTripLine} from "../../../models/line/TripLine.ts";
 
-
-function compareDepartures(a: PlanEdge, b: PlanEdge) {
-    const aDep = new Date(a.node.start).getTime();
-    const bDep = new Date(b.node.start).getTime();
-    if (aDep === bDep) {
-        return 0;
-    } else if (aDep < bDep) {
-        return -1;
-    } else {
-        return 1;
-    }
+type ConnectionListPanelComponentProps = {
+    first: number;
+    updateFirst: () => void;
+    displaySize: number;
+    updateDisplaySize: ()=>void;
 }
 
-function ConnectionListPanelComponent() {
-    const [, setView] = useViewContext();
-    const connection = useSyncExternalStore(
-        connectionStore.subscribe,
-        connectionStore.getSnapshot
-    )
-
-    const selectedMarker = useSyncExternalStore(
-        selectedMarkerStore.subscribe,
-        selectedMarkerStore.getSnapshot
+function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDisplaySize} : ConnectionListPanelComponentProps) {
+    const {ref, inView} = useInView();
+    const [fetchPage, setFetchPage] = useState<boolean>(false);
+    const edges = useSyncExternalStore(
+        edgesStore.subscribe,
+        edgesStore.getSnapshot
     );
-
-    const searchedTrip = useSyncExternalStore(
-        searchedTripStore.subscribe,
-        searchedTripStore.getSnapshot
+    const connectionSearch = useSyncExternalStore(
+        connectionSearchStore.subscribe,
+        connectionSearchStore.getSnapshot
     );
-
-    useEffect(() => {
-        if (searchedTrip[0] == null && searchedTrip[1] == null && selectedMarker == null) {
-            setView(Views.MARKERS);
-        }else if((searchedTrip[0] == null && searchedTrip[1] == null) && selectedMarker != null){
-            setView(Views.ROUTES);
-        }
-    }, [searchedTrip]);
-
+    const pageInfo = useSyncExternalStore(
+        pageInfoStore.subscribe,
+        pageInfoStore.getSnapshot
+    );
     const {
         data: connectionData,
         isLoading: connectionIsLoading,
         isError: connectionIsError,
         error: connectionError,
     } = useQuery({
-        queryKey: ["connection", searchedTrip[0], searchedTrip[1]],
-        queryFn: () => fetchConnection(searchedTrip[0]!, searchedTrip[1]!),
-        refetchInterval: 5000
+        queryKey: ["connection", connectionSearch[0], connectionSearch[1]],
+        queryFn: () => fetchConnection(connectionSearch[0]!, connectionSearch[1]!),
+        refetchInterval: 20000
     });
 
+    const{
+        data: connectionPage,
+        isLoading: connectionPageIsLoading,
+        error: connectionPageError
+    } = useQuery({
+        queryKey: ["connectionPage", connectionSearch[0], connectionSearch[1], pageInfo],
+        queryFn: () => fetchConnectionPage(connectionSearch[0]!, connectionSearch[1]!, pageInfo),
+        enabled: fetchPage
+    })
+
+    // Scheduled fetch
     useEffect(() => {
         if(connectionData !== undefined){
-            let filtered = connectionData!.planConnection;
-            filtered!.edges = filtered!.edges
-                .sort((a,b) => compareDepartures(a,b))
-                .filter((node) => {
-                    return node.node.legs.find((leg) => ['TRAM', 'BUS', 'BICYCLE'].includes(leg.mode))
-                })
-            connectionStore.setPlanConnection(filtered);
-            delayStore.setDelays([...connectionData!.delays])
+            tripLinesStore.clearTrips();
+            connectionData?.planConnection.edges.forEach((edge: PlanEdge) => {
+                if (edge.node.legs) {
+                    edge.node.legs.forEach((leg: Leg) => {
+                        tripLinesStore.addTrip(edge.node.id, legToTripLine(leg));
+                    })
+                }
+            })
+            edgesStore.setEdges(connectionData!.planConnection.edges);
+            pageInfoStore.setPageInfo(connectionData!.planConnection!.pageInfo);
         }
-    }, [connectionData]);
+    }, [connectionData, connectionSearch]);
+
+    //InView-triggered fetch
+    useEffect(() => {
+        if(connectionPage !== undefined && fetchPage){
+            connectionPage?.planConnection.edges.forEach((edge: PlanEdge) => {
+                if (edge.node.legs) {
+                    edge.node.legs.forEach((leg: Leg) => {
+                        tripLinesStore.addTrip(edge.node.id, legToTripLine(leg));
+                    })
+                }
+            })
+            edgesStore.setEdges([...edges, ...connectionPage!.planConnection.edges]);
+            pageInfoStore.setPageInfo(connectionPage!.planConnection.pageInfo)
+            updateFirst();
+            setFetchPage(false);
+        }else if(connectionPageError){
+            console.log("Error fetching connection page");
+        }
+    }, [connectionPage,connectionPageError, connectionSearch, fetchPage, updateFirst, edges]);
+
+
+    //InView displayed list size update
+    useEffect(()=>{
+        if (inView){
+            if(displaySize < first){
+                updateDisplaySize();
+            }else{
+                setFetchPage(true);
+            }
+        }
+    }, [inView, displaySize, updateDisplaySize, first]);
+
 
     if(connectionIsLoading) return <p>Loading connections...</p>
-    if(connectionIsError) return <p>connectionError</p>
-    if(connection === null) return <p>Brak dostępnych przejazdów</p>
+    if(connectionIsError) return <p>{`Error fetching connections: ${connectionError}`}</p>
+    if(edges.length === 0) return <p>Brak dostępnych przejazdów</p>
 
     return (
         <div className="connection-list-container">
-            {connection.edges.map((edge, index) => {
-                return <ConnectionListItemComponent edge={edge} resultIndex={index}/>
+            {(edges.slice(0, (displaySize))).map((edge) => {
+                return <ConnectionListItemComponent key={edge.node.id} edge={edge}/>
             })}
+            {connectionPageIsLoading && <div style={{color:"white"}}>Loading...</div>}
+            <div style={{color:"#1f1f1f"}} ref={ref}>.</div>
         </div>
     );
 }

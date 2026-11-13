@@ -80,7 +80,7 @@ function RoutesListPanelComponent() {
         refetchInterval: 20000,
         enabled: active && isBikeStation(selectedMarker)
     });
-
+    console.log('Selected marker id: ' + selectedMarker?.id);
     const {
         data: tripData,
     } = useQuery({
@@ -105,7 +105,7 @@ function RoutesListPanelComponent() {
     useEffect(() => {
         if (tripId && tripData) {
             tripLinesStore.clearTrips();
-            console.log(tripData);
+            //console.log(tripData);
             const trip = tripData as Trip;
             tripLinesStore.setSingleTrip(tripToTripLine(trip));
             activeTripStore.setActiveTrip(0);
@@ -118,7 +118,7 @@ function RoutesListPanelComponent() {
             setActive(false);
         } else {
             setActive(true);
-            console.log("Departures not present yet...");
+            //console.log("Departures not present yet...");
         }
     }, [departuresData, selectedMarker]);
 
