@@ -19,6 +19,7 @@
     "leaflet-polylinedecorator": "^1.6.0",
     "leaflet.markercluster": "^1.5.3",
     "lucide-react": "^1.46.0",
+    "playwright": "^1.65.0",
     "react": "^19.0.0-rc.1",
     "react-dom": "^19.0.0-rc.1",
     "react-intersection-observer": "^11.0.1",
