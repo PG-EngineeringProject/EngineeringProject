@@ -56,6 +56,7 @@ function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
                 maxClusterRadius={300}
                 disableClusteringAtZoom={map.getMaxZoom()}
                 showCoverageOnHover={false}
+                spiderfyOnMaxZoom={false}
                 chunkedLoading={true}
             >
                 {markersList}
