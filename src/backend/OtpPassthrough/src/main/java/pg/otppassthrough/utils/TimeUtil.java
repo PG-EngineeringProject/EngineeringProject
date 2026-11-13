@@ -33,4 +33,8 @@ public class TimeUtil {
         return moment.plus(Duration.ofMinutes(minutes));
     }
 
+    public static long toMinutes(long seconds){
+        int rounding = ((seconds%60) >= 30 ? 1 : 0);
+        return (seconds/60) + rounding;
+    }
 }

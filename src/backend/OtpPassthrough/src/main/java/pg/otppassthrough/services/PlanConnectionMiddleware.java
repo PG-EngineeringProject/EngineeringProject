@@ -81,7 +81,7 @@ public class PlanConnectionMiddleware {
                                 }
                                 OffsetDateTime nStart = TimeUtil.addSeconds(leg.from().departure().scheduledTime(), delay);
                                 OffsetDateTime nEnd = TimeUtil.addSeconds(leg.to().arrival().scheduledTime(), delay);
-                                return leg.withDepartureEstimated(nStart, delay).withArrivalEstimated(nEnd, delay);
+                                return leg.withDepartureEstimated(nStart, TimeUtil.toMinutes(delay)).withArrivalEstimated(nEnd, TimeUtil.toMinutes(delay));
                             }).toList();
                     return edge.withLegs(legs);
                 }).toList();
@@ -118,7 +118,7 @@ public class PlanConnectionMiddleware {
                 filteredLegs.addLast(leg);
                 return;
             }
-            if(filteredLegs.getFirst() == null) return;
+            if(filteredLegs.getFirst() == null || filteredLegs.get(i-1) == null) return;
             arr = filteredLegs.get(i-1).to().arrival().estimated().time();
             dep = leg.from().departure().estimated().time();
             long timeDiff = TimeUtil.getTimeDiff(arr, dep); //in Minutes

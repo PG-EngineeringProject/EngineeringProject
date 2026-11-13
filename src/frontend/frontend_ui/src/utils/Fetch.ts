@@ -85,12 +85,12 @@ export async function fetchRouteDetails(routeName?: string): Promise<Route> {
 export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace, first:number = 5, searchWindow:string = "PT2H") : Promise<PlanConnectionPayload | null>{
     console.log("Fetchning connections")
     console.log(origin, destination);
-    const response = await axios.get<PlanConnectionPayload>(
+    const response = await fetch(
         `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originName=${origin.name}&destinationName=${destination.name}&searchWindow=${searchWindow}&first=${first}`)
-    if(response.status !== 200){
+    if(!response.ok){
         throw new Error("Error during connection establishing");
     }
-    return response.data as PlanConnectionPayload;
+    return await response.json() as PlanConnectionPayload;
 }
 
 export async function fetchConnectionPage(origin : MarkerPlace, destination : MarkerPlace,  pageInfo: PageInfo|null, first:number = 10, searchWindow:string = "PT5H"): Promise<PlanConnectionPayload | null>{
