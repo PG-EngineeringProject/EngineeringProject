@@ -7,6 +7,7 @@ import type {MarkerPlace} from "../models/MarkerPlace.ts";
 import type {Schedule} from "../models/Schedule.ts";
 import type {PlanConnectionPayload} from "../models/connection/PlanConnectionPayload.ts";
 import type {PageInfo} from "../models/connection/PageInfo.ts";
+import type {BikeStation} from "../models/BikeStation.ts";
 
 export async function fetchPosition(tripId: string): Promise<VehiclePosition> {
     if (!tripId) throw new Error("tripId is null");
@@ -81,7 +82,9 @@ export async function fetchRouteDetails(routeName?: string): Promise<Route> {
     return res.json();
 }
 
-export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace, first:number = 10, searchWindow:string = "PT5H") : Promise<PlanConnectionPayload | null>{
+export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace, first:number = 5, searchWindow:string = "PT2H") : Promise<PlanConnectionPayload | null>{
+    console.log("Fetchning connections")
+    console.log(origin, destination);
     const response = await axios.get<PlanConnectionPayload>(
         `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originName=${origin.name}&destinationName=${destination.name}&searchWindow=${searchWindow}&first=${first}`)
     if(response.status !== 200){

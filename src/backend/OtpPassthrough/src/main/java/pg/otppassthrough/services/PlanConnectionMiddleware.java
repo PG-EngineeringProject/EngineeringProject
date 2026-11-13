@@ -29,6 +29,7 @@ public class PlanConnectionMiddleware {
     /// 3. Checks whether first or last leg of an edge is corrupted (A -> A transition). If this is the case it removes the leg.
     /// 4. Generates unique ID for each edge.
     ///
+    //TODO Change Electric Bike to bikeStation name
     public List<PlanEdge> initMiddleware(List<PlanEdge> edges){
        var result =  edges
                 .stream()

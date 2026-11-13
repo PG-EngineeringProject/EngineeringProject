@@ -18,6 +18,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class PlanController {
     private final PlanConnectionService planConnectionService;
+    private final Logger logger = LoggerFactory.getLogger(PlanController.class);
 
     @GetMapping
     public ResponseEntity<?> getConnectionPlans(
@@ -40,6 +41,7 @@ public class PlanController {
             Map<String, Object> result = planConnectionService.getConnectionPlan(planConnectionRequest);
             return ResponseEntity.ok(result);
         }catch (Exception e){
+            logger.error("Error getting connection plan for " + originName + " " + destinationName+". " + e.getMessage());
             return ResponseEntity.notFound().build();
         }
     }

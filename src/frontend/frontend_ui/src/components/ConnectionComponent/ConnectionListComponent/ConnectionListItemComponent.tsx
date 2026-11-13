@@ -5,26 +5,22 @@ import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../../models/connection/Leg.ts";
 import ConnectionDetailsComponent from "../ConnectionDetailsComponent/ConnectionDetailsComponent.tsx";
 import {
-    areDayEquals,
-    extractHour,
-    formatDate,
-    getDelay,
     getIcon,
-    getTimeDiff
 } from "../../../utils/ConnectionUtils.tsx";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
-import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
+import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
+import {areDayEquals, extractHour, formatDate, getDelay, getTimeDiff} from "../../../utils/TimeUtils.ts";
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;
 }
 
 function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
-    const connectionSearch = useSyncExternalStore(
-        connectionSearchStore.subscribe,
-        connectionSearchStore.getSnapshot
+    const searchedTrip = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        searchedTripStore.getSnapshot
     );
     const activeTrip = useSyncExternalStore(
         activeTripStore.subscribe,
@@ -121,7 +117,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         >
             <div className="connection-summary-container">
                 <div className="connection-stop-item">
-                    <div className="connection-stop-name">{connectionSearch[0]!.name}</div>
+                    <div className="connection-stop-name">{searchedTrip[0]!.name}</div>
                     {!isToday && <div>{formatDate(edge.node.start)}</div>}
                 </div>
                 <div className="connection-routes-container">
@@ -141,7 +137,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                     </div>
                 </div>
                 <div className="connection-stop-item">
-                    <div className="connection-stop-name">{connectionSearch[1]!.name}</div>
+                    <div className="connection-stop-name">{searchedTrip[1]!.name}</div>
                 </div>
                 <ConnectionDetailsComponent detailsStyling={detailsStyling}/>
             </div>

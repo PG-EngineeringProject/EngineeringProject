@@ -44,7 +44,7 @@ public class StopsRepository {
     private final ObjectMapper objectMapper= new ObjectMapper();;
 
 
-    public StopsRepository(@Value("localhost") String host, @Value("6379") int port,HttpGraphQlClient graphQlClient) {
+    public StopsRepository(@Value("${spring.data.redis.host}") String host, @Value("${spring.data.redis.port}") int port,HttpGraphQlClient graphQlClient) {
         this.graphQlClient =  graphQlClient;
         RedisURI redisURI = RedisURI.Builder.redis(host, port).build();
         RedisClient redisClient = RedisClient.create(redisURI);

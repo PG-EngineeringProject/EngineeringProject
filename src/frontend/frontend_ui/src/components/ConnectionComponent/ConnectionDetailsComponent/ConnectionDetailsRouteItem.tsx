@@ -1,7 +1,8 @@
 import {MoveDown} from "lucide-react";
 import type {Leg} from "../../../models/connection/Leg.ts";
-import {getDelay, getIcon, getTimeDiff} from "../../../utils/ConnectionUtils.tsx";
+import {getIcon} from "../../../utils/ConnectionUtils.tsx";
 import '../ConnectionComponent.css';
+import {getDelay, getTimeDiff} from "../../../utils/TimeUtils.ts";
 
 export interface ConnectionDetailsRouteItemProps {
     leg: Leg;
@@ -30,9 +31,7 @@ function ConnectionDetailsRouteItem({leg}: ConnectionDetailsRouteItemProps) {
                 <strong>{leg.route ? leg.route.shortName : ''}</strong>
                 {getIcon(leg.mode)}
             </div>
-            {/*{getDelayInfo()}*/}
-            <div className="transit-delay" style={{color: "red"}}>{"+ " + 3 + " min"}</div>
-            <div className="transit-delay" style={{color: "#03e203"}}>{"- " + 3 + " min"}</div>
+            {getDelayInfo()}
         </div>
     );
 }

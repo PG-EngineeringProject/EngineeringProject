@@ -3,7 +3,6 @@ import '../ConnectionComponent.css';
 import ConnectionListItemComponent from "./ConnectionListItemComponent.tsx";
 import {useEffect, useState, useSyncExternalStore} from "react";
 import {fetchConnection, fetchConnectionPage} from "../../../utils/Fetch.ts";
-import {connectionSearchStore} from "../../../stores/ConnectionSearchStore.ts";
 import {useQuery} from "@tanstack/react-query";
 import {edgesStore} from "../../../stores/EdgesStore.ts";
 import {useInView} from "react-intersection-observer";
@@ -12,6 +11,7 @@ import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../../models/connection/Leg.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 import {legToTripLine} from "../../../models/line/TripLine.ts";
+import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 
 type ConnectionListPanelComponentProps = {
     first: number;
@@ -27,9 +27,9 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         edgesStore.subscribe,
         edgesStore.getSnapshot
     );
-    const connectionSearch = useSyncExternalStore(
-        connectionSearchStore.subscribe,
-        connectionSearchStore.getSnapshot
+    const searchedTrip = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        searchedTripStore.getSnapshot
     );
     const pageInfo = useSyncExternalStore(
         pageInfoStore.subscribe,
@@ -41,8 +41,8 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         isError: connectionIsError,
         error: connectionError,
     } = useQuery({
-        queryKey: ["connection", connectionSearch[0], connectionSearch[1]],
-        queryFn: () => fetchConnection(connectionSearch[0]!, connectionSearch[1]!),
+        queryKey: ["connection", searchedTrip[0], searchedTrip[1]],
+        queryFn: () => fetchConnection(searchedTrip[0]!, searchedTrip[1]!),
         refetchInterval: 20000
     });
 
@@ -51,8 +51,8 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         isLoading: connectionPageIsLoading,
         error: connectionPageError
     } = useQuery({
-        queryKey: ["connectionPage", connectionSearch[0], connectionSearch[1], pageInfo],
-        queryFn: () => fetchConnectionPage(connectionSearch[0]!, connectionSearch[1]!, pageInfo),
+        queryKey: ["connectionPage", searchedTrip[0], searchedTrip[1], pageInfo],
+        queryFn: () => fetchConnectionPage(searchedTrip[0]!, searchedTrip[1]!, pageInfo),
         enabled: fetchPage
     })
 
@@ -70,7 +70,7 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
             edgesStore.setEdges(connectionData!.planConnection.edges);
             pageInfoStore.setPageInfo(connectionData!.planConnection!.pageInfo);
         }
-    }, [connectionData, connectionSearch]);
+    }, [connectionData, searchedTrip]);
 
     //InView-triggered fetch
     useEffect(() => {
@@ -89,7 +89,7 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         }else if(connectionPageError){
             console.log("Error fetching connection page");
         }
-    }, [connectionPage,connectionPageError, connectionSearch, fetchPage, updateFirst, edges]);
+    }, [connectionPage,connectionPageError, searchedTrip, fetchPage, updateFirst, edges]);
 
 
     //InView displayed list size update
@@ -102,7 +102,6 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
             }
         }
     }, [inView, displaySize, updateDisplaySize, first]);
-
 
     if(connectionIsLoading) return <p>Loading connections...</p>
     if(connectionIsError) return <p>{`Error fetching connections: ${connectionError}`}</p>

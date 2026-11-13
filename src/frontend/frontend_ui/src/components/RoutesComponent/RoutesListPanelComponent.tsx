@@ -108,7 +108,7 @@ function RoutesListPanelComponent() {
             //console.log(tripData);
             const trip = tripData as Trip;
             tripLinesStore.setSingleTrip(tripToTripLine(trip));
-            activeTripStore.setActiveTrip(0);
+            activeTripStore.setActiveTrip("");
         }
     }, [tripData, tripId]);
 
