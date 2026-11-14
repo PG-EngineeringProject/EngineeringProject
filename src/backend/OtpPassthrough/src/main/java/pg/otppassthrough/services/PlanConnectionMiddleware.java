@@ -102,6 +102,10 @@ public class PlanConnectionMiddleware {
             if(i == 0){
                 dep = leg.from().departure().estimated().time();
                 arr = leg.to().arrival().estimated().time();
+                if (edge.node().legs().size() == 1) {
+                    filteredLegs.addLast(leg);
+                    return;
+                }
                 OffsetDateTime followingDep = edge.node().legs().get(i+1).from().departure().estimated().time();
                 if (followingDep.isBefore(arr)) {
                     long transitionDuration = TimeUtil.getTimeDiff(dep, arr) * (-1);
