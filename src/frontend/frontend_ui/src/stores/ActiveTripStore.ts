@@ -1,4 +1,4 @@
-let activeTrip: number | null = null;
+let activeTrip: string | null = null;
 let listeners: (() => void)[] = [];
 
 export const activeTripStore ={
@@ -11,7 +11,7 @@ export const activeTripStore ={
             listeners = listeners.filter((l) => l !== listener);
         }
     },
-    setActiveTrip(num: number) {
+    setActiveTrip(num: string) {
         activeTrip = num;
         emitChange();
     },

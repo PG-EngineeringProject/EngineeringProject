@@ -3,14 +3,15 @@ import {type SetStateAction, useEffect, useState, useSyncExternalStore} from "re
 import {MarkerAction} from "../../../utils/MarkerAction.ts";
 import {Views} from "../../../utils/Views.ts";
 import {useViewContext} from "../../../contexts/ViewContext.ts";
-import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
-import {connectionStore} from "../../../stores/ConnectionStore.ts";
+import type {Leg} from "../../../models/connection/Leg.ts";
+import {legToTripLine} from "../../../models/line/TripLine.ts";
+import {MarkerFilter} from "../../../utils/MarkerFilter.ts";
 import {fetchConnection} from "../../../utils/Fetch.ts";
 import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
+import {filterStore} from "../MarkersListPanelComponent/FilterPanelComponent/FilterStore.ts";
+import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
-import type {Leg} from "../../../models/connection/Leg.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
-import {legToTripLine} from "../../../models/line/TripLine.ts";
 import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
 import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInputBarStore.ts";
@@ -39,11 +40,6 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
         selectedMarkerStore.subscribe,
         selectedMarkerStore.getSnapshot
     );
-    const connection = useSyncExternalStore(
-        connectionStore.subscribe,
-        connectionStore.getSnapshot
-    );
-
     const [view, setView] = useViewContext();
 
     //const [trip, setTrip] = useState<[MarkerPlace|null, MarkerPlace|null]>([null, null])
@@ -76,7 +72,6 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                 switch (activeElement) {
                     case MarkerAction.START:
                         setStartInput(selectedMarker.name);
-
                         searchedTripStore.setTripSource(selectedMarker);
                         selectedMarkerStore.setSelectedMarker(null);
                         if (destinationInput == "") {
@@ -115,7 +110,6 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                         selectedMarkerStore.setSelectedMarker(null);
                         break;
                     default:
-                        // console.log("SETTING ROUTES VIEW")
                         setView(Views.ROUTES);
                         break;
                 }
@@ -166,17 +160,6 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
         if (searchedTrip[0] != null && searchedTrip[1] != null) {
             selectedMarkerStore.setSelectedMarker(null);
             tripLinesStore.clearTrips();
-            fetchConnection(searchedTrip[0], searchedTrip[1])
-                .then((result) => {
-                    connectionStore.setPlanConnection(result.planConnection);
-                    result?.planConnection.edges.forEach((edge: PlanEdge, index: number) => {
-                        if (edge.node.legs) {
-                            edge.node.legs.forEach((leg: Leg) => {
-                                tripLinesStore.addTrip(index, legToTripLine(leg));
-                            })
-                        }
-                    })
-                });
             setView(Views.CONNECTION);
         }
     }
@@ -204,7 +187,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                              transition: "0.5s"
                          } : {}}
                     >
-                        <div id="source-ellipse-icon" className="ellipse"/>
+                        <div id={"source-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="start"
                             className="search-bar-input"
@@ -213,7 +196,10 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                             onBlur={() => handleInputBlur(MarkerAction.START)}
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => {
-                                // setActiveElement(MarkerAction.START);
+                                setInputText(startInput);
+                                setView(Views.MARKERS);
+                                filterStore.setFilter(MarkerFilter.ALL)
+                                //setActiveElement(MarkerAction.START); //TODO USED BY RYSIEK
                                 activeTripSearchInputBarStore.setActiveInputBar(MarkerAction.START);
                                 setInputText(startInput)
                             }
@@ -227,7 +213,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                              transition: "0.5s"
                          } : {}}
                     >
-                        <div id="destination-ellipse-icon" className="ellipse"/>
+                        <div id={"destination-ellipse-icon"} className={"ellipse"}/>
                         <input
                             id="destination"
                             ref={(input) => {
@@ -239,9 +225,11 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                             onBlur={() => handleInputBlur(MarkerAction.DESTINATION)}
                             onChange={(e) => handleInputChange(e)}
                             onClick={() => {
-                                // setActiveElement(MarkerAction.DESTINATION);
+                                //setActiveElement(MarkerAction.DESTINATION);
                                 activeTripSearchInputBarStore.setActiveInputBar(MarkerAction.DESTINATION);
                                 setInputText(destinationInput);
+                                // setView(Views.MARKERS); //TODO Used by rysiek
+                                // filterStore.setFilter(MarkerFilter.ALL);
                             }}
                         />
                     </div>

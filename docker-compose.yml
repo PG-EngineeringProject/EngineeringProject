@@ -10,7 +10,12 @@ services:
       SPRING_DATA_REDIS_HOST: "redis"
       SPRING_DATA_REDIS_PORT: 6379
       TZ: Europe/Warsaw
-      JAVA_TOOL_OPTIONS: -Duser.timezone=Europe/Warsaw
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Europe/Warsaw --enable-native-access=ALL-UNNAMED
+    depends_on:
+      otp_server:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     networks:
       - app_network
 
@@ -22,22 +27,38 @@ services:
       - "8081:8080"
     environment:
       JAVA_MX: "8g"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/otp/ || wget -q --spider http://localhost:8080/otp/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 60s
     networks:
       - app_network
+
   redis:
     image: redis:alpine
     container_name: redis
     hostname: redis
     ports:
       - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
     networks:
       - app_network
+
   redis_insight:
     image: redis/redisinsight:latest
     container_name: redis_insight
     hostname: redis_insight
     ports:
       - "5540:5540"
+    depends_on:
+      redis:
+        condition: service_healthy
     networks:
       - app_network
 

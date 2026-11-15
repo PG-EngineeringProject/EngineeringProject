@@ -20,7 +20,7 @@ public class VehiclePositionsRepository {
 
     public VehiclePositionsRepository(
             @Value("${spring.data.redis.host}") String redisHost,
-            @Value("${spring.data.redis.port:6379}") int redisPort) {
+            @Value("${spring.data.redis.port}") int redisPort) {
         RedisURI uri = RedisURI.Builder.redis(redisHost, redisPort).build();
         RedisClient client = RedisClient.create(uri);
         StatefulRedisConnection<String, String> connection = client.connect();

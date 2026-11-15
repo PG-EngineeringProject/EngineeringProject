@@ -23,7 +23,6 @@ export function tripToTripLine(trip: Trip): TripLine {
 }
 
 export function legToTripLine(leg: Leg): TripLine {
-    console.log(leg)
     return {
         id: leg.trip ? leg.trip.gtfsId : leg.mode+(Math.random()*100),
         geometryLineEncoded: leg.legGeometry.points,

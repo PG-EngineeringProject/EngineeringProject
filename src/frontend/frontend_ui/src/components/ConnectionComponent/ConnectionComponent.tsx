@@ -9,18 +9,19 @@ import ConnectionListPanelComponent from "./ConnectionListComponent/ConnectionLi
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import {tripStopsStore} from "../../stores/TripStopsStore.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
-import ConnectionDetailsComponent from "./ConnectionDetailsComponent/ConnectionDetailsComponent.tsx";
+import {useState} from "react";
 
 function ConnectionComponent(){
-    const [view, setView] = useViewContext();
+    const [, setView] = useViewContext();
+    const [first, setFirst] = useState(5);
+    const [displaySize, setDisplaySize] = useState<number>(5);
 
-    function renderConnectionView(){
-        switch(view){
-            case Views.CONNECTION_DETAILS:
-                return <ConnectionDetailsComponent />
-            default:
-                return <ConnectionListPanelComponent />
-        }
+    function updateFirst(){
+        setFirst(prev => prev+5);
+    }
+
+    function updateDisplaySize(){
+        setDisplaySize(prev => prev+5);
     }
 
     return (
@@ -39,7 +40,7 @@ function ConnectionComponent(){
                     </ArrowLeft>
                 </div>
                 <div className="connection-container-item">
-                    {renderConnectionView()}
+                    <ConnectionListPanelComponent first={first} updateFirst={updateFirst} displaySize={displaySize} updateDisplaySize={updateDisplaySize}/>
                 </div>
             </div>
         </>

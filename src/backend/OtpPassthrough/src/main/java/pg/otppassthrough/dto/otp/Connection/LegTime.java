@@ -1,6 +1,15 @@
 package pg.otppassthrough.dto.otp.Connection;
 
+import java.time.Duration;
 import java.time.OffsetDateTime;
 
 public record LegTime(RealTimeEstimate estimated, OffsetDateTime scheduledTime) {
+
+    //Delay from Redis is stored in seconds.
+    public LegTime withEstimated(OffsetDateTime time, long delay) {
+        Duration d = Duration.ofMinutes(delay);
+        OffsetDateTime nTime = time.plusMinutes(delay);
+
+        return new LegTime(new RealTimeEstimate(d, nTime), scheduledTime);
+    }
 }
