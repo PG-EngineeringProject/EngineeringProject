@@ -1,5 +1,11 @@
-import {expect, Locator, test} from '@playwright/test';
-import {getMapLocator, getVisibleIndices, moveMapBy, pageLoad} from "./utils";
+import {expect, test} from '@playwright/test';
+import {
+    getAllTypeMarkers,
+    getDirectionVector,
+    getMapLocator, getVisibleIndices,
+    moveMapBy,
+    pageLoad, Point, zoomInMap
+} from "./utils";
 import {fixMapMoveRange, initMapMoveRange} from "./constrains";
 
 test('map zoom test', async ({page}) => {
@@ -75,8 +81,9 @@ test('marker clicking zoom test', async ({page}) => {
 });
 
 test('map moving and zoom in test', async ({page}) => {
-    await pageLoad(page);
+    // test.setTimeout(1 * 60 * 1_000) // 1 minute test timeout
 
+    await pageLoad(page);
     const map = getMapLocator(page);
 
     const mapBox = await map.boundingBox();
@@ -85,34 +92,28 @@ test('map moving and zoom in test', async ({page}) => {
         throw new Error('Map is null');
     }
 
-    const xMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
-    const yMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
-    await moveMapBy(page, mapBox, xMove, yMove);
+    const initXMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
+    const initYMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
+
+    await moveMapBy(page, mapBox, initXMove, initYMove);
 
     await page.waitForTimeout(500);
+    await zoomInMap(page);
+    await page.waitForTimeout(500);
 
-    const zoomInButton = page.getByRole('button', {name: 'Zoom in'}).first();
-    await expect(zoomInButton).toBeVisible();
-    while (!(await zoomInButton.evaluate((el) => el.classList.contains('leaflet-disabled')))) {
-        await zoomInButton.click();
-        await page.waitForTimeout(500);
-    }
-
-    let markers = map.locator('.bus-marker, .tram-marker, .bike-marker');
+    let markers = getAllTypeMarkers(map);
     let visibleMarkersIndices = await getVisibleIndices(markers, mapBox);
-    let fixMoveRangeExpander = 10;
+
+    const directionVector: Point = getDirectionVector({x: initXMove, y: initYMove});
+    const xMove = Math.round(directionVector.x * fixMapMoveRange * -1);
+    const yMove = Math.round(directionVector.y * fixMapMoveRange * -1);
     while (visibleMarkersIndices.length === 0) {
-        const xMove =
-            Math.floor(Math.random() * (2 * fixMapMoveRange + 1 + fixMoveRangeExpander)) - (fixMapMoveRange + fixMoveRangeExpander);
-        const yMove =
-            Math.floor(Math.random() * 2 * fixMapMoveRange + 1 + fixMoveRangeExpander) - (fixMapMoveRange + fixMoveRangeExpander);
         await moveMapBy(page, mapBox, xMove, yMove);
 
         await page.waitForTimeout(500);
-        markers = map.locator('.bus-marker, .tram-marker, .bike-marker');
-        visibleMarkersIndices = await getVisibleIndices(markers, mapBox);
 
-        fixMoveRangeExpander *= 2;
+        markers = getAllTypeMarkers(map);
+        visibleMarkersIndices = await getVisibleIndices(markers, mapBox);
     }
 
     const randomVisibleIndex = visibleMarkersIndices[Math.floor(Math.random() * visibleMarkersIndices.length)];
@@ -126,4 +127,4 @@ test('map moving and zoom in test', async ({page}) => {
 
     const stopName = page.locator('.stop-name');
     console.log('Got into stop: ', await stopName.textContent());
-})
+});
