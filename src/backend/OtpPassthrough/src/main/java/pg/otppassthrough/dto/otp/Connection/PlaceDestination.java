@@ -26,4 +26,14 @@ public record PlaceDestination(String name, StopMin stop, float lat, float lon, 
                a);
    }
 
+   public PlaceDestination withName(String nName){
+        return new PlaceDestination(
+                nName,
+                stop,
+                lat,
+                lon,
+                arrival
+        );
+   }
+
 }

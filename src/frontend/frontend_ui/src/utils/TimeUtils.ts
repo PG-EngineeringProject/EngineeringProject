@@ -61,3 +61,7 @@ export function addMinutes(date : string, minutes : number){
     dateObject.minutes(dateObject.minutes() + minutes);
     return dateObject.toISOString();
 }
+
+export function deleteMinutes(date: string) {
+
+}

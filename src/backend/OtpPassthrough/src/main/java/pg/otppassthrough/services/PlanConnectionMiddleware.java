@@ -42,7 +42,7 @@ public class PlanConnectionMiddleware {
                     List<Leg> nLegs = new ArrayList<>();
                     node.node().legs().forEach(leg -> {
                         if(leg.mode() == Mode.BICYCLE) {
-                            if (leg.from().name().equals("Electric bike")) {
+                            if (Arrays.asList("Electric bike", "Traditional bike").contains(leg.from().name())) {
                                 String stationName = stopsRepository.getStopNameByPosition(leg.from().lat(), leg.from().lon());
                                 if (stationName.isEmpty()) {
                                     try {
@@ -52,7 +52,19 @@ public class PlanConnectionMiddleware {
                                     }
                                 }
                                 leg = leg.withFromName(stationName);
-                                logger.info("'Electric bike' station name changed");
+                                logger.info("Electric bike station name changed");
+                            }
+                            if (Arrays.asList("Electric bike", "Traditional bike").contains(leg.to().name())) {
+                                String stationName = stopsRepository.getStopNameByPosition(leg.to().lat(), leg.to().lon());
+                                if (stationName.isEmpty()) {
+                                    try {
+                                        stationName = stationFinder.findClosestStation(leg.to().lat(), leg.to().lon()).getName();
+                                    } catch (Exception e) {
+                                        return;
+                                    }
+                                }
+                                leg = leg.withToName(stationName);
+                                logger.info("Traditional bike station name changed");
                             }
                         }
                         nLegs.addLast(leg);
@@ -144,7 +156,7 @@ public class PlanConnectionMiddleware {
                 filteredLegs.addLast(leg);
                 return;
             }
-            if(filteredLegs.getFirst() == null || filteredLegs.get(i-1) == null) return;
+            if(filteredLegs.stream().anyMatch(Objects::isNull)) return;
             arr = filteredLegs.get(i-1).to().arrival().estimated().time();
             dep = leg.from().departure().estimated().time();
             long timeDiff = TimeUtil.getTimeDiff(arr, dep); //in Minutes

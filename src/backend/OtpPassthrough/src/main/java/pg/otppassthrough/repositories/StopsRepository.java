@@ -89,7 +89,7 @@ public class StopsRepository {
         }
     }
 
-    @Scheduled(fixedRate = timeIntervalMiliseconds)
+    @Scheduled(fixedRate = timeIntervalMiliseconds, initialDelay = 15_000)
     public void onApplicationEvent(){
         List<Stop> stops = graphQlClient
                 .documentName("stops")
