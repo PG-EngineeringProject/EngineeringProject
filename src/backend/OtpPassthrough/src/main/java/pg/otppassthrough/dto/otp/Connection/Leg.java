@@ -26,5 +26,9 @@ public record Leg(Mode mode, PlaceOrigin from, PlaceDestination to, Route route,
         return new Leg(mode, from, nTo, route, legGeometry, trip);
     }
 
+    public Leg withFromName(String name){
+        PlaceOrigin nFrom = from.withName(name);
+        return new Leg(mode, nFrom, to, route, legGeometry, trip);
+    }
 
 }

@@ -1,6 +1,8 @@
 package pg.otppassthrough.services;
 
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import pg.otppassthrough.dto.otp.Connection.Leg;
 import pg.otppassthrough.dto.otp.Connection.Mode;
@@ -10,6 +12,7 @@ import pg.otppassthrough.dto.otp.Trip.TripDelay;
 import pg.otppassthrough.repositories.StopsRepository;
 import pg.otppassthrough.repositories.VehiclePositionsRepository;
 import pg.otppassthrough.utils.ItineraryPrototype;
+import pg.otppassthrough.utils.StationFinder;
 import pg.otppassthrough.utils.TimeUtil;
 
 import java.time.OffsetDateTime;
@@ -21,8 +24,8 @@ import java.util.stream.IntStream;
 public class PlanConnectionMiddleware {
     private final StopsRepository stopsRepository;
     private final VehiclePositionsRepository vehiclePositionsRepository;
-
-
+    private final StationFinder stationFinder;
+    private final Logger logger = LoggerFactory.getLogger(PlanConnectionMiddleware.class);
     ///
     /// 1. Replaces 'Origin', 'Destination' names for actual stop names
     /// 2. Filters edges that has only walking Legs (No TRAM, BUS, BICYCLE)
@@ -36,6 +39,25 @@ public class PlanConnectionMiddleware {
                 //Eliminate walking edge
                 .filter(edge -> edge.node().legs().stream().anyMatch(leg -> Arrays.asList("TRAM","BUS","BICYCLE").contains(leg.mode().name())))
                 .map(node -> {
+                    List<Leg> nLegs = new ArrayList<>();
+                    node.node().legs().forEach(leg -> {
+                        if(leg.mode() == Mode.BICYCLE) {
+                            if (leg.from().name().equals("Electric bike")) {
+                                String stationName = stopsRepository.getStopNameByPosition(leg.from().lat(), leg.from().lon());
+                                if (stationName.isEmpty()) {
+                                    try {
+                                        stationName = stationFinder.findClosestStation(leg.from().lat(), leg.from().lon()).getName();
+                                    } catch (Exception e) {
+                                        return;
+                                    }
+                                }
+                                leg = leg.withFromName(stationName);
+                                logger.info("'Electric bike' station name changed");
+                            }
+                        }
+                        nLegs.addLast(leg);
+                    });
+                    node = node.withLegs(nLegs);
                     String startStopTo = node.node().legs().getFirst().to().name();
                     String startStopFrom = node.node().legs().getFirst().from().name();
                     String endStopTo = node.node().legs().getLast().to().name();
