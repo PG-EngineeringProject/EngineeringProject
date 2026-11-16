@@ -1,5 +1,5 @@
 import {expect, Locator, Page} from "@playwright/test";
-import {appUrl, pageLoadingTimeout} from "./constrains";
+import {appUrl, initMapMoveRange, pageLoadingTimeout} from "./constrains";
 
 export interface Box {
     x: number;
@@ -96,8 +96,44 @@ export function getDirectionVector(offsetPoint: Point) {
     return vector;
 }
 
+export async function zoomInMapOnRandomPosition(page: Page, mapBox: { x: number; y: number; width: number; height: number }) {
+    const initXMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
+    const initYMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
+
+    await moveMapBy(page, mapBox, 15, 85);
+    await moveMapBy(page, mapBox, initXMove, initYMove);
+
+    await page.waitForTimeout(500);
+    await zoomInMap(page);
+    await page.waitForTimeout(500);
+
+    return getDirectionVector({x: initXMove, y: initYMove});
+}
+
+export async function clickOnRandomVisibleMarker(visibleMarkersIndices: any[] | number[], markers: Locator, page: Page) {
+    const randomVisibleIndex = visibleMarkersIndices[Math.floor(Math.random() * visibleMarkersIndices.length)];
+    const targetMarker = markers.nth(randomVisibleIndex);
+
+    await targetMarker.click();
+    await page.waitForTimeout(500);
+
+    const routesPanelLocator = page.locator('.user-panel-routes-container');
+    await expect(routesPanelLocator).toBeVisible();
+
+    const stopName = page.locator('.stop-name');
+    return stopName;
+}
+
 export function getAllTypeMarkers(map: Locator) {
     return map.locator('.bus-marker, .tram-marker, .bike-marker');
+}
+
+export function getTramMarkers(map: Locator) {
+    return map.locator('.tram-marker');
+}
+
+export function getBusMarkers(map: Locator) {
+    return map.locator('.bus-marker');
 }
 
 export function getStopMarkers(map: Locator) {

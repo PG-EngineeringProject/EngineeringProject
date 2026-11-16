@@ -88,11 +88,14 @@ function VehiclePositionComponent({tripId}: VehiclePositionComponentProps) {
             <Popup
                 closeButton={false}>
                 <div className={"vehicle-position-popup-container"}>
-                    <span className={"vehicle-position-popup-headsign"}>
+                    <span
+                        data-testid="vehicle-position-popup-headsign"
+                        className={"vehicle-position-popup-headsign"}>
                         {vehiclePosition.headsign}
                     </span>
 
                     <div
+                        data-testid='vehicle-position-popup-number'
                         className={`route-popup-info ${route.shortName.startsWith("N") ? `number_Night_${route.mode}` :
                                     route.shortName.startsWith("T") || (route.shortName.startsWith("9") && route.shortName.length > 1) ? `number_SubTram_${route.mode}` :
                                         route.shortName.startsWith("6") && route.shortName.length > 1 ? `number_Season_${route.mode}` :
