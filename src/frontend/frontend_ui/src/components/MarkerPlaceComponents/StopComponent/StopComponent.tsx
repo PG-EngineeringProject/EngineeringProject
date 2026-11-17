@@ -165,6 +165,7 @@ export const StopComponent = memo(function StopComponent({
 
     if ((isSelected && forceVisibility) || isSearchedTripSource || isSearchedTripDestination) {
         return <Marker
+            key={stop.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(stop, ICON_CONFIG.BIG_SIZE, true)}
@@ -175,6 +176,7 @@ export const StopComponent = memo(function StopComponent({
 
     if (inTripStops) {
         return <Marker
+            key={stop.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(stop, ICON_CONFIG.MIDDLE_SIZE, true)}
@@ -185,6 +187,7 @@ export const StopComponent = memo(function StopComponent({
 
     return (
         <Marker
+            key={stop.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(stop, ICON_CONFIG.SMALL_SIZE)}

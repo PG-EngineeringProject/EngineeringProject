@@ -141,18 +141,20 @@ body,
     --secondary-background-hover-color: rgb(78, 78, 78);
     --icon-background-color: rgb(103, 103, 103);
 
-    background-color: var(--primary-background-color);
+    --popup-color: rgb(98 98 98);
+
+    /*background-color: var(--primary-background-color);*/
 }
 
 
 .leaflet-popup-content-wrapper {
-    background-color: var(--secondary-background-hover-color);
+    background-color: var( --popup-color);
     color: rgb(255, 255, 255);
     border-radius: 8px;
 }
 
 .leaflet-popup-tip {
-    background-color: var(--secondary-background-hover-color);
+    background-color: var( --popup-color);
 }
 
 .error-message{

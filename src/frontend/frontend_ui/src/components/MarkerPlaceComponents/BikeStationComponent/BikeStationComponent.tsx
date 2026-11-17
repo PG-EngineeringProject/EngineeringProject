@@ -126,6 +126,7 @@ export const BikeStationComponent = memo(function BikeStationComponent({
 
     if (forceVisibility) {
         return <Marker
+            key={bikeStation.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(ICON_CONFIG.BIG_SIZE, true)}
@@ -136,6 +137,7 @@ export const BikeStationComponent = memo(function BikeStationComponent({
 
     return (
         <Marker
+            key={bikeStation.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(ICON_CONFIG.SMALL_SIZE)}

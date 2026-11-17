@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "codegen": "playwright codegen http://localhost:3000"
   },
   "dependencies": {
     "@mapbox/polyline": "^1.2.1",
@@ -19,6 +20,7 @@
     "leaflet.markercluster": "^1.5.3",
     "lucide-react": "^1.46.0",
     "moment": "^2.31.0",
+    "playwright": "^1.65.0",
     "react": "^19.0.0-rc.1",
     "react-dom": "^19.0.0-rc.1",
     "react-intersection-observer": "^11.0.1",
@@ -31,6 +33,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.0",
     "@types/geojson": "^7946.0.16",
     "@types/leaflet": "^1.9.22",
     "@types/leaflet-polylinedecorator": "^1.6.5",
@@ -45,7 +48,7 @@
     "eslint-plugin-react-refresh": "^0.5.4",
     "globals": "^17.11.0",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.67.0",
+    "typescript-eslint": "^8.36.0",
     "vite": "^8.2.2"
   }
 }
