@@ -1,9 +1,13 @@
 import "./FilterPanelComponent.css";
 import {MarkerFilter} from "../../../../utils/MarkerFilter.ts";
 import {filterStore} from "./FilterStore.ts"
+import { useSyncExternalStore } from "react";
 
 function FilterPanelComponent() {
-
+    const filter = useSyncExternalStore(
+        filterStore.subscribe,
+        filterStore.getSnapshot
+    )
     return (
         <div
             className={"user-panel-subcomponent"}
@@ -15,6 +19,7 @@ function FilterPanelComponent() {
             <div className={"buttons-board"}>
                 <div>
                     <button
+                        style={filter===MarkerFilter.ALL ? { backgroundColor: "#3f3f3f" } : {}}
                         className={"filter-button all"}
                         onClick={() => filterStore.setFilter(MarkerFilter.ALL)}
                     >
@@ -23,6 +28,7 @@ function FilterPanelComponent() {
                 </div>
                 <div>
                     <button
+                        style={filter===MarkerFilter.BUS ? { border:"3px solid #1E90FF",transition:"0.1s" } : {}}
                         className={"filter-button bus"}
                         onClick={() => filterStore.setFilter(MarkerFilter.BUS)}
                     >
@@ -31,6 +37,7 @@ function FilterPanelComponent() {
                 </div>
                 <div>
                     <button
+                        style={filter===MarkerFilter.TRAM ? { border:"3px solid #FF0000", transition:"0.1s" } : {}}
                         className={"filter-button tram"}
                         onClick={() => filterStore.setFilter(MarkerFilter.TRAM)}
                     >
@@ -39,6 +46,7 @@ function FilterPanelComponent() {
                 </div>
                 <div>
                     <button
+                        style={filter===MarkerFilter.BIKE ? { border: "3px solid #FFA500",transition:"0.1s" } : {}}
                         className={"filter-button bike"}
                         onClick={() => filterStore.setFilter(MarkerFilter.BIKE)}
                     >

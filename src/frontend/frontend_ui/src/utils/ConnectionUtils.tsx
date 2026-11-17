@@ -3,13 +3,13 @@ import '../components/ConnectionComponent/ConnectionComponent.css';
 export function getIcon(mode:string){
     switch(mode){
         case 'WALK':
-            return <FootprintsIcon color="yellow"/>
+            return <FootprintsIcon color="var(--foot-color)"/>
         case 'BUS':
-            return <BusFront color={"blue"}/>
+            return <BusFront color={"var(--bus-color)"}/>
         case 'TRAM':
-            return <TramFront color={"red"}/>
+            return <TramFront color={"var(--tram-color)"}/>
         case 'BICYCLE':
-            return <BikeIcon color="#fab14d"/>
+            return <BikeIcon color="var(--bike-color)"/>
         default:
             return <EllipsisIcon/>
     }

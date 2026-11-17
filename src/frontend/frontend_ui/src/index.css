@@ -90,10 +90,11 @@ body,
 }
 
 :root {
-    --tram-color: rgb(200 23 23);
+    --foot-color: #f8f800;
+    --tram-color: #FF0000;
     --tram-color-background: rgb(120 0 0);
-    --bus-color: rgb(0 100 184);
-    --bus-color-background: rgb(0 32 114);
+    --bus-color: #00BFFF;
+    --bus-color-background: #005A9C;
     --bike-color: rgb(253 163 42);
     --bike-color-background: rgb(110 52 0);
     --bike-electric-color: rgb(31 197 94);

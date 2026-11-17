@@ -226,7 +226,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                         alignItems: "center",
                     }}>
                     <button
-                        className={"button"}
+                        className="button"
                         onClick={handleChangeClick}>
                         <ArrowDownUp/>
                     </button>

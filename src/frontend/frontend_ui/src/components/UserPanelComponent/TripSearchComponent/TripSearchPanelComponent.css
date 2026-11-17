@@ -88,6 +88,7 @@
     border-radius: 12px;
     color: var(--primary-front-color);
     margin: 8px;
+    cursor: pointer;
 }
 
 @media (max-width: 412px) {

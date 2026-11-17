@@ -47,24 +47,3 @@
 .filter-button.bike:hover {
     background-color: var(--bike-color-background);
 }
-
-/*.all:hover {*/
-/*    background-color: #9e0031;*/
-/*    transition: 0.1s;*/
-/*}*/
-
-/*.bus:hover {*/
-/*    background-color: #8e0045;*/
-/*    transition: 0.1s;*/
-/*}*/
-
-/*.tram:hover {*/
-/*    background-color: #770058;*/
-/*    transition: 0.1s;*/
-/*}*/
-
-/*.bike:hover {*/
-/*    background-color: #44001a;*/
-/*    border-color: 4px solid #7c0030;*/
-/*    transition: 0.1s;*/
-/*}*/
