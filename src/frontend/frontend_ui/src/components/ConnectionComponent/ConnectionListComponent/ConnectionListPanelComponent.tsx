@@ -103,9 +103,9 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         }
     }, [inView, displaySize, updateDisplaySize, first]);
 
-    if(connectionIsLoading) return <p>Loading connections...</p>
-    if(connectionIsError) return <p>{`Error fetching connections: ${connectionError}`}</p>
-    if(edges.length === 0) return <p>Brak dostępnych przejazdów</p>
+    if(connectionIsLoading) return <p className="error-message">Ładowanie połączeń...</p>
+    if(connectionIsError) return <p className="error-message">Podczas szukania połączeń wystąpił błąd.</p>
+    if(edges.length === 0) return <p className="error-message">Brak dostępnych połączeń</p>
 
     return (
         <div className="connection-list-container">

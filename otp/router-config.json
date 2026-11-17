@@ -27,12 +27,10 @@
             "language": "pl",
             "frequency": "30s",
             "allowKeepingRentedVehicleAtDestination": false,
-            "keepingAtDestinationCost": 10000,
             "url": "https://gbfs.urbansharing.com/rowermevo.pl/gbfs.json",
             "headers": {
                 "Client-Identifier": "pg-otp"
-            },
-            "overloadingAllowed": true
+            }
         },
         {
             "type": "vehicle-positions",
