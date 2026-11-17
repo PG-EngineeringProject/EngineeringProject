@@ -6,12 +6,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import pg.otppassthrough.dto.otp.Connection.Leg;
 import pg.otppassthrough.dto.otp.Connection.Mode;
-import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnection;
 import pg.otppassthrough.dto.otp.Connection.Plan.PlanEdge;
-import pg.otppassthrough.dto.otp.Trip.TripDelay;
 import pg.otppassthrough.repositories.StopsRepository;
 import pg.otppassthrough.repositories.VehiclePositionsRepository;
-import pg.otppassthrough.utils.ItineraryPrototype;
+import pg.otppassthrough.utils.IdProvider;
 import pg.otppassthrough.utils.StationFinder;
 import pg.otppassthrough.utils.TimeUtil;
 
@@ -92,7 +90,7 @@ public class PlanConnectionMiddleware {
                             node = node.withLegs(new ArrayList<>(node.node().legs().subList(0, node.node().legs().size()-1)));
                         }
                     }
-                    return node.withId();
+                    return node.withId(IdProvider.generateId(node));
                 }).toList();
        return result;
     }
@@ -115,7 +113,8 @@ public class PlanConnectionMiddleware {
                                 }
                                 OffsetDateTime nStart = TimeUtil.addSeconds(leg.from().departure().scheduledTime(), delay);
                                 OffsetDateTime nEnd = TimeUtil.addSeconds(leg.to().arrival().scheduledTime(), delay);
-                                return leg.withDepartureEstimated(nStart, TimeUtil.toMinutes(delay)).withArrivalEstimated(nEnd, TimeUtil.toMinutes(delay));
+                                Leg nLeg = leg.withDepartureEstimated(nStart, TimeUtil.toMinutes(delay)).withArrivalEstimated(nEnd, TimeUtil.toMinutes(delay));
+                                return nLeg;
                             }).toList();
                     return edge.withLegs(legs);
                 }).toList();

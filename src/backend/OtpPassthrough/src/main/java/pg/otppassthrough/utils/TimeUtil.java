@@ -37,4 +37,9 @@ public class TimeUtil {
         int rounding = ((seconds%60) >= 30 ? 1 : 0);
         return (seconds/60) + rounding;
     }
+
+    public static OffsetDateTime truncate(OffsetDateTime moment){
+        return moment.truncatedTo(ChronoUnit.MINUTES);
+    }
+
 }

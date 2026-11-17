@@ -122,7 +122,7 @@ function RoutesListPanelComponent() {
         }
     }, [departuresData, selectedMarker]);
 
-    if (departuresIsLoading || selectedMarker?.id === null) return <p>Loading...</p>;
+    if (departuresIsLoading || selectedMarker?.id === null) return <p>Ładowanie...</p>;
     if (departuresIsError) return <p>{"Error message: " + departuresError.message}</p>;
 
     searchedTripStore.clearTrip();

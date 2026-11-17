@@ -153,3 +153,7 @@ body,
 .leaflet-popup-tip {
     background-color: var(--secondary-background-hover-color);
 }
+
+.error-message{
+    color: white;
+}

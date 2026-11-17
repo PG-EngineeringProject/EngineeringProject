@@ -32,7 +32,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     const [listItemStyling, setListItemStyling] = useState<CSSProperties>({});
 
     //If there is no BUS or TRAM leg
-    const noBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
+    const isBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
 
     const isToday = areDayEquals(new Date().toISOString(), edge.node.start);
 
@@ -72,6 +72,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         activeNodeStore.setActiveNode(edge.node);
         changeStyling();
     }
+
     function changeStyling(){
         setDetailsStyling((prev) => {
             if(prev.maxWidth === "100%"){
@@ -90,7 +91,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     }
     //Time to bus leave
     function minutesToLeave(){
-        if(!noBicycle){
+        if(!isBicycle){
             return <></>
         }
         const depLeg = edge.node.legs[0];
@@ -98,9 +99,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         //How much time is left for bus to leave (in minutes)
         const departuresIn = getTimeDiff(new Date().toISOString(), edge.node.start);
         let depColor :string =  "#a5a5a5";
-        if(departureDelay < 0){
-            depColor = "green"
-        }else if (departureDelay > 0){
+        if (departureDelay > 0){
             depColor = "red"
         }
         return <strong style={{color:depColor}}>{departuresIn<60 ?
@@ -113,7 +112,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     return (
         <div className={`connection-list-item ${activeTrip === edge.node.id ? "connection-list-item-selected" : ""}`}
              onClick={handleClick}
-             style = {!noBicycle ? bikeStyling : listItemStyling}
+             style = {!isBicycle ? bikeStyling : listItemStyling}
         >
             <div className="connection-summary-container">
                 <div className="connection-stop-item">

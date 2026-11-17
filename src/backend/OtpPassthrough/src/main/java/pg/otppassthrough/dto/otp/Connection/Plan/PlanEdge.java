@@ -13,8 +13,7 @@ import java.util.ArrayList;
 public record PlanEdge(Itinerary node) {
 
 
-    public PlanEdge withId(){
-        String id = Base64.getEncoder().encodeToString(DigestUtils.sha256(node.start().toString())) + Base64.getEncoder().encodeToString(DigestUtils.sha256(node.end().toString()));
+    public PlanEdge withId(String id){
         return new PlanEdge(new Itinerary(id, node.start(), node.end(), node.legs()));
     }
 

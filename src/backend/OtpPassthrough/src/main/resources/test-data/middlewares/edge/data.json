@@ -498,6 +498,306 @@
                   "delay": "PT0S",
                   "time": "2026-11-11T14:03:41Z"
                 },
+                "scheduledTime": "2026-11-11T14:03:42Z"
+              }
+            },
+            "to": {
+              "name": "Akademia Muzyczna 94",
+              "stop": {
+                "gtfsId": "1:14417",
+                "name": "Akademia Muzyczna 94",
+                "code": "9661"
+              },
+              "lat": 54.345287,
+              "lon": 18.663744,
+              "arrival": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:06:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:06:00Z"
+              }
+            },
+            "route": null,
+            "legGeometry": null,
+            "trip": null
+          },
+          {
+            "mode": "BUS",
+            "from": {
+              "gtfsId": null,
+              "stop": {
+                "gtfsId": "1:14417",
+                "name": "Akademia Muzyczna 94",
+                "code": "9661"
+              },
+              "name": "Akademia Muzyczna 94",
+              "lat": 54.345287,
+              "lon": 18.663744,
+              "departure": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:06:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:06:00Z"
+              }
+            },
+            "to": {
+              "name": "Sucharskiego 03",
+              "stop": {
+                "gtfsId": "1:1050",
+                "name": "Sucharskiego 03",
+                "code": "1050"
+              },
+              "lat": 54.3599,
+              "lon": 18.690498,
+              "arrival": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:16:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:16:00Z"
+              }
+            },
+            "route": {
+              "gtfsId": "1:111",
+              "mode": "BUS",
+              "shortName": "111"
+            },
+            "legGeometry": null,
+            "trip": null
+          },
+          {
+            "mode": "WALK",
+            "from": {
+              "gtfsId": null,
+              "stop": {
+                "gtfsId": "1:1050",
+                "name": "Sucharskiego 03",
+                "code": "1050"
+              },
+              "name": "Sucharskiego 03",
+              "lat": 54.3599,
+              "lon": 18.690498,
+              "departure": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:16:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:16:00Z"
+              }
+            },
+            "to": {
+              "name": "Wosia Budzysza 01",
+              "stop": {
+                "gtfsId": "1:1065",
+                "name": "Wosia Budzysza 01",
+                "code": "1065"
+              },
+              "lat": 54.360863,
+              "lon": 18.691967,
+              "arrival": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:18:27Z"
+                },
+                "scheduledTime": "2026-11-11T14:18:27Z"
+              }
+            },
+            "route": null,
+            "legGeometry": null,
+            "trip": null
+          },
+          {
+            "mode": "BUS",
+            "from": {
+              "gtfsId": null,
+              "stop": {
+                "gtfsId": "1:1065",
+                "name": "Wosia Budzysza 01",
+                "code": "1065"
+              },
+              "name": "Wosia Budzysza 01",
+              "lat": 54.360863,
+              "lon": 18.691967,
+              "departure": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:28:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:28:00Z"
+              }
+            },
+            "to": {
+              "name": "al. Płażyńskiego 03",
+              "stop": {
+                "gtfsId": "1:1998",
+                "name": "al. Płażyńskiego 03",
+                "code": "1998"
+              },
+              "lat": 54.403114,
+              "lon": 18.622026,
+              "arrival": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:40:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:40:00Z"
+              }
+            },
+            "route": {
+              "gtfsId": "1:158",
+              "mode": "BUS",
+              "shortName": "158"
+            },
+            "legGeometry": null,
+            "trip": null
+          },
+          {
+            "mode": "WALK",
+            "from": {
+              "gtfsId": null,
+              "stop": {
+                "gtfsId": "1:1998",
+                "name": "al. Płażyńskiego 03",
+                "code": "1998"
+              },
+              "name": "al. Płażyńskiego 03",
+              "lat": 54.403114,
+              "lon": 18.622026,
+              "departure": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:40:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:40:00Z"
+              }
+            },
+            "to": {
+              "name": "al. Płażyńskiego 05",
+              "stop": {
+                "gtfsId": "1:1999",
+                "name": "al. Płażyńskiego 05",
+                "code": "1999"
+              },
+              "lat": 54.402763,
+              "lon": 18.623465,
+              "arrival": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:42:51Z"
+                },
+                "scheduledTime": "2026-11-11T14:42:51Z"
+              }
+            },
+            "route": null,
+            "legGeometry": null,
+            "trip": null
+          },
+          {
+            "mode": "BUS",
+            "from": {
+              "gtfsId": null,
+              "stop": {
+                "gtfsId": "1:1999",
+                "name": "al. Płażyńskiego 05",
+                "code": "1999"
+              },
+              "name": "al. Płażyńskiego 05",
+              "lat": 54.402763,
+              "lon": 18.623465,
+              "departure": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:50:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:50:00Z"
+              }
+            },
+            "to": {
+              "name": "Brzeźno Dom Zdrojowy 05",
+              "stop": {
+                "gtfsId": "1:1495",
+                "name": "Brzeźno Dom Zdrojowy 05",
+                "code": "1495"
+              },
+              "lat": 54.40711,
+              "lon": 18.639116,
+              "arrival": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:54:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:54:00Z"
+              }
+            },
+            "route": {
+              "gtfsId": "1:148",
+              "mode": "BUS",
+              "shortName": "148"
+            },
+            "legGeometry": null,
+            "trip": null
+          },
+          {
+            "mode": "WALK",
+            "from": {
+              "gtfsId": null,
+              "stop": {
+                "gtfsId": "1:1495",
+                "name": "Brzeźno Dom Zdrojowy 05",
+                "code": "1495"
+              },
+              "name": "Brzeźno Dom Zdrojowy 05",
+              "lat": 54.40711,
+              "lon": 18.639116,
+              "departure": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:50:00Z"
+                },
+                "scheduledTime": "2026-11-11T14:50:00Z"
+              }
+            },
+            "to": {
+              "name": "Destination",
+              "stop": null,
+              "lat": 54.40734,
+              "lon": 18.638071,
+              "arrival": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:55:45Z"
+                },
+                "scheduledTime": "2026-11-11T14:55:45Z"
+              }
+            },
+            "route": null,
+            "legGeometry": null,
+            "trip": null
+          }
+        ]
+      }
+    },
+    {
+      "node": {
+        "id": "o533ZHEJw7eVDpWCeALaWKcsLnH6S9IN/SNjAuGrOZQ=mb5B2G54FnD6VRL72ZEM8UmoFdUrWrPpyp9vtMwp8Oo=",
+        "start": "2026-11-11T14:03:41Z",
+        "end": "2026-11-11T14:55:45Z",
+        "legs": [
+          {
+            "mode": "WALK",
+            "from": {
+              "gtfsId": null,
+              "stop": null,
+              "name": "Origin",
+              "lat": 54.344635,
+              "lon": 18.664242,
+              "departure": {
+                "estimated": {
+                  "delay": "PT0S",
+                  "time": "2026-11-11T14:03:41Z"
+                },
                 "scheduledTime": "2026-11-11T14:03:41Z"
               }
             },
