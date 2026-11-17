@@ -4,7 +4,7 @@ import {getMapLocator, pageLoad} from "./utils";
 
 test('has title', async ({page}) => {
     await page.goto(appUrl);
-    await expect(page).toHaveTitle("frontend_ui");
+    await expect(page).toHaveTitle("PGMaps");
 });
 
 test('page loads correctly', async ({page}) => {
