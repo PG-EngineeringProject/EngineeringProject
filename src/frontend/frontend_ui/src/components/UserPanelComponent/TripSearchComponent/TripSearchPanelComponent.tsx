@@ -187,7 +187,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                              transition: "0.5s"
                          } : {}}
                     >
-                        <div id={"source-ellipse-icon"} className={"ellipse"}/>
+                        <div id={"source-ellipse-icon"} className={"ellipse search-ellipse"}/>
                         <input
                             id="start"
                             className="search-bar-input"
@@ -213,7 +213,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                              transition: "0.5s"
                          } : {}}
                     >
-                        <div id={"destination-ellipse-icon"} className={"ellipse"}/>
+                        <div id={"destination-ellipse-icon"} className={"ellipse search-ellipse"}/>
                         <input
                             id="destination"
                             ref={(input) => {

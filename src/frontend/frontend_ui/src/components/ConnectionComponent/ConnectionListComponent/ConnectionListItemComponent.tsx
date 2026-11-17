@@ -29,7 +29,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
 
     const [bikeStyling, ] = useState<CSSProperties>({border: "2px solid #fab14d"});
     const [detailsStyling, setDetailsStyling] = useState<CSSProperties>({maxWidth:"0",display:"none", transition:"2s"});
-    const [listItemStyling, setListItemStyling] = useState<CSSProperties>({});
 
     //If there is no BUS or TRAM leg
     const noBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
@@ -80,13 +79,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                 return {maxWidth:"100%", display:"flex"};
             }
         });
-        setListItemStyling(prev => {
-            if(prev.minHeight==="20em"){
-                return {minHeight:"10em",transition:"0.5s"};
-            }else{
-                return {minHeight:"20em", transition:"0.5s"}
-            }
-        })
     }
     //Time to bus leave
     function minutesToLeave(){
@@ -113,7 +105,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     return (
         <div className={`connection-list-item ${activeTrip === edge.node.id ? "connection-list-item-selected" : ""}`}
              onClick={handleClick}
-             style = {!noBicycle ? bikeStyling : listItemStyling}
+             style = {!noBicycle ? bikeStyling : undefined}
         >
             <div className="connection-summary-container">
                 <div className="connection-stop-item">
