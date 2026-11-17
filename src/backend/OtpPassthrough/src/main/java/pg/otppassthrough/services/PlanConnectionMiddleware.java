@@ -120,8 +120,9 @@ public class PlanConnectionMiddleware {
                 }).toList();
     }
 
-
-    ///
+    //TODO ADD FILTERING OF BIKE STATION IN CONNECTION SEARCH
+    /// michal-e2e-tests
+    /// pawel-fix-michal-rysiek-merge
     /// 1. For each leg check if leg(i).arrTime > leg(i).depTime. If this is the case for 'WALK' mode,
     ///    then the anomaly must be checked, otherwise the edge is discarded.
     /// 2. Sets the final start, end parameters for an edge.

@@ -19,9 +19,11 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Repository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import pg.otppassthrough.dto.otp.StationPersist;
 import pg.otppassthrough.dto.otp.Stop;
 import pg.otppassthrough.dto.otp.StopPersist;
 import pg.otppassthrough.dto.otp.StopUpdate;
+import pg.otppassthrough.dto.otp.VehicleRental.RentalStation.VehicleRentalStation;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 import java.net.URI;
@@ -89,7 +91,7 @@ public class StopsRepository {
         }
     }
 
-    @Scheduled(fixedRate = timeIntervalMiliseconds, initialDelay = 15_000)
+    @Scheduled(fixedRate = timeIntervalMiliseconds, initialDelay = 5_000)
     public void onApplicationEvent(){
         List<Stop> stops = graphQlClient
                 .documentName("stops")
@@ -99,8 +101,6 @@ public class StopsRepository {
         List<StopPersist> stopsPersists = stops.stream()
                 .map(stop -> new StopPersist(stop.gtfsId(),stop.id(),stop.code(), stop.name(),stop.lat(),stop.lon()))
                 .toList();
-
-
 
         logger.debug("Stops fetched");
         Map<String, Map<String,String>> stopsMap = new HashMap<>();
@@ -117,5 +117,32 @@ public class StopsRepository {
         stopsMap.forEach(async::hset);
         stopNameIndexes.forEach(async::set);
         logger.info("Stops data persisted");
+
+        List<VehicleRentalStation> stations = graphQlClient
+                .documentName("bike_stations")
+                .retrieve("vehicleRentalStations")
+                .toEntityList(VehicleRentalStation.class)
+                .block();
+        logger.info("Station data fetched");
+
+        List<StationPersist> stationsPersist = stations.stream()
+                .map(station -> new StationPersist(station.getName(), station.getLat(), station.getLon()))
+                .toList();
+
+        Map<String, Map<String,String>> stationMap = new HashMap<>();
+        Map<String, String> stationNameIndexes = new HashMap<>();
+        for(StationPersist station : stationsPersist) {
+            String key = getKeyFromName(station.name());
+            Map<String,String> stMap = objectMapper.convertValue(
+                    station,
+                    new TypeReference<>(){}
+            );
+            stationMap.put(key, stMap);
+            stationNameIndexes.put(getKeyFromPosition(station.lat(), station.lon()), station.name());
+        }
+        stationMap.forEach(async::hset);
+        stationNameIndexes.forEach(async::set);
+        logger.info("Station data persisted.");
+
     }
 }
