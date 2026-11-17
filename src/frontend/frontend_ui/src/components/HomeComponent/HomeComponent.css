@@ -24,7 +24,8 @@
     padding: 0;
     display: flex;
     flex-direction: row;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 .home-page-item {
@@ -35,11 +36,13 @@
 }
 
 .home-page-item:nth-child(1) {
-    flex: 1;
+    flex: 1 1 28.57%;
+    min-width: 400px;
 }
 
 .home-page-item:nth-child(2) {
-    flex: 2.5;
+    flex: 2.5 1 71.43%;
+    min-width: 320px;
 }
 
 @media (max-width: 480px) {
