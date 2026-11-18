@@ -136,7 +136,9 @@ function RoutesListPanelComponent() {
             style={view === Views.MARKERS ? {display: "none"} : {}}
             className="user-panel-routes-container">
             <div className="routes-header-item">
-                <button onClick={() => {
+                <button
+                    data-testid='routes-view-return-button'
+                    onClick={() => {
                     setView(Views.MARKERS);
                     selectedMarkerStore.setSelectedMarker(null);
                     tripLinesStore.clearTrips();

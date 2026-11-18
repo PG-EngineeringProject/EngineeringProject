@@ -66,7 +66,9 @@ function MarkersListPanelComponent({   inputText,
     }, [filter, inputText, stopMarkers, bikeStationsMarkers]);
 
     return (
-        <div className="user-panel-markers-list">
+        <div
+            data-testid='markers-list-container'
+            className="user-panel-markers-list">
             <div className="markers-list-item">
                 <FilterPanelComponent/>
             </div>

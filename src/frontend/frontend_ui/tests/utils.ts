@@ -1,5 +1,5 @@
 import {expect, Locator, Page} from "@playwright/test";
-import {appUrl, initMapMoveRange, pageLoadingTimeout} from "./constrains";
+import {appUrl, Filter, initMapMoveRange, pageLoadingTimeout, SINGLE_SCROLL_RANGE} from "./constrains";
 
 export interface Box {
     x: number;
@@ -96,7 +96,12 @@ export function getDirectionVector(offsetPoint: Point) {
     return vector;
 }
 
-export async function zoomInMapOnRandomPosition(page: Page, mapBox: { x: number; y: number; width: number; height: number }) {
+export async function zoomInMapOnRandomPosition(page: Page, mapBox: {
+    x: number;
+    y: number;
+    width: number;
+    height: number
+}) {
     const initXMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
     const initYMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
 
@@ -142,4 +147,40 @@ export function getStopMarkers(map: Locator) {
 
 export function getBikeStationMarkers(map: Locator) {
     return map.locator('.bike-marker');
+}
+
+export async function clickCategoryAndGetMarkersCount(page: Page, filter: Filter) {
+    const busFilterButton = page.getByTestId("filter-button-" + filter);
+    await busFilterButton.click();
+
+    const resultsCounterLocator = page.getByTestId('results-counter');
+    const resultsCount = await (async () => {
+        const counterRaw = await resultsCounterLocator.textContent();
+        if (counterRaw == null || counterRaw.split(" ").length < 2) {
+            return 0;
+        }
+        return Number(counterRaw.split(" ")[0]);
+    })();
+    return resultsCount;
+}
+
+export async function scrollListBy(page: Page, elementsToScroll: number) {
+    const markersListHandle = page.getByTestId('markers-list');
+
+    const markersListContainer = page.getByTestId('markers-list-container');
+    const box = await markersListContainer.boundingBox();
+    if (box) {
+        const centerX = box.x + box.width / 2;
+        const centerY = box.y + box.height / 2;
+        await page.mouse.move(centerX, centerY);
+
+        const markersList = markersListHandle.locator('.marker-list-item');
+
+        let markersCount = await markersList.count();
+        while (markersCount < elementsToScroll) {
+            await page.mouse.wheel(0, SINGLE_SCROLL_RANGE);
+            markersCount = await markersList.count();
+        }
+    }
+    return markersListHandle;
 }
