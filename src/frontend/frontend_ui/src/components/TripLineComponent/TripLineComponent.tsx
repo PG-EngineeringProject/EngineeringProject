@@ -160,12 +160,12 @@ function TripLineComponent() {
     )
 
     if (activeTrip == null || !tripLinesMap.get(activeTrip)) {
-        console.log("NIE ZNALEZIONO", activeTrip);
-        console.log(activeTrip);
+        //console.log("NIE ZNALEZIONO", activeTrip);
+        //console.log(activeTrip);
         return null;
     }
 
-    console.log("ZNALEZIONO", activeTrip);
+    //console.log("ZNALEZIONO", activeTrip);
 
     let i: number = 0;
     const tripLines: [TripLine, string][] = tripLinesMap.get(activeTrip)?.map((tripLine: TripLine) => {
@@ -176,8 +176,8 @@ function TripLineComponent() {
         }
     }) ?? [];
 
-    console.log("Current trip lines")
-    console.log(tripLines)
+    //console.log("Current trip lines")
+    //console.log(tripLines)
     return (
         <>
             {tripLines.map(([tripLine, className]) => (

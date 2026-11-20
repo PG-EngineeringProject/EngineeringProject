@@ -70,7 +70,7 @@ test('marker clicking zoom test', async ({page}) => {
             await expect(routesPanelLocator).toBeVisible();
 
             const stopName = page.locator('.stop-name');
-            console.log('Got into stop: ', await stopName.textContent());
+            //console.log('Got into stop: ', await stopName.textContent());
             return;
         }
 
@@ -109,5 +109,5 @@ test('map moving and zoom in test', async ({page}) => {
     }
 
     const stopName = await clickOnRandomVisibleMarker(visibleMarkersIndices, markers, page);
-    console.log('Got into stop: ', await stopName.textContent());
+    //console.log('Got into stop: ', await stopName.textContent());
 });

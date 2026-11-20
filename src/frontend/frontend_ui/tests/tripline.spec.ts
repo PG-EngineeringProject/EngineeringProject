@@ -39,7 +39,7 @@ test('routes panel departure line test', async ({page}) => {
     }
 
     const stopName = await clickOnRandomVisibleMarker(visibleMarkersIndices, markers, page);
-    console.log('Got into stop: ', await stopName.textContent());
+    //console.log('Got into stop: ', await stopName.textContent());
 
     const routesListItems = page.locator('.routes-list-item');
     for (let i = 0; i < await routesListItems.count(); i++) {

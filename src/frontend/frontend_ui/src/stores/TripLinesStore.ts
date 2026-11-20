@@ -22,6 +22,16 @@ export const tripLinesStore = {
         tripLinesMap = new Map<string, TripLine[]>();
         emitChange();
     },
+    clearTrip(edgeId: string) {
+        const nTripLinesMap = new Map<string, TripLine[]>();
+        Array.from(tripLinesMap.entries()).filter((entry) => {
+            if(entry[0]===edgeId){
+                nTripLinesMap.set(entry[0], entry[1]);
+            }
+        });
+        tripLinesMap = nTripLinesMap;
+        emitChange();
+    },
     addTrip(key: string, value: TripLine) {
         const currentTrips = tripLinesMap.get(key) ?? [];
         const nextMap = new Map(tripLinesMap);
