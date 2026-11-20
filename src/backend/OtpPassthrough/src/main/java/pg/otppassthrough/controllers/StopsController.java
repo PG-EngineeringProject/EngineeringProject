@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pg.otppassthrough.dto.models.Schedule;
 import pg.otppassthrough.dto.otp.Stop;
-import pg.otppassthrough.dto.otp.StopDepartures.PaginatedStops;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesForPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesWithoutPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopExtractedDepartures;
