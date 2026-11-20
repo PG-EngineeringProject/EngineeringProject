@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import pg.otppassthrough.dto.mappers.ConnectionMapper;
 import pg.otppassthrough.dto.otp.Connection.Plan.*;
-import pg.otppassthrough.dto.otp.Trip.TripDelay;
 import pg.otppassthrough.repositories.StopsRepository;
 import pg.otppassthrough.repositories.VehiclePositionsRepository;
 

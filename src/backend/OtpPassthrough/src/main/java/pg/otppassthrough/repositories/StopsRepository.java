@@ -22,7 +22,6 @@ import org.slf4j.LoggerFactory;
 import pg.otppassthrough.dto.otp.StationPersist;
 import pg.otppassthrough.dto.otp.Stop;
 import pg.otppassthrough.dto.otp.StopPersist;
-import pg.otppassthrough.dto.otp.StopUpdate;
 import pg.otppassthrough.dto.otp.VehicleRental.RentalStation.VehicleRentalStation;
 import tools.jackson.databind.annotation.JsonDeserialize;
 
