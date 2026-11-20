@@ -43,7 +43,7 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     } = useQuery({
         queryKey: ["connection", searchedTrip[0], searchedTrip[1]],
         queryFn: () => fetchConnection(searchedTrip[0]!, searchedTrip[1]!),
-        refetchInterval: 20000
+        // refetchInterval: 20000
     });
 
     const{
@@ -108,7 +108,7 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     if(edges.length === 0) return <p className="error-message">Brak dostępnych połączeń</p>
 
     return (
-        <div className="connection-list-container">
+        <div data-testid='connection-list-container' className="connection-list-container">
             {(edges.slice(0, (displaySize))).map((edge) => {
                 return <ConnectionListItemComponent key={edge.node.id} edge={edge}/>
             })}

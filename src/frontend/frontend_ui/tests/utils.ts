@@ -149,9 +149,13 @@ export function getBikeStationMarkers(map: Locator) {
     return map.locator('.bike-marker');
 }
 
+export async function clickFilterButton(page: Page, filter: Filter) {
+    const filterButton = page.getByTestId("filter-button-" + filter);
+    await filterButton.click();
+}
+
 export async function clickCategoryAndGetMarkersCount(page: Page, filter: Filter) {
-    const busFilterButton = page.getByTestId("filter-button-" + filter);
-    await busFilterButton.click();
+    await clickFilterButton(page, filter);
 
     const resultsCounterLocator = page.getByTestId('results-counter');
     const resultsCount = await (async () => {
@@ -164,8 +168,12 @@ export async function clickCategoryAndGetMarkersCount(page: Page, filter: Filter
     return resultsCount;
 }
 
+export function getMarkersListHandle(page: Page) {
+    return page.getByTestId('markers-list');
+}
+
 export async function scrollListBy(page: Page, elementsToScroll: number) {
-    const markersListHandle = page.getByTestId('markers-list');
+    const markersListHandle = getMarkersListHandle(page);
 
     const markersListContainer = page.getByTestId('markers-list-container');
     const box = await markersListContainer.boundingBox();
@@ -183,4 +191,36 @@ export async function scrollListBy(page: Page, elementsToScroll: number) {
         }
     }
     return markersListHandle;
+}
+
+async function inputSearch(page: Page, markersList: Locator, searchInput: Locator, searchInputText: string) {
+    await searchInput.click();
+    await searchInput.pressSequentially(searchInputText, {delay: 50});
+
+    await page.waitForTimeout(100);
+
+    const startMarker = markersList.first();
+    await startMarker.click();
+
+    await page.waitForTimeout(100);
+}
+
+export async function searchConnection(page: Page, markersList: Locator, startSelectedMarkerTitle: string, endSelectedMarkerTitle: string) {
+    await clickFilterButton(page, Filter.ALL);
+    const startSearchInput = page.getByTestId('start-search-input');
+    const destinationSearchInput = page.getByTestId('destination-search-input');
+
+    await inputSearch(page, markersList, startSearchInput, startSelectedMarkerTitle);
+    await inputSearch(page, markersList, destinationSearchInput, endSelectedMarkerTitle);
+
+    const searchButton = page.getByTestId('search-button');
+    await searchButton.click();
+}
+
+export function timeStringToMinutes(time: string | null) {
+    if (time == null) {
+        return 0;
+    }
+    const [hour, minutes] = time.split(":");
+    return Number(hour) * 60 + Number(minutes);
 }
