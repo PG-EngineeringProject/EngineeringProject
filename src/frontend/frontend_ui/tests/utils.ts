@@ -199,8 +199,21 @@ async function inputSearch(page: Page, markersList: Locator, searchInput: Locato
 
     await page.waitForTimeout(100);
 
-    const startMarker = markersList.first();
-    await startMarker.click();
+    const markersListCount = await markersList.count()
+    // console.log("Markers count", markersListCount);
+    for (let i = 0; i < markersListCount; i++) {
+        const marker = markersList.nth(i);
+        const markerName = await marker.locator('.marker-title').textContent();
+        // console.log("Marker name:", markerName);
+        // console.log("Searched name:", searchInputText);
+        if (markerName == null) {
+            continue;
+        }
+        if (markerName == searchInputText) {
+            // console.log("Marker found");
+            await marker.click();
+        }
+    }
 
     await page.waitForTimeout(100);
 }
@@ -223,4 +236,11 @@ export function timeStringToMinutes(time: string | null) {
     }
     const [hour, minutes] = time.split(":");
     return Number(hour) * 60 + Number(minutes);
+}
+
+export function transitTimeStringToNumber(time: string | null) {
+    if (time == null || time == "<1 min") {
+        return 0;
+    }
+    return Number(time.split(' ')[0]);
 }

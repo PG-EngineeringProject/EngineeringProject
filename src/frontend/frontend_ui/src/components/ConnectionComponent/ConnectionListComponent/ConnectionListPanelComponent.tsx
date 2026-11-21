@@ -124,7 +124,9 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     // console.log(`Current connections: ${edges}`)
     // console.log(`TripLinesMap: ${Array.from(tripLinesMap.keys())}`)
     return (
-        <div className="connection-list-container">
+        <div
+            data-testid='connection-list-container'
+            className="connection-list-container">
             {(edges.slice(0, (displaySize)))
                 .sort((a,b) => {
                     const currTime=new Date().toISOString();

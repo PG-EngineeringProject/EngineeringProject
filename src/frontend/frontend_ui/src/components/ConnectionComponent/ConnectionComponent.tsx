@@ -27,7 +27,8 @@ function ConnectionComponent(){
 
     return (
         <>
-            <div className="connection-container">
+            <div
+                className="connection-container">
                 <div className="connection-container-item connection-return">
                     <ArrowLeft size={"1em"} color={"#a7a7a7"} onClick={() => {
                         setView(Views.MARKERS);
