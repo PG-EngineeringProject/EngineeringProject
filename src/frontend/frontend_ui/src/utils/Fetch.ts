@@ -33,7 +33,7 @@ export async function fetchBikeStations() {
 }
 
 export async function fetchBikeStationDetails(stationId: string | undefined | null): Promise<BikeStation> {
-    console.log(`Fetching bike station details http://localhost:8080/api/bikes/stations/${stationId}`);
+    //console.log(`Fetching bike station details http://localhost:8080/api/bikes/stations/${stationId}`);
     if (stationId == null) throw new Error("stationId is null");
     const res = await fetch(`http://localhost:8080/api/bikes/stations/${stationId}`);
     if (!res.ok) throw new Error("Error fetching bike station details");
@@ -83,8 +83,8 @@ export async function fetchRouteDetails(routeName?: string): Promise<Route> {
 }
 
 export async function fetchConnection(origin : MarkerPlace, destination : MarkerPlace, first:number = 5, searchWindow:string = "PT2H") : Promise<PlanConnectionPayload | null>{
-    console.log("Fetchning connections")
-    console.log(origin, destination);
+    //console.log("Fetchning connections")
+    //console.log(origin, destination);
     const response = await fetch(
         `http://localhost:8080/api/plans?earliestDeparture=${new Date().toISOString()}&originName=${origin.name}&destinationName=${destination.name}&searchWindow=${searchWindow}&first=${first}`)
     if(!response.ok){

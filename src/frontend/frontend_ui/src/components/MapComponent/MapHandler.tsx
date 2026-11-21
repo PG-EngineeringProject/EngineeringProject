@@ -41,7 +41,7 @@ function MapHandler() {
                 duration: 1
             });
         }
-    }, [map, activeTrip, tripLines]);
+    }, [activeTrip]);
 
     return null;
 }

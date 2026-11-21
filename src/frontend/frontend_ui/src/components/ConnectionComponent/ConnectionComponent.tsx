@@ -10,6 +10,7 @@ import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import {tripStopsStore} from "../../stores/TripStopsStore.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {useState} from "react";
+import {edgesStore} from "../../stores/EdgesStore.ts";
 
 function ConnectionComponent(){
     const [, setView] = useViewContext();
@@ -31,6 +32,7 @@ function ConnectionComponent(){
                     <ArrowLeft size={"1em"} color={"#a7a7a7"} onClick={() => {
                         setView(Views.MARKERS);
                         selectedMarkerStore.setSelectedMarker(null);
+                        edgesStore.clearEdges();
                         tripStopsStore.clearStops();
                         tripLinesStore.clearTrips();
                         activeTripStore.clearActiveTrip();

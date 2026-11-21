@@ -84,7 +84,7 @@ export const BikeStationComponent = memo(function BikeStationComponent({
         const popupAnchor: [number, number] = [0, -size];
 
         const className = getMarkerClassName(focus);
-        console.log(className);
+        //console.log(className);
 
         return L.divIcon({
             html: iconMarkup,

@@ -13,6 +13,7 @@ import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInputBarStore.ts";
 import "./TripSearchPanelComponent.css";
 import "../UserPanelComponent.css";
+import {edgesStore} from "../../../stores/EdgesStore.ts";
 
 function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch<SetStateAction<string>> }) {
 
@@ -152,8 +153,8 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
             const oldStartInput = startInput;
             setStartInput(destinationInput);
             setDestinationInput(oldStartInput);
-            searchedTripStore.setTrip(searchedTrip[1], searchedTrip[0]);
             tripLinesStore.clearTrips();
+            searchedTripStore.setTrip(searchedTrip[1], searchedTrip[0]);
             setView(Views.MARKERS);
         }
     }
@@ -186,6 +187,8 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                                 setView(Views.MARKERS);
                                 filterStore.setFilter(MarkerFilter.ALL)
                                 activeTripSearchInputBarStore.setActiveInputBar(MarkerAction.START);
+                                edgesStore.clearEdges();
+                                activeTripStore.clearActiveTrip();
                                 setInputText(startInput)
                             }
                             }

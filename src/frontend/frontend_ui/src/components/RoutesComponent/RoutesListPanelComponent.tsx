@@ -29,15 +29,6 @@ function formatDateKey(date: Date): string {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
-function routeNumberClass(shortName: string, mode: string): string {
-    if (shortName.startsWith("N")) return `number_Night_${mode}`;
-    if (shortName.startsWith("T") || (shortName.startsWith("9") && shortName.length > 1)) {
-        return `number_SubTram_${mode}`;
-    }
-    if (shortName.startsWith("6") && shortName.length > 1) return `number_Season_${mode}`;
-    return `number_${mode}`;
-}
-
 function RoutesListPanelComponent() {
     const [view, setView] = useViewContext();
     const selectedMarker = useSyncExternalStore(
@@ -70,17 +61,14 @@ function RoutesListPanelComponent() {
     });
 
     const {
-        data: bikeStationData,
-        isLoading: bikeStationIsLoading,
-        isError: bikeStationIsError,
-        error: bikeStationError,
+        data: bikeStationData
     } = useQuery({
         queryKey: ["bikeStationDetails", selectedMarker],
         queryFn: () => fetchBikeStationDetails(selectedMarker?.id),
         refetchInterval: 20000,
         enabled: active && isBikeStation(selectedMarker)
     });
-    console.log('Selected marker id: ' + selectedMarker?.id);
+    //console.log('Selected marker id: ' + selectedMarker?.id);
     const {
         data: tripData,
     } = useQuery({
@@ -236,7 +224,7 @@ function RoutesListPanelComponent() {
                                     return (
                                         <div
                                             onClick={() => {
-                                                console.log(`Trip id is now: ${departure.shortTripId}`)
+                                                //console.log(`Trip id is now: ${departure.shortTripId}`)
                                                 setTripId(departure.shortTripId)
                                             }}
                                             key={departure.shortTripId}

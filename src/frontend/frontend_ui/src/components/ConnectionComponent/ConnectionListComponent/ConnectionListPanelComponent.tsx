@@ -12,6 +12,8 @@ import type {Leg} from "../../../models/connection/Leg.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 import {legToTripLine} from "../../../models/line/TripLine.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
+import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
+import {getTimeDiff} from "../../../utils/TimeUtils.ts";
 
 type ConnectionListPanelComponentProps = {
     first: number;
@@ -35,15 +37,22 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         pageInfoStore.subscribe,
         pageInfoStore.getSnapshot
     );
+    const activeNode = useSyncExternalStore(
+        activeNodeStore.subscribe,
+        activeNodeStore.getSnapshot
+    )
+    const tripLinesMap = useSyncExternalStore(
+        tripLinesStore.subscribe,
+        tripLinesStore.getSnapshot
+    )
     const {
         data: connectionData,
         isLoading: connectionIsLoading,
-        isError: connectionIsError,
-        error: connectionError,
+        isError: connectionIsError
     } = useQuery({
         queryKey: ["connection", searchedTrip[0], searchedTrip[1]],
         queryFn: () => fetchConnection(searchedTrip[0]!, searchedTrip[1]!),
-        // refetchInterval: 20000
+        refetchInterval: 10000
     });
 
     const{
@@ -59,15 +68,20 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     // Scheduled fetch
     useEffect(() => {
         if(connectionData !== undefined){
-            tripLinesStore.clearTrips();
-            connectionData?.planConnection.edges.forEach((edge: PlanEdge) => {
-                if (edge.node.legs) {
+            console.log("Connection interval fetched");
+            connectionData?.planConnection.edges.forEach((edge:PlanEdge)=>
+                console.log(`${edge.node.legs[0].from.departure!.estimated.time} - ${edge.node.legs[edge.node.legs.length-1].to!.arrival!.estimated.time} -> ${edge.node.id}`));
+            //tripLinesStore.clearTrips();
+            const filteredEdges = connectionData?.planConnection.edges;
+            if(filteredEdges === undefined) return;
+           filteredEdges.forEach((edge: PlanEdge) => {
+                if (edge.node.legs && !tripLinesMap.has(edge.node.id)) {
                     edge.node.legs.forEach((leg: Leg) => {
                         tripLinesStore.addTrip(edge.node.id, legToTripLine(leg));
                     })
                 }
             })
-            edgesStore.setEdges(connectionData!.planConnection.edges);
+            edgesStore.addEdges(filteredEdges);
             pageInfoStore.setPageInfo(connectionData!.planConnection!.pageInfo);
         }
     }, [connectionData, searchedTrip]);
@@ -76,18 +90,18 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     useEffect(() => {
         if(connectionPage !== undefined && fetchPage){
             connectionPage?.planConnection.edges.forEach((edge: PlanEdge) => {
-                if (edge.node.legs) {
+                if (edge.node.legs && !tripLinesMap.has(edge.node.id)) {
                     edge.node.legs.forEach((leg: Leg) => {
                         tripLinesStore.addTrip(edge.node.id, legToTripLine(leg));
                     })
                 }
             })
-            edgesStore.setEdges([...edges, ...connectionPage!.planConnection.edges]);
+            edgesStore.addEdges([...edges, ...connectionPage!.planConnection.edges]);
             pageInfoStore.setPageInfo(connectionPage!.planConnection.pageInfo)
             updateFirst();
             setFetchPage(false);
         }else if(connectionPageError){
-            console.log("Error fetching connection page");
+            //console.log("Error fetching connection page");
         }
     }, [connectionPage,connectionPageError, searchedTrip, fetchPage, updateFirst, edges]);
 
@@ -106,10 +120,19 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
     if(connectionIsLoading) return <p className="error-message">Ładowanie połączeń...</p>
     if(connectionIsError) return <p className="error-message">Podczas szukania połączeń wystąpił błąd.</p>
     if(edges.length === 0) return <p className="error-message">Brak dostępnych połączeń</p>
-
+    // console.log(`Active Node: ${activeNode?.id}`)
+    // console.log(`Current connections: ${edges}`)
+    // console.log(`TripLinesMap: ${Array.from(tripLinesMap.keys())}`)
     return (
-        <div data-testid='connection-list-container' className="connection-list-container">
-            {(edges.slice(0, (displaySize))).map((edge) => {
+        <div className="connection-list-container">
+            {(edges.slice(0, (displaySize)))
+                .sort((a,b) => {
+                    const currTime=new Date().toISOString();
+                    const depA = getTimeDiff(currTime, a.node.legs[0].from.departure!.estimated.time);
+                    const depB = getTimeDiff(currTime, b.node.legs[0].from.departure!.estimated.time);
+                    return depA - depB;
+                })
+                .map((edge) => {
                 return <ConnectionListItemComponent key={edge.node.id} edge={edge}/>
             })}
             {connectionPageIsLoading && <div style={{color:"white"}}>Loading...</div>}
