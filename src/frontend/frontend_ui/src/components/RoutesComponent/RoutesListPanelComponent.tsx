@@ -16,6 +16,7 @@ import {type BikeStation, isBikeStation} from "../../models/BikeStation.ts";
 import {formatAddress} from "../../utils/AddressFormatter.ts";
 import {Bike} from "lucide-react";
 import {ElectricBikeIcon} from "../ElectricBikeIcon/ElectricBikeIcon.tsx";
+import RouteBadgeComponent from "../RouteBadgeComponent/RouteBadgeComponent.tsx";
 
 
 function formatDateParam(date: Date): string {
@@ -127,10 +128,10 @@ function RoutesListPanelComponent() {
                 <button
                     data-testid='routes-view-return-button'
                     onClick={() => {
-                    setView(Views.MARKERS);
-                    selectedMarkerStore.setSelectedMarker(null);
-                    tripLinesStore.clearTrips();
-                }} className="return-button">
+                        setView(Views.MARKERS);
+                        selectedMarkerStore.setSelectedMarker(null);
+                        tripLinesStore.clearTrips();
+                    }} className="return-button">
                     ⭠
                 </button>
                 <div className="stop-name">
@@ -139,12 +140,12 @@ function RoutesListPanelComponent() {
                 {isStop(selectedMarker) ?
                     <button
                         aria-expanded={scheduleVisible}
-                        className="schedule-button"
+                        className='schedule-button'
                         onClick={() => {
                             setScheduleVisible((visible) => !visible);
                             setExpandedRouteId(null);
                         }}>
-                        Rozkład
+                        {scheduleVisible ? 'Odjazdy' : 'Rozkład'}
                     </button>
                     :
                     <span className="schedule-placeholder"/>
@@ -179,12 +180,13 @@ function RoutesListPanelComponent() {
 
                                     return (
                                         <div className="schedule-route" key={routeSchedule.routeGtfsId}>
+
                                             <button
                                                 aria-controls={scheduleId}
                                                 aria-expanded={isExpanded}
                                                 className="schedule-route-toggle"
                                                 onClick={() => setExpandedRouteId(isExpanded ? null : routeSchedule.routeGtfsId)}>
-                                                {routeSchedule.routeGtfsId}
+                                                <RouteBadgeComponent routeShortName={routeSchedule.routeShortName} routeMode={routeSchedule.routeMode}/>
                                             </button>
                                             {isExpanded && (
                                                 <div className="schedule-timetable" id={scheduleId}>
@@ -237,8 +239,10 @@ function RoutesListPanelComponent() {
                                                             `number_${departure.mode}`}`}>
                                                 {departure.route}
                                             </div>
-                                            <div data-testid="head-sign" className="route-info">{departure.headSign}</div>
-                                            <div data-testid="departure-time" className="route-info">{departure.arrivesIn}</div>
+                                            <div data-testid="head-sign"
+                                                 className="route-info">{departure.headSign}</div>
+                                            <div data-testid="departure-time"
+                                                 className="route-info">{departure.arrivesIn}</div>
                                         </div>
                                     )
                                 })}

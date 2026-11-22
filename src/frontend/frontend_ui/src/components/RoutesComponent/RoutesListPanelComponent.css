@@ -91,6 +91,7 @@
 .schedule-route-toggle {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     width: calc(100% - 8px);
     aspect-ratio: 10 / 1;
