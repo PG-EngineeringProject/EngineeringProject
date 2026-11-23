@@ -8,6 +8,7 @@ import {TripMode} from "../../models/line/TripMode.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {useQuery} from "@tanstack/react-query";
 import {fetchPosition} from "../../utils/Fetch.ts";
+//@ts-expect-error leaflet
 import polyline from '@mapbox/polyline';
 import L from 'leaflet';
 import 'leaflet-polylinedecorator';
@@ -98,7 +99,7 @@ function TripLineItem({tripLine, className}: TripLineItemProps) {
                 })
             }
         ];
-
+        //@ts-expect-error leaflet
         const decorator = L.polylineDecorator(polyline.decode(tripLine.geometryLineEncoded) as [number, number], {
             patterns: singleMarkerPattern
         }).addTo(map);

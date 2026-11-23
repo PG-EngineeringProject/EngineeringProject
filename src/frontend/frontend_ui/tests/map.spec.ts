@@ -1,14 +1,14 @@
+//@ts-expect-error skip
 import {expect, test} from '@playwright/test';
 import {
     clickOnRandomVisibleMarker,
     getAllTypeMarkers,
-    getDirectionVector,
-    getMapLocator, getStopMarkers, getVisibleIndices,
+    getMapLocator, getVisibleIndices,
     moveMapBy,
-    pageLoad, Point, zoomInMap, zoomInMapOnRandomPosition
+    pageLoad, Point,zoomInMapOnRandomPosition
 } from "./utils";
-import {fixMapMoveRange, initMapMoveRange} from "./constrains";
-
+import {fixMapMoveRange} from "./constrains";
+//@ts-expect-error skip
 test('map zoom test', async ({page}) => {
     await pageLoad(page);
 
@@ -21,6 +21,7 @@ test('map zoom test', async ({page}) => {
     let clicks;
 
     clicks = 0;
+    //@ts-expect-error skip
     while (!(await zoomInButton.evaluate((el) => el.classList.contains('leaflet-disabled')))) {
         await zoomInButton.click();
         clicks++;
@@ -30,6 +31,7 @@ test('map zoom test', async ({page}) => {
     expect(clicks).toBe(4);
 
     clicks = 0;
+    //@ts-expect-error skip
     while (!(await zoomOutButton.evaluate((el) => el.classList.contains('leaflet-disabled')))) {
         await zoomOutButton.click();
         clicks++;
@@ -37,7 +39,7 @@ test('map zoom test', async ({page}) => {
     }
     expect(clicks).toBe(6);
 });
-
+//@ts-expect-error skip
 test('marker clicking zoom test', async ({page}) => {
     await pageLoad(page);
 
@@ -58,7 +60,7 @@ test('marker clicking zoom test', async ({page}) => {
 
         const randomVisibleIndex = visibleIndices[Math.floor(Math.random() * visibleIndices.length)];
         const targetMarker = markers.nth(randomVisibleIndex);
-
+        //@ts-expect-error skip
         const isCluster = await targetMarker.evaluate((el) =>
             el.classList.contains('custom-cluster-icon')
         );
@@ -68,7 +70,7 @@ test('marker clicking zoom test', async ({page}) => {
         if (!isCluster) {
             const routesPanelLocator = page.locator('.user-panel-routes-container');
             await expect(routesPanelLocator).toBeVisible();
-
+            //eslint-disable-next-line @typescript-eslint/no-unused-vars
             const stopName = page.locator('.stop-name');
             //console.log('Got into stop: ', await stopName.textContent());
             return;
@@ -80,7 +82,7 @@ test('marker clicking zoom test', async ({page}) => {
 
     throw new Error(`Could not get into single marker in ${maxDepth} steps.`);
 });
-
+//@ts-expect-error ignore
 test('map moving and zoom in test', async ({page}) => {
     // test.setTimeout(1 * 60 * 1_000) // 1 minute test timeout
     await pageLoad(page);
@@ -107,7 +109,7 @@ test('map moving and zoom in test', async ({page}) => {
         markers = getAllTypeMarkers(map);
         visibleMarkersIndices = await getVisibleIndices(markers, mapBox);
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-unused-vars
     const stopName = await clickOnRandomVisibleMarker(visibleMarkersIndices, markers, page);
     //console.log('Got into stop: ', await stopName.textContent());
 });

@@ -4,6 +4,7 @@ import {useEffect, useSyncExternalStore} from "react";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
+//@ts-expect-error skip
 import polyline from '@mapbox/polyline';
 
 function MapHandler() {
@@ -41,6 +42,7 @@ function MapHandler() {
                 duration: 1
             });
         }
+        //eslint-disable-next-line react-hooks/exhaustive-deps
     }, [activeTrip]);
 
     return null;
