@@ -187,7 +187,7 @@ export async function scrollListBy(page: Page, elementsToScroll: number) {
         let markersCount = await markersList.count();
         while (markersCount < elementsToScroll) {
             await page.mouse.wheel(0, SINGLE_SCROLL_RANGE);
-            markersCount = await markersList.count();
+            markersCount = await markersList.count(); // TODO timeout
         }
     }
     return markersListHandle;

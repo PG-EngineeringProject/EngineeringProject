@@ -28,6 +28,7 @@ function ConnectionComponent(){
     return (
         <>
             <div
+                data-testid='connection-container'
                 className="connection-container">
                 <div className="connection-container-item connection-return">
                     <ArrowLeft size={"1em"} color={"#a7a7a7"} onClick={() => {

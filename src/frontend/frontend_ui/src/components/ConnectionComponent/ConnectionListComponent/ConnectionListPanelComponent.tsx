@@ -117,9 +117,9 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         }
     }, [inView, displaySize, updateDisplaySize, first]);
 
-    if(connectionIsLoading) return <p className="error-message">Ładowanie połączeń...</p>
-    if(connectionIsError) return <p className="error-message">Podczas szukania połączeń wystąpił błąd.</p>
-    if(edges.length === 0) return <p className="error-message">Brak dostępnych połączeń</p>
+    if(connectionIsLoading) return <p data-testid='loading-connections-message' className="error-message">Ładowanie połączeń...</p>
+    if(connectionIsError) return <p data-testid='no-connections-message' className="error-message">Podczas szukania połączeń wystąpił błąd.</p>
+    if(edges.length === 0) return <p data-testid='no-connections-message' className="error-message">Brak dostępnych połączeń</p>
     // console.log(`Active Node: ${activeNode?.id}`)
     // console.log(`Current connections: ${edges}`)
     // console.log(`TripLinesMap: ${Array.from(tripLinesMap.keys())}`)
