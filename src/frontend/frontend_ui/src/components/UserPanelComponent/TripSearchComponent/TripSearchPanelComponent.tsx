@@ -172,7 +172,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                          } : {}}
                     >
                         <div className="search-circle-icon">
-                            <Circle color="#459822" fill="#459822" size="20px"/>
+                            <Circle color="#459822" fill="#459822" size="16px"/>
                         </div>
                         <input
                             data-testid='start-search-input'
@@ -202,7 +202,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                          } : {}}
                     >
                         <div className="search-circle-icon">
-                            <Circle color="#c81717" fill="#c81717" size="20px"/>
+                            <Circle color="#c81717" fill="#c81717" size="16px"/>
                         </div>
                         <input
                             data-testid='destination-search-input'
@@ -234,7 +234,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                         data-testid='swap-order-button'
                         className="button"
                         onClick={handleChangeClick}>
-                        <ArrowDownUp/>
+                        <ArrowDownUp size={16}/>
                     </button>
                 </div>
                 <div>
@@ -242,7 +242,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                         data-testid='search-button'
                         className="button"
                         onClick={handleSearchClick}>
-                        <Search/>
+                        <Search size={16}/>
                     </button>
                 </div>
             </div>

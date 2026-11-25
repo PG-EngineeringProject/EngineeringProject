@@ -47,3 +47,10 @@
 .filter-button.bike:hover {
     background-color: var(--bike-color-background);
 }
+
+@media (max-width: 850px) {
+    .filter-button {
+        min-width: 72px;
+        font-size: 0.9em;
+    }
+}

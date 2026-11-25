@@ -6,7 +6,7 @@ export const ElectricBikeIcon = ({size = 24, className = ''}: { size?: number, c
         <div className="electric-bike-icon-wrapper" style={{width: size, height: size}}>
             <Bike className={`${className}`} size={size}/>
             <div className="zap-badge">
-                <Zap className={`${className}`} size={size * 0.45} fill="currentColor"/>
+                <Zap className={`${className}`} size={size * 0.32} fill="currentColor"/>
             </div>
         </div>
     );
