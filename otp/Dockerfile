@@ -14,4 +14,4 @@ RUN java -Xmx4G -jar otp.jar --build --save /var/opentripplanner/otp_data
 
 EXPOSE 8080
 
-CMD ["java", "-Xmx4G", "-jar", "otp.jar", "--load", "/var/opentripplanner/otp_data", "--serve"]
+CMD ["sh", "-c", "exec java -Xmx${JAVA_MX:-4G} -jar otp.jar --load /var/opentripplanner/otp_data --serve"]
