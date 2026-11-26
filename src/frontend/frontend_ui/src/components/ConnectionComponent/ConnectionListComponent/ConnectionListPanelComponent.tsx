@@ -12,7 +12,6 @@ import type {Leg} from "../../../models/connection/Leg.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 import {legToTripLine} from "../../../models/line/TripLine.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
-import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
 import {getTimeDiff} from "../../../utils/TimeUtils.ts";
 
 type ConnectionListPanelComponentProps = {

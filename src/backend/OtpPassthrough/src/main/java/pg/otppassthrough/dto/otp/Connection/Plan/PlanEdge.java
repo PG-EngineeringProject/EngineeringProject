@@ -1,10 +1,8 @@
 package pg.otppassthrough.dto.otp.Connection.Plan;
 
-import org.apache.commons.codec.digest.DigestUtils;
 import pg.otppassthrough.dto.otp.Connection.Itinerary;
 import pg.otppassthrough.dto.otp.Connection.Leg;
 
-import java.util.Base64;
 import java.util.List;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;

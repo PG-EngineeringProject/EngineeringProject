@@ -6,7 +6,6 @@ import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnectionRequest;
 import pg.otppassthrough.dto.otp.Connection.Plan.PlanDirectMode;
 import pg.otppassthrough.dto.otp.Connection.TransitMode;
 
-import java.time.OffsetDateTime;
 import java.util.Arrays;
 
 import java.util.HashMap;

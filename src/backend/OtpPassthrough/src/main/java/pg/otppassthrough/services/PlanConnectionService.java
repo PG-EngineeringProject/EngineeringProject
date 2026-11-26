@@ -3,21 +3,18 @@ package pg.otppassthrough.services;
 import io.lettuce.core.KeyValue;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.client.GraphQlClient;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import pg.otppassthrough.dto.mappers.ConnectionMapper;
 import pg.otppassthrough.dto.otp.Connection.Plan.*;
 import pg.otppassthrough.repositories.StopsRepository;
-import pg.otppassthrough.repositories.VehiclePositionsRepository;
 
-import java.time.OffsetDateTime;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
 public class PlanConnectionService {
-    private final VehiclePositionsRepository vehiclePositionsRepository;
     private final StopsRepository stopsRepository;
     private final GraphQlClient graphQlClient;
     private final PlanConnectionMiddleware planConnectionMiddleware;

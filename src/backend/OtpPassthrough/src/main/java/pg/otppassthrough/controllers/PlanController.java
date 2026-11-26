@@ -3,11 +3,9 @@ package pg.otppassthrough.controllers;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.graphql.client.GraphQlClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnectionRequest;
-import pg.otppassthrough.repositories.StopsRepository;
 import pg.otppassthrough.services.PlanConnectionService;
 
 import java.time.OffsetDateTime;
