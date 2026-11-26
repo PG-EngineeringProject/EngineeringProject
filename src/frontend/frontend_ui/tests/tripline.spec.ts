@@ -1,3 +1,4 @@
+//@ts-expect-error skip
 import {expect, test} from "@playwright/test";
 import {
     clickOnRandomVisibleMarker,
@@ -10,6 +11,7 @@ import {
 } from "./utils";
 import {fixMapMoveRange} from "./constrains";
 
+//@ts-expect-error skip
 test('routes panel departure line test', async ({page}) => {
     test.setTimeout(1 * 60 * 1_000) // 1 minute test timeout
 
@@ -37,7 +39,7 @@ test('routes panel departure line test', async ({page}) => {
         markers = getStopMarkers(map);
         visibleMarkersIndices = await getVisibleIndices(markers, mapBox);
     }
-
+    //eslint-disable-next-line @typescript-eslint/no-unused-vars
     const stopName = await clickOnRandomVisibleMarker(visibleMarkersIndices, markers, page);
     //console.log('Got into stop: ', await stopName.textContent());
 

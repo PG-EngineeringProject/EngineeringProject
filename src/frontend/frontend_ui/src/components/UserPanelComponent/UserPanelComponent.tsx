@@ -9,13 +9,11 @@ import {useDeferredValue, useState, useSyncExternalStore} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
 import ConnectionComponent from "../ConnectionComponent/ConnectionComponent.tsx";
-import ConnectionDetailsComponent
-    from "../ConnectionComponent/ConnectionDetailsComponent/ConnectionDetailsComponent.tsx";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 
 export interface UserPanelComponentProps {
     isMobile: boolean;
-    showPanel: any;
+    showPanel: (arg1: boolean) => void;
     stops: Stop[];
     bikeStations: BikeStation[];
 }
@@ -42,10 +40,6 @@ function UserPanelComponent({
             case Views.CONNECTION:
                 return (
                     <ConnectionComponent />
-                )
-            case Views.CONNECTION_DETAILS:
-                return(
-                    <ConnectionDetailsComponent />
                 )
             default:
                 return (

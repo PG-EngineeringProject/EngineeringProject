@@ -12,7 +12,6 @@ import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 import {areDayEquals, extractHour, formatDate, getDelay, getTimeDiff} from "../../../utils/TimeUtils.ts";
-import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
 
 export interface ConnectionListItemProps {
     edge: PlanEdge;

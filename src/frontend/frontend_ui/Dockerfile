@@ -1,7 +1,8 @@
-FROM node:24-alpine3.20 AS Builder
+FROM node:24
 WORKDIR /app
-COPY . .
-EXPOSE 3000
+COPY package.json .
 RUN npm i
-RUN npm run dev
-
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "run", "preview"]

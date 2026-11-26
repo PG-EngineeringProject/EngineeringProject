@@ -37,10 +37,6 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         pageInfoStore.subscribe,
         pageInfoStore.getSnapshot
     );
-    const activeNode = useSyncExternalStore(
-        activeNodeStore.subscribe,
-        activeNodeStore.getSnapshot
-    )
     const tripLinesMap = useSyncExternalStore(
         tripLinesStore.subscribe,
         tripLinesStore.getSnapshot
@@ -84,7 +80,7 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
             edgesStore.addEdges(filteredEdges);
             pageInfoStore.setPageInfo(connectionData!.planConnection!.pageInfo);
         }
-    }, [connectionData, searchedTrip]);
+    }, [connectionData, searchedTrip, tripLinesMap]);
 
     //InView-triggered fetch
     useEffect(() => {
@@ -99,11 +95,12 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
             edgesStore.addEdges([...edges, ...connectionPage!.planConnection.edges]);
             pageInfoStore.setPageInfo(connectionPage!.planConnection.pageInfo)
             updateFirst();
+            //eslint-disable-next-line react-hooks/set-state-in-effect
             setFetchPage(false);
         }else if(connectionPageError){
             //console.log("Error fetching connection page");
         }
-    }, [connectionPage,connectionPageError, searchedTrip, fetchPage, updateFirst, edges]);
+    }, [connectionPage,connectionPageError, searchedTrip, fetchPage, updateFirst, edges, tripLinesMap]);
 
 
     //InView displayed list size update
@@ -112,6 +109,7 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
             if(displaySize < first){
                 updateDisplaySize();
             }else{
+                //eslint-disable-next-line react-hooks/set-state-in-effect
                 setFetchPage(true);
             }
         }
