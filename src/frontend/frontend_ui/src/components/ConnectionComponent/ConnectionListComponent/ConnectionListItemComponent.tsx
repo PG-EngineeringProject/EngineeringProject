@@ -28,8 +28,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     )
 
     const [bikeStyling, ] = useState<CSSProperties>({border: "2px solid #fab14d"});
-    // const [detailsStyling, setDetailsStyling] = useState<CSSProperties>({maxWidth:"0",display:"none", transition:"2s"});
-    // const [listItemStyling, setListItemStyling] = useState<CSSProperties>({});
 
     //If there is no BUS or TRAM leg
     const isBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
@@ -58,8 +56,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
 
     function handleClick() {
         tripStopsStore.clearStops();
-        //tripLinesStore.clearTrips()
-        // tripLinesStore.clearTrip(activeTrip!)
         edge.node.legs.forEach((leg) => {
             if (leg.trip && leg.trip.stoptimes && leg.from.stop && leg.to.stop) {
                 const startStop = leg.trip.stoptimes.findIndex((stoptime) => stoptime.stop.gtfsId == leg.from.stop.gtfsId);
@@ -72,7 +68,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         });
         activeTripStore.setActiveTrip(edge.node.id!);
         activeNodeStore.setActiveNode(edge.node);
-        // changeStyling();
     }
 
    let listItemStyling, detailsStyling;
@@ -84,23 +79,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         detailsStyling = {maxWidth:"0", display:"none"};
     }
 
-    // function changeStyling(){
-    //     setDetailsStyling((prev) => {
-    //         if(prev.maxWidth === "100%"){
-    //             return {maxWidth:"0", display:"none"}
-    //         }else{
-    //             return {maxWidth:"100%", display:"flex"};
-    //         }
-    //     });
-    //     setListItemStyling(prev => {
-    //         if(prev.minHeight==="20em"){
-    //             return {minHeight:"10em",transition:"0.5s"};
-    //         }else{
-    //             return {minHeight:"20em", transition:"0.5s"}
-    //         }
-    //     })
-    // }
-    //Time to bus leave
     function minutesToLeave(){
         if(!isBicycle){
             return <></>

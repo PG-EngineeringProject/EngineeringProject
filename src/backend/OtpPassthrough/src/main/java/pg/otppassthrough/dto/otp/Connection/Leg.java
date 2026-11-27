@@ -15,17 +15,6 @@ public record Leg(Mode mode, PlaceOrigin from, PlaceDestination to, Route route,
         PlaceDestination nTo = this.to.withArrivalEstimated(nTime, delay);
         return new Leg(mode, from, nTo, route, legGeometry, trip);
     }
-
-    public Leg withDepartureScheduled(OffsetDateTime nTime) {
-        PlaceOrigin nFrom = this.from.withDepartureScheduled(nTime);
-        return new Leg(mode, nFrom, to, route, legGeometry, trip);
-    }
-
-    public Leg withArrivalScheduled(OffsetDateTime nTime) {
-        PlaceDestination nTo = this.to.withArrivalScheduled(nTime);
-        return new Leg(mode, from, nTo, route, legGeometry, trip);
-    }
-
     public Leg withFromName(String name){
         PlaceOrigin nFrom = from.withName(name);
         return new Leg(mode, nFrom, to, route, legGeometry, trip);

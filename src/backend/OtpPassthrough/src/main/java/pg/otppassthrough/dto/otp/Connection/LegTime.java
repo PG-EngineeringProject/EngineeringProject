@@ -15,9 +15,6 @@ public record LegTime(RealTimeEstimate estimated, OffsetDateTime scheduledTime) 
         int estimatedRounding = nTime.getSecond() > 30 ? 1 : 0;
         OffsetDateTime nScheduled = scheduledTime.plusMinutes(scheduleRounding).truncatedTo(ChronoUnit.MINUTES);
         nTime = nTime.plusMinutes(estimatedRounding).truncatedTo(ChronoUnit.MINUTES);
-        //Todo for test purposes add rounding both schedule and estimated time
-
-
         return new LegTime(new RealTimeEstimate(d, nTime),nScheduled);
     }
 }
