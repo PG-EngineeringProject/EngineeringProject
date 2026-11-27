@@ -3,7 +3,6 @@ package pg.otppassthrough.dto.otp.Connection;
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.time.temporal.ChronoUnit;
-import java.time.temporal.TemporalUnit;
 
 public record LegTime(RealTimeEstimate estimated, OffsetDateTime scheduledTime) {
 

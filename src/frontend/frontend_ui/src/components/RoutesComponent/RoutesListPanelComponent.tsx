@@ -16,6 +16,7 @@ import {type BikeStation, isBikeStation} from "../../models/BikeStation.ts";
 import {formatAddress} from "../../utils/AddressFormatter.ts";
 import {Bike} from "lucide-react";
 import {ElectricBikeIcon} from "../ElectricBikeIcon/ElectricBikeIcon.tsx";
+import RouteBadgeComponent from "../RouteBadgeComponent/RouteBadgeComponent.tsx";
 
 
 function formatDateParam(date: Date): string {
@@ -124,11 +125,13 @@ function RoutesListPanelComponent() {
             style={view === Views.MARKERS ? {display: "none"} : {}}
             className="user-panel-routes-container">
             <div className="routes-header-item">
-                <button onClick={() => {
-                    setView(Views.MARKERS);
-                    selectedMarkerStore.setSelectedMarker(null);
-                    tripLinesStore.clearTrips();
-                }} className="return-button">
+                <button
+                    data-testid='routes-view-return-button'
+                    onClick={() => {
+                        setView(Views.MARKERS);
+                        selectedMarkerStore.setSelectedMarker(null);
+                        tripLinesStore.clearTrips();
+                    }} className="return-button">
                     ⭠
                 </button>
                 <div className="stop-name">
@@ -137,12 +140,12 @@ function RoutesListPanelComponent() {
                 {isStop(selectedMarker) ?
                     <button
                         aria-expanded={scheduleVisible}
-                        className="schedule-button"
+                        className='schedule-button'
                         onClick={() => {
                             setScheduleVisible((visible) => !visible);
                             setExpandedRouteId(null);
                         }}>
-                        Rozkład
+                        {scheduleVisible ? 'Odjazdy' : 'Rozkład'}
                     </button>
                     :
                     <span className="schedule-placeholder"/>
@@ -172,17 +175,20 @@ function RoutesListPanelComponent() {
                         scheduleIsError ? <p>{"Błąd pobierania rozkładu: " + scheduleError.message}</p> :
                             scheduleData?.routeSchedules.length === 0 ? <p>Brak rozkładu dla wybranego dnia</p> :
                                 scheduleData?.routeSchedules.map((routeSchedule) => {
-                                    const isExpanded = expandedRouteId === routeSchedule.routeGtfsId;
-                                    const scheduleId = `schedule-${routeSchedule.routeGtfsId}`;
+                                    const routeKey = `${routeSchedule.routeGtfsId}-${routeSchedule.routeHeadsign}`;
+                                    const scheduleId = `schedule-${routeKey}`;
+                                    const isExpanded = expandedRouteId === routeKey;
 
                                     return (
-                                        <div className="schedule-route" key={routeSchedule.routeGtfsId}>
+                                        <div className="schedule-route" key={routeKey}>
+
                                             <button
                                                 aria-controls={scheduleId}
                                                 aria-expanded={isExpanded}
                                                 className="schedule-route-toggle"
-                                                onClick={() => setExpandedRouteId(isExpanded ? null : routeSchedule.routeGtfsId)}>
-                                                {routeSchedule.routeGtfsId}
+                                                onClick={() => setExpandedRouteId(isExpanded ? null : routeKey)}>
+                                                <RouteBadgeComponent routeShortName={routeSchedule.routeShortName} routeMode={routeSchedule.routeMode}/>
+                                                <span className="schedule-route-headsign">{routeSchedule.routeHeadsign}</span>
                                             </button>
                                             {isExpanded && (
                                                 <div className="schedule-timetable" id={scheduleId}>
@@ -235,8 +241,10 @@ function RoutesListPanelComponent() {
                                                             `number_${departure.mode}`}`}>
                                                 {departure.route}
                                             </div>
-                                            <div data-testid="head-sign" className="route-info">{departure.headSign}</div>
-                                            <div data-testid="departure-time" className="route-info">{departure.arrivesIn}</div>
+                                            <div data-testid="head-sign"
+                                                 className="route-info">{departure.headSign}</div>
+                                            <div data-testid="departure-time"
+                                                 className="route-info">{departure.arrivesIn}</div>
                                         </div>
                                     )
                                 })}
@@ -291,7 +299,7 @@ function RoutesListPanelComponent() {
                                                                 className={`bike-station-details number_BIKE${isElectric ? "_ELECTRIC" : ""}`}>
                                                                 <div>
                                                                     <ElectricBikeIcon className="electric-bike-icon"
-                                                                                      size={84}/>
+                                                                                      size={48}/>
                                                                 </div>
                                                                 <div className="bike-station-details-item">
                                                                     <div className="bike-counter">
@@ -312,7 +320,7 @@ function RoutesListPanelComponent() {
                                                             <div
                                                                 className={`bike-station-details number_BIKE${isElectric ? "_ELECTRIC" : ""}`}>
                                                                 <div className="item">
-                                                                    <Bike className="classic-bike-icon" size={84}/>
+                                                                    <Bike className="classic-bike-icon" size={48}/>
                                                                 </div>
                                                                 <div className="bike-station-details-item">
                                                                     <div className="bike-counter">

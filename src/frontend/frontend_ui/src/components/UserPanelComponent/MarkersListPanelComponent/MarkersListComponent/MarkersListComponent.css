@@ -1,9 +1,9 @@
 .results-counter {
     font: var(--main-font);
-    font-size: 1.2em;
+    font-size: 1.05em;
     text-align: center;
     color: var(--primary-front-color);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .markers-list-container {

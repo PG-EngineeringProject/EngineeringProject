@@ -4,8 +4,8 @@
     border-radius: 9999px;
     display: flex;
     align-items: center;
-    margin: 4px 4px 15px;
-    min-height: 30px;
+    margin: 3px 4px 9px;
+    min-height: 28px;
     transition: 1s;
 }
 
@@ -14,6 +14,25 @@
     background-color: var(--primary-background-hover-color);
     aspect-ratio: 8/1;
     transition: 1s;
+}
+
+@media (max-width: 850px) {
+    .marker-list-item {
+        aspect-ratio: 12 / 1;
+    }
+
+    .marker-list-item:hover {
+        aspect-ratio: 10 / 1;
+    }
+
+    .marker-title {
+        font-size: 1em;
+    }
+
+    .bike-station-list-item,
+    .bike-station-list-item:hover {
+        min-height: 46px;
+    }
 }
 
 .bike-station-list-item,

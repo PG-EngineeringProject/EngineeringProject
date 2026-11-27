@@ -1,36 +1,23 @@
 package pg.otppassthrough.repositories;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.lettuce.core.KeyValue;
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.api.async.RedisAsyncCommands;
-import jakarta.validation.constraints.Max;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.graphql.client.HttpGraphQlClient;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Repository;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import pg.otppassthrough.dto.otp.StationPersist;
 import pg.otppassthrough.dto.otp.Stop;
 import pg.otppassthrough.dto.otp.StopPersist;
 import pg.otppassthrough.dto.otp.VehicleRental.RentalStation.VehicleRentalStation;
-import tools.jackson.databind.annotation.JsonDeserialize;
 
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.io.IOException;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;

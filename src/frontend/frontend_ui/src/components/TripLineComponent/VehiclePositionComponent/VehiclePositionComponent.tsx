@@ -7,6 +7,7 @@ import {BusFront, TramFront, CircleX} from "lucide-react";
 import {fetchPosition, fetchRouteDetails} from "../../../utils/Fetch.ts";
 import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
 import {useMemo, useRef} from "react";
+import RouteBadgeComponent from "../../RouteBadgeComponent/RouteBadgeComponent.tsx";
 
 export interface VehiclePositionComponentProps {
     tripId: string;
@@ -94,18 +95,17 @@ function VehiclePositionComponent({tripId}: VehiclePositionComponentProps) {
                         {vehiclePosition.headsign}
                     </span>
 
-                    <div
-                        data-testid='vehicle-position-popup-number'
-                        className={`route-popup-info ${route.shortName.startsWith("N") ? `number_Night_${route.mode}` :
-                                    route.shortName.startsWith("T") || (route.shortName.startsWith("9") && route.shortName.length > 1) ? `number_SubTram_${route.mode}` :
-                                        route.shortName.startsWith("6") && route.shortName.length > 1 ? `number_Season_${route.mode}` :
-                                            `number_${route.mode}`}`}>{route.shortName}</div>
+                    <RouteBadgeComponent routeShortName={route.shortName} routeMode={route.mode} testId='vehicle-position-popup-number'/>
 
-                    {vehiclePosition.delay > 0 ?
-                        <span className={"delay-text delay-positive"}>+{delayToTimeString(vehiclePosition.delay)}</span>
-                        :
-                        <span className={"delay-text delay-negative"}>{vehiclePosition.delay == 0 ? "" : "-"}{delayToTimeString(vehiclePosition.delay)}</span>
-                    }
+                    <strong>
+                        {vehiclePosition.delay > 0 ?
+                            <span
+                                className={"delay-text delay-positive"}>+{delayToTimeString(vehiclePosition.delay)}</span>
+                            :
+                            <span
+                                className={"delay-text delay-negative"}>{vehiclePosition.delay == 0 ? "" : "-"}{delayToTimeString(vehiclePosition.delay)}</span>
+                        }
+                    </strong>
                 </div>
             </Popup>
         </Marker>

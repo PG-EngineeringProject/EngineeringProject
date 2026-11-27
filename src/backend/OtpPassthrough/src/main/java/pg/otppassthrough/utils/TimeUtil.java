@@ -3,7 +3,6 @@ package pg.otppassthrough.utils;
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.time.temporal.ChronoUnit;
-import java.time.temporal.TemporalUnit;
 
 public class TimeUtil {
     public static long getTimeDiff(OffsetDateTime timeA, OffsetDateTime timeB){

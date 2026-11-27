@@ -32,6 +32,26 @@
     margin-left: auto;
 }
 
+@media (max-width: 850px) {
+    #pg-logo {
+        width: 82px;
+        height: 37px;
+    }
+
+    #gdansk-crest {
+        width: 34px;
+        height: 41px;
+    }
+
+    .app-name {
+        font-size: 20pt;
+    }
+
+    .logo {
+        gap: 2px;
+    }
+}
+
 
 /* @media (max-width: 412px){
     .user-panel-header{

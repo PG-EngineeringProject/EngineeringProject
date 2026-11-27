@@ -1,14 +1,11 @@
 package pg.otppassthrough.services;
-import org.springframework.graphql.client.GraphQlClient;
 import org.springframework.stereotype.Service;
-import pg.otppassthrough.dto.otp.Stop;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesWithoutPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopExtractedDepartures;
 import pg.otppassthrough.exceptions.DeparturesEmptyException;
 
 import java.time.LocalTime;
 
-import java.util.Collection;
 import java.util.List;
 @Service
 public class DeparturesService {

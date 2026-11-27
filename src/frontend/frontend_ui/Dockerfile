@@ -1,8 +1,13 @@
-FROM node:24
+FROM node:24-alpine AS builder
 WORKDIR /app
-COPY package.json .
-RUN npm i
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "run", "preview"]
+ARG VITE_API_BASE_URL=/api
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+RUN npx vite build
+
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80

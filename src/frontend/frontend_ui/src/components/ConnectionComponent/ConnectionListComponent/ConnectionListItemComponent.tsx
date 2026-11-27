@@ -104,8 +104,12 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
              style = {!isBicycle ? bikeStyling : listItemStyling}
         >
             <div className="connection-summary-container">
-                <div className="connection-stop-item">
-                    <div className="connection-stop-name">{searchedTrip[0]!.name}</div>
+                <div
+                    data-testid='connection-start-stop-item'
+                    className="connection-stop-item">
+                    <div
+                        data-testid='connection-start-stop-name'
+                        className="connection-stop-name">{searchedTrip[0]!.name}</div>
                     {!isToday && <div>{formatDate(edge.node.start)}</div>}
                 </div>
                 <div className="connection-routes-container">
@@ -124,8 +128,12 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                         {minutesToLeave()}
                     </div>
                 </div>
-                <div className="connection-stop-item">
-                    <div className="connection-stop-name">{searchedTrip[1]!.name}</div>
+                <div
+                    data-testid='connection-end-stop-item'
+                    className="connection-stop-item">
+                    <div
+                        data-testid='connection-end-stop-name'
+                        className="connection-stop-name">{searchedTrip[1]!.name}</div>
                 </div>
                 <ConnectionDetailsComponent detailsStyling={detailsStyling}/>
             </div>

@@ -1,6 +1,7 @@
 package pg.otppassthrough.services;
 
 import org.springframework.stereotype.Service;
+
 import pg.otppassthrough.dto.models.RouteSchedule;
 import pg.otppassthrough.dto.models.Schedule;
 import pg.otppassthrough.dto.models.ScheduleDeparture;
@@ -46,7 +47,7 @@ public class StopScheduleService {
         List<RouteSchedule> routeSchedules = new ArrayList<>();
         for (Map.Entry<RouteScheduleKey, List<ScheduleDeparture>> entry : scheduleMap.entrySet()) {
             List<ScheduleDeparture> sortedScheduleDepartures = entry.getValue().stream()
-                    .sorted(Comparator.comparing(ScheduleDeparture::departureTime))
+                    .sorted(Comparator.comparing(sd -> sd == null ? "" : sd.departureTime()))
                     .collect(Collectors.toList());
 
             routeSchedules.add(new RouteSchedule(
@@ -59,9 +60,9 @@ public class StopScheduleService {
         }
 
         routeSchedules.sort(Comparator
-                .comparing(RouteSchedule::routeShortName)
-                .thenComparing(RouteSchedule::routeHeadsign)
-                .thenComparing(RouteSchedule::routeGtfsId));
+                .comparing(rs -> rs == null ? "" :((RouteSchedule) rs).routeShortName())
+                .thenComparing(rs -> rs == null ? "" :((RouteSchedule) rs).routeHeadsign())
+                .thenComparing(rs -> rs == null ? "" :((RouteSchedule) rs).routeGtfsId()));
 
         return new Schedule(
                 stopGtfsId,

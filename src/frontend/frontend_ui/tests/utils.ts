@@ -1,5 +1,5 @@
 import {expect, Locator, Page} from "@playwright/test";
-import {appUrl, initMapMoveRange, pageLoadingTimeout} from "./constrains";
+import {appUrl, Filter, initMapMoveRange, pageLoadingTimeout, SINGLE_SCROLL_RANGE} from "./constrains";
 
 export interface Box {
     x: number;
@@ -96,7 +96,12 @@ export function getDirectionVector(offsetPoint: Point) {
     return vector;
 }
 
-export async function zoomInMapOnRandomPosition(page: Page, mapBox: { x: number; y: number; width: number; height: number }) {
+export async function zoomInMapOnRandomPosition(page: Page, mapBox: {
+    x: number;
+    y: number;
+    width: number;
+    height: number
+}) {
     const initXMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
     const initYMove = Math.floor(Math.random() * (2 * initMapMoveRange + 1)) - initMapMoveRange;
 
@@ -142,4 +147,100 @@ export function getStopMarkers(map: Locator) {
 
 export function getBikeStationMarkers(map: Locator) {
     return map.locator('.bike-marker');
+}
+
+export async function clickFilterButton(page: Page, filter: Filter) {
+    const filterButton = page.getByTestId("filter-button-" + filter);
+    await filterButton.click();
+}
+
+export async function clickCategoryAndGetMarkersCount(page: Page, filter: Filter) {
+    await clickFilterButton(page, filter);
+
+    const resultsCounterLocator = page.getByTestId('results-counter');
+    const resultsCount = await (async () => {
+        const counterRaw = await resultsCounterLocator.textContent();
+        if (counterRaw == null || counterRaw.split(" ").length < 2) {
+            return 0;
+        }
+        return Number(counterRaw.split(" ")[0]);
+    })();
+    return resultsCount;
+}
+
+export function getMarkersListHandle(page: Page) {
+    return page.getByTestId('markers-list');
+}
+
+export async function scrollListBy(page: Page, elementsToScroll: number) {
+    const markersListHandle = getMarkersListHandle(page);
+
+    const markersListContainer = page.getByTestId('markers-list-container');
+    const box = await markersListContainer.boundingBox();
+    if (box) {
+        const centerX = box.x + box.width / 2;
+        const centerY = box.y + box.height / 2;
+        await page.mouse.move(centerX, centerY);
+
+        const markersList = markersListHandle.locator('.marker-list-item');
+
+        let markersCount = await markersList.count();
+        while (markersCount < elementsToScroll) {
+            await page.mouse.wheel(0, SINGLE_SCROLL_RANGE);
+            markersCount = await markersList.count(); // TODO timeout
+        }
+    }
+    return markersListHandle;
+}
+
+async function inputSearch(page: Page, markersList: Locator, searchInput: Locator, searchInputText: string) {
+    await searchInput.click();
+    await searchInput.pressSequentially(searchInputText, {delay: 50});
+
+    await page.waitForTimeout(100);
+
+    const markersListCount = await markersList.count()
+    // console.log("Markers count", markersListCount);
+    for (let i = 0; i < markersListCount; i++) {
+        const marker = markersList.nth(i);
+        const markerName = await marker.locator('.marker-title').textContent();
+        // console.log("Marker name:", markerName);
+        // console.log("Searched name:", searchInputText);
+        if (markerName == null) {
+            continue;
+        }
+        if (markerName == searchInputText) {
+            // console.log("Marker found");
+            await marker.click();
+        }
+    }
+
+    await page.waitForTimeout(100);
+}
+
+export async function searchConnection(page: Page, markersList: Locator, startSelectedMarkerTitle: string, endSelectedMarkerTitle: string) {
+    await clickFilterButton(page, Filter.ALL);
+    const startSearchInput = page.getByTestId('start-search-input');
+    const destinationSearchInput = page.getByTestId('destination-search-input');
+
+    await inputSearch(page, markersList, startSearchInput, startSelectedMarkerTitle);
+    await inputSearch(page, markersList, destinationSearchInput, endSelectedMarkerTitle);
+
+    const searchButton = page.getByTestId('search-button');
+    await searchButton.click();
+}
+
+export function timeStringToMinutes(time: string | null) {
+    if (time == null) {
+        return 0;
+    }
+    const [hour, minutes] = time.split(":");
+    return Number(hour) * 60 + Number(minutes);
+}
+
+export function transitTimeStringToNumber(time: string | null) {
+    if (time == null || time == "<1 min") {
+        return 0;
+    }
+    return Number(time.split(' ')[0]);
 }
