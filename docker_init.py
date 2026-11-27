@@ -20,16 +20,9 @@ def build_image(args : str):
     process = subprocess.Popen(command, shell=True)
     process.wait()
     process.terminate()
-    # if args.compose:
-    #     #Compose
-    #     process = subprocess.Popen(DOCKER_COMPOSE, shell=True)
-    #     process.terminate()
-    #     process.wait()
-    #     print(f"Process returned with code: {process.returncode}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("-b", "--build", help="Builds the specified service image", choices=["all", "otp_trojmiasto", "otp_graphql", "frontend"])
-    #parser.add_argument("--compose", help="Runs the <docker compose up> command", action="store_true")
     args = parser.parse_args()
     build_image(args)
