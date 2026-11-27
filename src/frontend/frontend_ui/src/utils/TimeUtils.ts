@@ -11,7 +11,6 @@ export function getDelay(delay: string) : number{
 }
 
 //Returns time from date in display-ready format
-//TODO https://www.geeksforgeeks.org/javascript/how-to-round-up-round-down-a-moment-to-nearest-minute/
 export function extractHour(dateTime : string) : string{
     const date = moment(dateTime);
     const rounded = date.seconds() > 30 ? 1 : 0;

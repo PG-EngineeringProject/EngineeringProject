@@ -17,17 +17,6 @@ public record PlaceOrigin(String gtfsId, StopMin stop, String name, float lat, f
                 d
         );
     }
-    public PlaceOrigin withDepartureScheduled(OffsetDateTime departureTime) {
-        LegTime d = new LegTime(departure.estimated(),departureTime);
-        return new PlaceOrigin(
-                this.gtfsId,
-                this.stop,
-                this.name,
-                this.lat,
-                this.lon,
-                d
-        );
-    }
 
     public PlaceOrigin withName(String nName){
         return new PlaceOrigin(

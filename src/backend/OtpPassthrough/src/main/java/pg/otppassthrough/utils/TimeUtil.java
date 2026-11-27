@@ -33,8 +33,9 @@ public class TimeUtil {
     }
 
     public static long toMinutes(long seconds){
-        int rounding = ((seconds%60) >= 30 ? 1 : 0);
-        return (seconds/60) + rounding;
+        int isDelay = seconds > 0 ? 1 : -1;
+        int rounding = ((Math.abs(seconds)%60) >= 30 ? 1 : 0);
+        return ((seconds/60) + rounding) * isDelay;
     }
 
     public static OffsetDateTime truncate(OffsetDateTime moment){

@@ -25,7 +25,7 @@ public class PlanConnectionMiddleware {
     private final StationFinder stationFinder;
     private final Logger logger = LoggerFactory.getLogger(PlanConnectionMiddleware.class);
     ///
-    /// 1. Replaces 'Origin', 'Destination' names for actual stop names
+    /// 1. Replaces 'Origin', 'Destination', 'Electric bike', 'Traditional bike' names for actual stop names
     /// 2. Filters edges that has only walking Legs (No TRAM, BUS, BICYCLE)
     /// 3. Checks whether first or last leg of an edge is corrupted (A -> A transition). If this is the case it removes the leg.
     /// 4. Generates unique ID for each edge.
@@ -96,7 +96,7 @@ public class PlanConnectionMiddleware {
 
 
     ///
-    /// 1. Fetches delay for each leg and stores delated time in {estimated} parameter of {to, from}
+    /// 1. Fetches delay for each leg and stores delayed time in {estimated} parameter of {to, from}
     ///    If there is no delay {estimated.time}=={scheduledTime}
     ///
     public List<PlanEdge> delaysMiddleware(List<PlanEdge> edges){
@@ -109,19 +109,16 @@ public class PlanConnectionMiddleware {
                                     delay = 0;
                                 }else{
                                     delay = Integer.parseInt(vehiclePositionsRepository.getVehicleDelay(leg.trip().gtfsId()));
+                                    delay = delay < 0 ? 0 : delay;
                                 }
-                                OffsetDateTime nStart = TimeUtil.addSeconds(leg.from().departure().scheduledTime(), delay);
-                                OffsetDateTime nEnd = TimeUtil.addSeconds(leg.to().arrival().scheduledTime(), delay);
-                                Leg nLeg = leg.withDepartureEstimated(nStart, TimeUtil.toMinutes(delay)).withArrivalEstimated(nEnd, TimeUtil.toMinutes(delay));
+                                Leg nLeg = leg.withDepartureEstimated(leg.from().departure().scheduledTime(), TimeUtil.toMinutes(delay))
+                                        .withArrivalEstimated(leg.to().arrival().scheduledTime(), TimeUtil.toMinutes(delay));
                                 return nLeg;
                             }).toList();
                     return edge.withLegs(legs);
                 }).toList();
     }
 
-    //TODO ADD FILTERING OF BIKE STATION IN CONNECTION SEARCH
-    /// michal-e2e-tests
-    /// pawel-fix-michal-rysiek-merge
     /// 1. For each leg check if leg(i).arrTime > leg(i).depTime. If this is the case for 'WALK' mode,
     ///    then the anomaly must be checked, otherwise the edge is discarded.
     /// 2. Sets the final start, end parameters for an edge.
@@ -131,10 +128,9 @@ public class PlanConnectionMiddleware {
         IntStream.range(0, edge.node().legs().size())
         .forEach(i -> {
             Leg leg =  edge.node().legs().get(i);
-            OffsetDateTime arr,dep;
+            OffsetDateTime dep = leg.from().departure().estimated().time();
+            OffsetDateTime arr = leg.to().arrival().estimated().time();
             if(i == 0){
-                dep = leg.from().departure().estimated().time();
-                arr = leg.to().arrival().estimated().time();
                 if (edge.node().legs().size() == 1) {
                     filteredLegs.addLast(leg);
                     return;
@@ -148,7 +144,6 @@ public class PlanConnectionMiddleware {
                         leg = leg.withDepartureEstimated(lastMoment, 0)
                                 .withArrivalEstimated(followingDep, 0);
                     }else{
-                        //There is no way to be on time for followingDep
                         leg = null;
                     }
                 }
@@ -156,21 +151,18 @@ public class PlanConnectionMiddleware {
                 return;
             }
             if(filteredLegs.stream().anyMatch(Objects::isNull)) return;
-            arr = filteredLegs.get(i-1).to().arrival().estimated().time();
-            dep = leg.from().departure().estimated().time();
-            long timeDiff = TimeUtil.getTimeDiff(arr, dep); //in Minutes
-            if(timeDiff < 0){ //leg(i).arrTime > leg(i).depTime
+            OffsetDateTime lastArr = filteredLegs.get(i-1).to().arrival().estimated().time();
+            long timeDiff = TimeUtil.getTimeDiff(lastArr, dep);
+            if(timeDiff < 0){
                 if(!leg.mode().equals(Mode.WALK)){
-                    //There is a delay so we discard the edge
                     filteredLegs.addLast(null);
                     return;
                 }
                leg = leg.withDepartureEstimated(dep, Math.abs(timeDiff))
-                        .withArrivalEstimated(leg.to().arrival().estimated().time(), Math.abs(timeDiff));
+                        .withArrivalEstimated(arr, Math.abs(timeDiff));
             }
             filteredLegs.addLast(leg);
         });
-        //If list contains any null value, edge must be discarded
         if (filteredLegs.stream().anyMatch(Objects::isNull)){
             return null;
         }

@@ -66,9 +66,10 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
             console.log("Connection interval fetched");
             connectionData?.planConnection.edges.forEach((edge:PlanEdge)=>
                 console.log(`${edge.node.legs[0].from.departure!.estimated.time} - ${edge.node.legs[edge.node.legs.length-1].to!.arrival!.estimated.time} -> ${edge.node.id}`));
-            //tripLinesStore.clearTrips();
             const filteredEdges = connectionData?.planConnection.edges;
-            if(filteredEdges === undefined) return;
+            if(filteredEdges === undefined){
+                return;
+            }
            filteredEdges.forEach((edge: PlanEdge) => {
                 if (edge.node.legs && !tripLinesMap.has(edge.node.id)) {
                     edge.node.legs.forEach((leg: Leg) => {
@@ -96,8 +97,6 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
             updateFirst();
             //eslint-disable-next-line react-hooks/set-state-in-effect
             setFetchPage(false);
-        }else if(connectionPageError){
-            //console.log("Error fetching connection page");
         }
     }, [connectionPage,connectionPageError, searchedTrip, fetchPage, updateFirst, edges, tripLinesMap]);
 
@@ -114,12 +113,10 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
         }
     }, [inView, displaySize, updateDisplaySize, first]);
 
+
     if(connectionIsLoading) return <p data-testid='loading-connections-message' className="error-message">Ładowanie połączeń...</p>
     if(connectionIsError) return <p data-testid='no-connections-message' className="error-message">Podczas szukania połączeń wystąpił błąd.</p>
     if(edges.length === 0) return <p data-testid='no-connections-message' className="error-message">Brak dostępnych połączeń</p>
-    // console.log(`Active Node: ${activeNode?.id}`)
-    // console.log(`Current connections: ${edges}`)
-    // console.log(`TripLinesMap: ${Array.from(tripLinesMap.keys())}`)
     return (
         <div
             data-testid='connection-list-container'

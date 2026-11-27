@@ -55,8 +55,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
 
     function handleClick() {
         tripStopsStore.clearStops();
-        //tripLinesStore.clearTrips()
-        // tripLinesStore.clearTrip(activeTrip!)
         edge.node.legs.forEach((leg) => {
             if (leg.trip && leg.trip.stoptimes && leg.from.stop && leg.to.stop) {
                 const startStop = leg.trip.stoptimes.findIndex((stoptime) => stoptime.stop.gtfsId == leg.from.stop.gtfsId);
@@ -69,7 +67,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         });
         activeTripStore.setActiveTrip(edge.node.id!);
         activeNodeStore.setActiveNode(edge.node);
-        // changeStyling();
     }
 
     // function changeStyling(){
