@@ -10,18 +10,13 @@ function FilterPanelComponent() {
     )
     return (
         <div
-            className={"user-panel-subcomponent"}
-            style={{
-                display: "flex",
-                justifyContent: "center",
-            }}
+            className={"user-panel-subcomponent filter-panel"}
         >
             <div className={"buttons-board"}>
                 <div>
                     <button
                         data-testid='filter-button-all'
-                        style={filter===MarkerFilter.ALL ? { backgroundColor: "#3f3f3f" } : {}}
-                        className={"filter-button all"}
+                        className={`filter-button all${filter===MarkerFilter.ALL ? " selected" : ""}`}
                         onClick={() => filterStore.setFilter(MarkerFilter.ALL)}
                     >
                         Wszystkie
@@ -30,8 +25,7 @@ function FilterPanelComponent() {
                 <div>
                     <button
                         data-testid='filter-button-bus'
-                        style={filter===MarkerFilter.BUS ? { border:"3px solid #1E90FF",transition:"0.1s" } : {}}
-                        className={"filter-button bus"}
+                        className={`filter-button bus${filter===MarkerFilter.BUS ? " selected" : ""}`}
                         onClick={() => filterStore.setFilter(MarkerFilter.BUS)}
                     >
                         Autobus
@@ -40,8 +34,7 @@ function FilterPanelComponent() {
                 <div>
                     <button
                         data-testid='filter-button-tram'
-                        style={filter===MarkerFilter.TRAM ? { border:"3px solid #FF0000", transition:"0.1s" } : {}}
-                        className={"filter-button tram"}
+                        className={`filter-button tram${filter===MarkerFilter.TRAM ? " selected" : ""}`}
                         onClick={() => filterStore.setFilter(MarkerFilter.TRAM)}
                     >
                         Tramwaj
@@ -50,8 +43,7 @@ function FilterPanelComponent() {
                 <div>
                     <button
                         data-testid='filter-button-bike'
-                        style={filter===MarkerFilter.BIKE ? { border: "3px solid #FFA500",transition:"0.1s" } : {}}
-                        className={"filter-button bike"}
+                        className={`filter-button bike${filter===MarkerFilter.BIKE ? " selected" : ""}`}
                         onClick={() => filterStore.setFilter(MarkerFilter.BIKE)}
                     >
                         Rower

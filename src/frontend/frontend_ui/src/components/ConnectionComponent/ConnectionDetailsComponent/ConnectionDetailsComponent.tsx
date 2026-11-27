@@ -1,12 +1,12 @@
-import {type CSSProperties, useSyncExternalStore} from "react";
+import {useSyncExternalStore} from "react";
 import {activeNodeStore} from "../../../stores/ActiveNodeStore.ts";
 import ConnectionDetailsStopItem from "./ConnectionDetailsStopItem.tsx";
 import ConnectionDetailsRouteItem from "./ConnectionDetailsRouteItem.tsx";
 
 export interface ConnectionDetailsComponentProps {
-    detailsStyling : CSSProperties;
+    isActive: boolean;
 }
-function ConnectionDetailsComponent({detailsStyling}: ConnectionDetailsComponentProps) {
+function ConnectionDetailsComponent({isActive}: ConnectionDetailsComponentProps) {
     const node = useSyncExternalStore(
         activeNodeStore.subscribe,
         activeNodeStore.getSnapshot
@@ -31,9 +31,7 @@ function ConnectionDetailsComponent({detailsStyling}: ConnectionDetailsComponent
     }
 
     return (
-        <div
-            style={detailsStyling}
-            className="connection-details-container">
+        <div className={`connection-details-container ${isActive ? "connection-details-container-expanded" : "connection-details-container-collapsed"}`}>
             {renderDetails()}
         </div>
     );

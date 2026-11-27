@@ -46,15 +46,12 @@ function MarkerListItemComponent({
                         {busStop && !tramStop && <div className={"ellipse bus-background"}/>}
                         {!busStop && tramStop && <div className={"ellipse tram-background"}/>}
                     </>
-                    <div
-                        // style={stop.name.length <= 28 ? {paddingTop: "12px"} : {}}
-                        className={"marker-title"}>{stop.name}</div>
+                    <div className={"marker-title"}>{stop.name}</div>
                     <div className={'vehicle-type'}>
                         {busStop && tramStop &&
                             <>
                                 <BusTramIcon/>
                                 {/*<BusFront className={'bus'}/>*/}
-                                {/*<span style={{marginRight: '5px'}}/>*/}
                                 {/*<TramFront className={'tram'}/>*/}
                             </>}
                         {busStop && !tramStop && <BusFront className={'bus'}/>}

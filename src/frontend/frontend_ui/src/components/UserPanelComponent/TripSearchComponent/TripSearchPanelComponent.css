@@ -12,6 +12,17 @@
     margin-top: 6px;
 }
 
+.user-panel-search-bar-active {
+    border: 2px solid #767676;
+    transition: 0.5s;
+}
+
+.trip-search-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .user-panel-search-container {
     display: flex;
     align-items: center;

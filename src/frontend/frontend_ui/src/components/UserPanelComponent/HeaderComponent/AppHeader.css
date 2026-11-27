@@ -18,6 +18,11 @@
     min-width: 100%;
 }
 
+.user-panel-header-hidden {
+    display: none;
+    transition: 1.5s;
+}
+
 .app-name {
     display: inline-block;
     font-style: normal;

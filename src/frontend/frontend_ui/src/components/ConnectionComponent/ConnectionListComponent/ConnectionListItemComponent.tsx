@@ -1,6 +1,6 @@
 import '../ConnectionComponent.css';
 import {ChevronsRightIcon, EllipsisIcon} from "lucide-react";
-import {type CSSProperties,useState, useSyncExternalStore} from "react";
+import {useSyncExternalStore} from "react";
 import type {PlanEdge} from "../../../models/connection/PlanEdge.ts";
 import type {Leg} from "../../../models/connection/Leg.ts";
 import ConnectionDetailsComponent from "../ConnectionDetailsComponent/ConnectionDetailsComponent.tsx";
@@ -27,12 +27,9 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         activeTripStore.getSnapshot
     )
 
-    const [bikeStyling, ] = useState<CSSProperties>({border: "2px solid #fab14d"});
-    // const [detailsStyling, setDetailsStyling] = useState<CSSProperties>({maxWidth:"0",display:"none", transition:"2s"});
-    // const [listItemStyling, setListItemStyling] = useState<CSSProperties>({});
-
     //If there is no BUS or TRAM leg
     const isBicycle = edge.node.legs.find((leg) => ['TRAM', 'BUS'].includes(leg.mode));
+    const isActive = activeTrip === edge.node.id;
     const isToday = areDayEquals(new Date().toISOString(), edge.node.start);
 
     function getRoute(legs : Leg[]){
@@ -75,15 +72,6 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         // changeStyling();
     }
 
-   let listItemStyling, detailsStyling;
-    if (activeTrip === edge.node.id){
-        listItemStyling = {minHeight:"20em", transition:"0.1s"};
-        detailsStyling = {maxWidth:"100%", display:"flex"};
-    }else{
-        listItemStyling ={minHeight:"10em",transition:"0.5s"};
-        detailsStyling = {maxWidth:"0", display:"none"};
-    }
-
     // function changeStyling(){
     //     setDetailsStyling((prev) => {
     //         if(prev.maxWidth === "100%"){
@@ -109,11 +97,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
         const departureDelay =  getDelay(depLeg.from.departure!.estimated.delay); //TODO CHANGE
         //How much time is left for bus to leave (in minutes)
         const departuresIn = getTimeDiff(new Date().toISOString(), edge.node.start);
-        let depColor :string =  "#a5a5a5";
-        if (departureDelay > 0){
-            depColor = "red"
-        }
-        return <strong style={{color:depColor}}>{departuresIn<60 ?
+        return <strong className={`connection-departure-time${departureDelay > 0 ? " connection-departure-time-delayed" : ""}`}>{departuresIn<60 ?
             (departuresIn==0 ? "<1 min" : departuresIn + " min") :
             extractHour(edge.node.legs[0].from.departure!.estimated.time)}
         </strong>
@@ -121,9 +105,9 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
     }
 
     return (
-        <div className={`connection-list-item ${activeTrip === edge.node.id ? "connection-list-item-selected" : ""}`}
-             onClick={handleClick}
-             style = {!isBicycle ? bikeStyling : listItemStyling}
+        <div
+            className={`connection-list-item ${isActive ? "connection-list-item-selected" : ""} ${!isBicycle ? "connection-list-item-bicycle" : isActive ? "connection-list-item-expanded" : "connection-list-item-collapsed"}`}
+            onClick={handleClick}
         >
             <div className="connection-summary-container">
                 <div
@@ -135,15 +119,11 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                     {!isToday && <div>{formatDate(edge.node.start)}</div>}
                 </div>
                 <div className="connection-routes-container">
-                    <div
-                        style={{backgroundColor: "#1DB954", border: "2px solid #00FF00"}}
-                        className="connection-stop-time connection-route connection-route-item">
+                    <div className="connection-stop-time connection-route connection-route-item connection-route-start-time">
                         <strong>{extractHour(edge.node.start!)}</strong>
                     </div>
                     {getRoute(edge.node.legs)}
-                    <div
-                        style={{backgroundColor: "#983a22", border: "2px solid red"}}
-                        className="connection-stop-time connection-route-item">
+                    <div className="connection-stop-time connection-route-item connection-route-end-time">
                         <strong>{extractHour(edge.node.end!)}</strong>
                     </div>
                     <div className="connection-departure">
@@ -157,7 +137,7 @@ function ConnectionListItemComponent({edge}: ConnectionListItemProps) {
                         data-testid='connection-end-stop-name'
                         className="connection-stop-name">{searchedTrip[1]!.name}</div>
                 </div>
-                <ConnectionDetailsComponent detailsStyling={detailsStyling}/>
+                <ConnectionDetailsComponent isActive={isActive}/>
             </div>
         </div>
     );

@@ -66,13 +66,15 @@ function UserPanelComponent({
                     </div>
                     <div className="user-panel-item">{renderView()}
                     </div>
-                    <div
-                        style={!isMobile ? {display: "none"} : {}}
-                        onClick={() => showPanel(false)}
-                        className="user-panel-item panel-deactivation"
-                    >
-                        Show Map
-                    </div>
+                    {isMobile && (
+                        <button
+                            type="button"
+                            onClick={() => showPanel(false)}
+                            className="user-panel-item panel-deactivation"
+                        >
+                            Pokaż Mapę
+                        </button>
+                    )}
                 </div>
             </ViewContext.Provider>
         </div>

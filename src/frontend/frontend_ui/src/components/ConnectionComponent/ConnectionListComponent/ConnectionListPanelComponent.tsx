@@ -134,8 +134,8 @@ function ConnectionListPanelComponent({first, updateFirst, displaySize, updateDi
                 .map((edge) => {
                 return <ConnectionListItemComponent key={edge.node.id} edge={edge}/>
             })}
-            {connectionPageIsLoading && <div style={{color:"white"}}>Loading...</div>}
-            <div style={{color:"#1f1f1f"}} ref={ref}>.</div>
+            {connectionPageIsLoading && <div className="connection-list-loading">Loading...</div>}
+            <div className="connection-list-sentinel" ref={ref}>.</div>
         </div>
     );
 }
