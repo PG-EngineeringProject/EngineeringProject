@@ -22,7 +22,7 @@ export function getEllipsis(type:string){
         case 'destination':
             return <div id={"destination-ellipse-icon"} className={"ellipse"}></div>
         case 'transit':
-            return <div style={{height:"10%"}} id={"transit-ellipse-icon"} className={"ellipse"}></div>
+            return <div id={"transit-ellipse-icon"} className={"ellipse transit-ellipse-icon"}></div>
     }
 }
 

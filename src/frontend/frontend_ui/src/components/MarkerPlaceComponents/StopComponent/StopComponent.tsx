@@ -100,7 +100,7 @@ export const StopComponent = memo(function StopComponent({
         }
 
         const iconMarkup = renderToStaticMarkup(
-            <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
+            <div className="marker-icon-content">
                 {busStop && !tramStop && <BusFront className={`${markupClass} bus-marker`} size={size}/>}
                 {tramStop && !busStop && <TramFront className={`${markupClass} tram-marker`} size={size}/>}
                 {busStop && tramStop && <BusTramIcon size={size}/>}

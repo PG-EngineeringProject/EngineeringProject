@@ -31,19 +31,7 @@ function MarkersClusterGroupComponent({markers}: MarkersComponentProps) {
         const count = cluster.getChildCount();
 
         return L.divIcon({
-            html: `<div style="
-      background: white;
-      color: black;
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
-      border: 2px solid black;
-    ">${count}</div>`,
+            html: `<div class="marker-cluster-icon">${count}</div>`,
             className: "custom-cluster-icon",
             iconSize: L.point(32, 32, true)
         });

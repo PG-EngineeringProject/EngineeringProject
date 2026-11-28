@@ -57,6 +57,20 @@
     cursor: pointer;
 }
 
+.connection-list-item-bicycle {
+    border: 2px solid #fab14d;
+}
+
+.connection-list-item-expanded {
+    min-height: 20em;
+    transition: 0.1s;
+}
+
+.connection-list-item-collapsed {
+    min-height: 10em;
+    transition: 0.5s;
+}
+
 .connection-summary-container{
     display: flex;
     flex-direction: column;
@@ -103,6 +117,32 @@
     color: white;
 }
 
+.connection-route-start-time {
+    background-color: #1DB954;
+    border: 2px solid #00FF00;
+}
+
+.connection-route-end-time {
+    background-color: #983a22;
+    border: 2px solid red;
+}
+
+.connection-departure-time {
+    color: #a5a5a5;
+}
+
+.connection-departure-time-delayed {
+    color: red;
+}
+
+.connection-list-loading {
+    color: white;
+}
+
+.connection-list-sentinel {
+    color: #1f1f1f;
+}
+
 .connection-routes-container{
     display: flex;
     align-items: center;
@@ -142,6 +182,16 @@
     align-items: center;
     width: 100%;
     min-width: 0;
+}
+
+.connection-details-container-expanded {
+    display: flex;
+    max-width: 100%;
+}
+
+.connection-details-container-collapsed {
+    display: none;
+    max-width: 0;
 }
 
 .connection-details-item{
@@ -216,7 +266,15 @@
     max-height: 10%;
 }
 
+.transit-ellipse-icon {
+    height: 10%;
+}
+
 .transit-delay{
     margin-left: 10px;
     font-size: 0.8em;
+}
+
+.transit-delay-late {
+    color: red;
 }

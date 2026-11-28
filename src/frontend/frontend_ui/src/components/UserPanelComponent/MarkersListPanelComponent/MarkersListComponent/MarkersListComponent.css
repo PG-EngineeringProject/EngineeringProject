@@ -6,6 +6,10 @@
     margin-bottom: 4px;
 }
 
+.markers-list-sentinel {
+    color: #1f1f1f;
+}
+
 .markers-list-container {
     display: flex;
     flex-direction: column;

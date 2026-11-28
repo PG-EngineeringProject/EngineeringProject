@@ -1,3 +1,9 @@
+.marker-icon-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
 .bus-marker {
     height: 100%;
     fill: var(--bus-color-background);
