@@ -67,7 +67,7 @@ test('marker clicking zoom test', async ({page}) => {
 
         if (!isCluster) {
             const routesPanelLocator = page.locator('.user-panel-routes-container');
-            await expect(routesPanelLocator).toBeVisible();
+            await expect(routesPanelLocator).toBeVisible();// TODO nie znaleziony
 
             const stopName = page.locator('.stop-name');
             //console.log('Got into stop: ', await stopName.textContent());

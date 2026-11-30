@@ -18,7 +18,7 @@ test('stops list filtering test', async ({page}) => {
 
             const markersList = markersListHandle.locator('.marker-list-item');
             const singleMarker = markersList.nth(randomMarkerIndex);
-            const selectedMarkerTitle = await singleMarker.locator('.marker-title').textContent();
+            const selectedMarkerTitle = await singleMarker.locator('.marker-title').textContent(); // TODO timeout
             expect(selectedMarkerTitle).not.toBeNull();
 
             await singleMarker.click();
@@ -31,7 +31,7 @@ test('stops list filtering test', async ({page}) => {
             const stopName = await page.locator('.stop-name').textContent();
             expect(stopName).not.toBeNull();
             expect(stopName).toBe(selectedMarkerTitle);
-            console.log('Got into stop: ', stopName);
+            // console.log('Got into stop: ', stopName);
 
             const returnButton = page.getByTestId('routes-view-return-button');
             await returnButton.click();
