@@ -32,7 +32,7 @@ public class StopsController {
     private final List<String> discardList = Arrays.asList(
             "Baza Hallera T1",
             "Baza Rudniki 01",
-            "Baza Sztukowska 01",
+            "Baza Sztutowska 01",
             "Dworzec PKS 09",
             "Dworzec PKS 10"
     );

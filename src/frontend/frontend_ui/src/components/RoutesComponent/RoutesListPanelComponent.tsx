@@ -58,7 +58,6 @@ function RoutesListPanelComponent() {
         queryKey: ["departures", selectedMarker?.id],
         queryFn: () => fetchDepartures(selectedMarker?.id),
         refetchInterval: 20000,
-        enabled: active && isStop(selectedMarker)
     });
 
     const {
@@ -67,7 +66,6 @@ function RoutesListPanelComponent() {
         queryKey: ["bikeStationDetails", selectedMarker],
         queryFn: () => fetchBikeStationDetails(selectedMarker?.id),
         refetchInterval: 20000,
-        enabled: active && isBikeStation(selectedMarker)
     });
     //console.log('Selected marker id: ' + selectedMarker?.id);
     const {
