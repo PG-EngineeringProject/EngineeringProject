@@ -17,7 +17,7 @@ function ConnectionDetailsRouteItem({leg}: ConnectionDetailsRouteItemProps) {
         }
         const delay = getDelay(leg.from.departure!.estimated.delay);
         if(delay > 0){
-            return <strong className="transit-delay" style={{color: "red"}}>{"Opóźniony " + delay + " min. Planowy odjazd " + extractHour(leg.from.departure!.scheduledTime)}</strong>
+            return <strong className="transit-delay transit-delay-late">{"Opóźniony " + delay + " min. Planowy odjazd " + extractHour(leg.from.departure!.scheduledTime)}</strong>
         }
         return <></>
     }

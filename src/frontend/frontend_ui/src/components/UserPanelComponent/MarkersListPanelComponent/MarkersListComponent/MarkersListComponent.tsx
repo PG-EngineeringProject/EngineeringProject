@@ -38,7 +38,7 @@ function MarkersListComponent({
                                 />
                             );
                         })}
-                    <div style={{color:"#1f1f1f"}} ref={ref}>.</div>
+                    <div className="markers-list-sentinel" ref={ref}>.</div>
                 </div>
             </div>
         </div>

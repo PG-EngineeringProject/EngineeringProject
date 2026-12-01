@@ -8,6 +8,16 @@
     flex: 1;
 }
 
+.user-panel-routes-container-hidden {
+    display: none;
+}
+
+.no-planned-departures {
+    color: white;
+    text-align: center;
+    margin: 16px;
+}
+
 .routes-header-item {
     margin: 2px;
     /* overflow: scroll; */

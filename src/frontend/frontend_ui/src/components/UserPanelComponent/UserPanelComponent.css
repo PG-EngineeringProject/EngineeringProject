@@ -23,6 +23,8 @@
         justify-content: center;
         width: 100%;
         padding: 15px;
+        border: 0;
+        font-size: inherit;
         transition: 1s;
     }
 
@@ -31,6 +33,11 @@
         cursor: pointer;
         background-color: #383838;
         padding: 20px;
+    }
+
+    .panel-deactivation:focus-visible {
+        outline: 2px solid white;
+        outline-offset: -2px;
     }
 }
 

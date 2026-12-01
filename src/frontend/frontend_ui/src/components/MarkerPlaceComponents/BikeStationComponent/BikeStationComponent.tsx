@@ -72,7 +72,7 @@ export const BikeStationComponent = memo(function BikeStationComponent({
         }
 
         const iconMarkup = renderToStaticMarkup(
-            <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
+            <div className="marker-icon-content">
                 <Bike className={`${markupClass} bike-marker`} size={size}/>
             </div>
         );

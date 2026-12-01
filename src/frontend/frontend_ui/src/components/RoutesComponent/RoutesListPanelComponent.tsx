@@ -120,8 +120,7 @@ function RoutesListPanelComponent() {
 
     return (
         <div
-            style={view === Views.MARKERS ? {display: "none"} : {}}
-            className="user-panel-routes-container">
+        className={`user-panel-routes-container${view === Views.MARKERS ? " user-panel-routes-container-hidden" : ""}`}>
             <div className="routes-header-item">
                 <button
                     data-testid='routes-view-return-button'
@@ -217,7 +216,7 @@ function RoutesListPanelComponent() {
             ) : isStop(selectedMarker) ? (
                 <div className="routes-container-item departures-container">
                     {departures.length === 0 ?
-                        <div style={{color: "white", textAlign: "center", margin: "16px"}}>Brak planowanych
+                        <div className="no-planned-departures">Brak planowanych
                             odjazdów</div> :
                         <div className="routes-list">
                             {departures

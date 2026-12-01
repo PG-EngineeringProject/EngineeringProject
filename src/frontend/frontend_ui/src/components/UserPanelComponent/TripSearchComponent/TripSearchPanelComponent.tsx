@@ -14,6 +14,7 @@ import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInp
 import "./TripSearchPanelComponent.css";
 import "../UserPanelComponent.css";
 import {edgesStore} from "../../../stores/EdgesStore.ts";
+import {pageInfoStore} from "../../../stores/PageInfoStore.ts";
 
 function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch<SetStateAction<string>> }) {
 
@@ -141,9 +142,21 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
     }
 
     function handleSearchClick() {
-        if (searchedTrip[0] != null && searchedTrip[1] != null) {
-            selectedMarkerStore.setSelectedMarker(null);
-            tripLinesStore.clearTrips();
+        searchConnections(searchedTrip[0], searchedTrip[1]);
+    }
+
+    function clearConnectionResults() {
+        selectedMarkerStore.setSelectedMarker(null);
+        edgesStore.clearEdges();
+        pageInfoStore.setPageInfo(null);
+        tripLinesStore.clearTrips();
+        activeTripStore.clearActiveTrip();
+        tripStopsStore.clearStops();
+    }
+
+    function searchConnections(source: typeof searchedTrip[0], destination: typeof searchedTrip[1]) {
+        if (source != null && destination != null) {
+            clearConnectionResults();
             setView(Views.CONNECTION);
         }
     }
@@ -151,11 +164,23 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
     function handleChangeClick() {
         if (searchedTrip[0] != null || searchedTrip[1] != null) {
             const oldStartInput = startInput;
+            const newSource = searchedTrip[1];
+            const newDestination = searchedTrip[0];
             setStartInput(destinationInput);
             setDestinationInput(oldStartInput);
-            tripLinesStore.clearTrips();
-            searchedTripStore.setTrip(searchedTrip[1], searchedTrip[0]);
-            setView(Views.MARKERS);
+
+            if (newSource != null && newDestination != null) {
+                clearConnectionResults();
+            }
+
+            searchedTripStore.setTrip(newSource, newDestination);
+
+            if (newSource != null && newDestination != null) {
+                setView(Views.CONNECTION);
+            } else {
+                tripLinesStore.clearTrips();
+                setView(Views.MARKERS);
+            }
         }
     }
 
@@ -165,12 +190,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                  onClick={((e) => onClickActiveElementReset(e))}
             >
                 <div className="user-panel-search-fields">
-                    <div className="user-panel-search-bar"
-                         style={activeElement === MarkerAction.START ? {
-                             border: "2px solid #767676",
-                             transition: "0.5s"
-                         } : {}}
-                    >
+                    <div className={`user-panel-search-bar${activeElement === MarkerAction.START ? " user-panel-search-bar-active" : ""}`}>
                         <div className="search-circle-icon">
                             <Circle color="#459822" fill="#459822" size="16px"/>
                         </div>
@@ -195,12 +215,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                         />
                     </div>
 
-                    <div className="user-panel-search-bar"
-                         style={activeElement === MarkerAction.DESTINATION ? {
-                             border: "2px solid #767676",
-                             transition: "0.5s"
-                         } : {}}
-                    >
+                    <div className={`user-panel-search-bar${activeElement === MarkerAction.DESTINATION ? " user-panel-search-bar-active" : ""}`}>
                         <div className="search-circle-icon">
                             <Circle color="#c81717" fill="#c81717" size="16px"/>
                         </div>
@@ -224,12 +239,7 @@ function TripSearchPanelComponent({setInputText}: { setInputText: React.Dispatch
                 </div>
 
 
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                    }}>
+                <div className="trip-search-action">
                     <button
                         data-testid='swap-order-button'
                         className="button"
