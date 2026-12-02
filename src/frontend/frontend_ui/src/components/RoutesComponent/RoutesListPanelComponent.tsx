@@ -57,7 +57,7 @@ function RoutesListPanelComponent() {
     } = useQuery({
         queryKey: ["departures", selectedMarker?.id],
         queryFn: () => fetchDepartures(selectedMarker?.id),
-        refetchInterval: 20000,
+        refetchInterval: 10000,
     });
 
     const {
@@ -65,7 +65,7 @@ function RoutesListPanelComponent() {
     } = useQuery({
         queryKey: ["bikeStationDetails", selectedMarker],
         queryFn: () => fetchBikeStationDetails(selectedMarker?.id),
-        refetchInterval: 20000,
+        refetchInterval: 10000,
     });
     //console.log('Selected marker id: ' + selectedMarker?.id);
     const {
@@ -100,7 +100,7 @@ function RoutesListPanelComponent() {
     }, [tripData, tripId]);
 
     useEffect(() => {
-        if (departuresData && selectedMarker) {
+        if (departuresData) {
             setDepartures(() => [...departuresData]);
             setActive(false);
         } else {

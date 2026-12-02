@@ -50,7 +50,7 @@ public class DeparturesService {
 
     public List<StopExtractedDepartures> getExtractedDepartures(StopDeparturesWithoutPattern departures){
 
-        if(departures.stoptimesWithoutPatterns().isEmpty()) throw new DeparturesEmptyException("There are no incoming departures");
+        if(departures == null || departures.stoptimesWithoutPatterns().isEmpty()) throw new DeparturesEmptyException("There are no incoming departures");
         List<StopExtractedDepartures> extractedDepartures = departures
                 .stoptimesWithoutPatterns()
                 .stream()
