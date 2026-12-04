@@ -12,7 +12,7 @@ import type {Trip} from "../../models/Trip.ts";
 import {activeTripStore} from "../../stores/ActiveTripStore.ts";
 import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
 import {isStop} from "../../models/Stop.ts";
-import {type BikeStation, isBikeStation} from "../../models/BikeStation.ts";
+import {type BikeStation} from "../../models/BikeStation.ts";
 import {formatAddress} from "../../utils/AddressFormatter.ts";
 import {Bike} from "lucide-react";
 import {ElectricBikeIcon} from "../ElectricBikeIcon/ElectricBikeIcon.tsx";
@@ -38,7 +38,7 @@ function RoutesListPanelComponent() {
     );
     const [tripId, setTripId] = useState<string | null>(null);
     const [departures, setDepartures] = useState<Departure[]>([]);
-    const [active, setActive] = useState<boolean>(false);
+    const [, setActive] = useState<boolean>(false);
     const [scheduleVisible, setScheduleVisible] = useState<boolean>(false);
     const [expandedRouteId, setExpandedRouteId] = useState<string | null>(null);
     const [selectedScheduleDate, setSelectedScheduleDate] = useState(() => formatDateKey(new Date()));

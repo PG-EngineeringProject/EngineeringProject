@@ -19,13 +19,21 @@
 }
 
 .routes-header-item {
+    display: flex;
+    justify-content: center;
     margin: 2px;
     /* overflow: scroll; */
     overflow-x: hidden;
 }
 
-.routes-container-item,
 .routes-header-item:nth-child(1) {
+    flex: 2;
+    /* height: 100px; */
+    display: flex;
+    justify-content: center;
+}
+
+.routes-container-item {
     flex: 2;
     /* height: 100px; */
     display: flex;
@@ -461,6 +469,7 @@
 }
 
 .stop-name {
+    justify-self: center;
     border: 1px solid white;
     border-radius: 12px;
     font-size: 1.2em;
@@ -470,7 +479,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
 }
 
 .stop-name p {
@@ -495,7 +503,7 @@
 }
 
 .schedule-placeholder {
-    width: 130px;
+    flex:1;
 }
 
 @media (max-width: 850px) {

@@ -55,8 +55,7 @@ function MarkersListPanelComponent({   inputText,
                 stop.routes.some((route: Route) => route.mode === "TRAM"),
             ) as MarkerPlace[];
         } else {
-            result = [...stopMarkers,
-                ...bikeStationsMarkers];
+            result = [...stopMarkers, ...bikeStationsMarkers];
         }
         const searchText = inputText.toLowerCase();
         return result.filter((marker: MarkerPlace) =>
