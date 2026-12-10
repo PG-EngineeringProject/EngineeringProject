@@ -1,5 +1,4 @@
 # PGMaps
-#### PGMaps to narzędzie wspomagające poruszanie się środkami transportu publicznego, oferujące informacje na temat obiektów komunikacji miejskiej, wzbogacone informacjami na temat stacji oraz rowerów miejskich MEVO. Informacje o przystankach, rozkładach i najbliższych odjazdach, a także planowanie podróży przedstawione w czytelnym i responsywnym interfejsie.
 #### PGMaps is a public transport support tool that gathers all the necessary information a passanger may consider valuable during trip planning process. It shares information about:
 * Bus and tram stops along with real time data of upcoming departures
 * Schedules for the next 7 days from any chosen stop
