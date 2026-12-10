@@ -1,47 +1,48 @@
-# EngineeringProject
+# PGMaps
+#### PGMaps to narzędzie wspomagające poruszanie się środkami transportu publicznego, oferujące informacje na temat obiektów komunikacji miejskiej, wzbogacone informacjami na temat stacji oraz rowerów miejskich MEVO. Informacje o przystankach, rozkładach i najbliższych odjazdach, a także planowanie podróży przedstawione w czytelnym i responsywnym interfejsie.
+#### PGMaps is a public transport support tool that gathers all the necessary information a passanger may consider valuable during trip planning process. It shares information about:
+* Bus and tram stops along with real time data of upcoming departures
+* Schedules for the next 7 days from any chosen stop
+#### Moreover PGMaps support trip planning from any start stop to any available destination stop, providing a wide range of trip options for the user. Distinguishing feature of PGMaps is its integration with metropolitan bike service - MEVO, which provides real time data about available stations and bikes via API.
 
-## Ubuntu Server / Tailscale Funnel
+## Prerequisites
+* #### Docker: https://www.docker.com/products/docker-desktop/
+* #### Python 3.14: https://www.python.org/downloads/release/python-3140/
 
-Install Docker Engine and the Docker Compose plugin on the server. Make the
-repository available there once (for example with `git clone` or `git pull`),
-then run from the repository root:
+## Installation
+#### 1. Clone the repository:
+```sh
+git clone https://github.com/PG-EngineeringProject/EngineeringProject
+```
+#### 2. Or download the zip file.
+#### Once you obtained the project files navigate to root directory and open the terminal. Assuming you sucessfully downloaded Python (and the docker is running), copy paste the following command to your terminal:
 
 ```sh
-docker compose up -d --build
+python docker_init.py
 ```
-
-No `.env` file needs to be created or copied. Compose builds the services
-from the repository and uses defaults: frontend on port `3000`, backend on
-`8080`, OTP on `8081`, Redis on `6379`, and Redis Insight on `5540`. Only the
-frontend is exposed to the LAN; backend, OTP, Redis, and Redis Insight are
-bound to the server's loopback interface.
-
-Point Tailscale Funnel at the frontend's local port `3000`. The browser loads
-the frontend from the Funnel hostname and sends API calls to the same host at
-`/api`; Nginx forwards those calls privately to the backend over the Compose
-network. The Funnel hostname is therefore not needed in the production
-frontend configuration.
-
-Compose variables can be overridden in the server shell without an env file,
-for example:
 
 ```sh
-WEB_PORT=8088 JAVA_MX=6G docker compose up -d --build
+docker compose up
 ```
 
-For local development only, `VITE_ALLOWED_HOSTS` in `vite.config.ts` can
-allow a Tailscale hostname when exposing the Vite dev server. Set it in the
-shell when starting Vite, for example
-`VITE_ALLOWED_HOSTS=your-host.ts.net npm run dev`. It does not configure
-production Nginx. The map uses OpenStreetMap tiles; the local Mapbox key is
-not required by the current production build.
+> [!NOTE]
+> Take into account, that it will take some time both for the images to build and containers to start. Open Trip Planner has to fetch all the necessary data and initialize it's structure. 
 
-### OTP image build
- `docker build -f ./otp/Dockerfile -t otp_trojmiasto ./otp`
+## Once all the containers are up and running you can start planning your trip under the address:
 
-### OtpPassthrough
-`docker build -f ./src/backend\OtpPassthrough/Dockerfile -t otp_passthrough ./src/backend/OtpPassthrough`
+http://localhost:3000
 
-### Redis Insight
- http://localhost:5540
- Add Database -> Then "127.0.0.1" must be changed for "redis" in the URL
+## Technological Stack
+* Java with Spring Boot as backend application
+* Typescript with React as a presentation layer
+* OpenTripPlanner along with API ZTM Gdańsk and API MEVO as data suppliers
+* Application fully containerized with Docker
+
+## Tools
+#### OTP - https://docs.opentripplanner.org/en/latest/
+#### API ZTM Gdańsk - https://ckan.multimediagdansk.pl/dataset/tristar
+#### API MEVO - https://rowermevo.pl/open-data/realtime
+#### Docker - https://www.docker.com/
+
+## License
+MIT
