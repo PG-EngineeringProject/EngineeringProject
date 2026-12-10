@@ -1,7 +1,7 @@
 package pg.otppassthrough.controllers;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+// import org.slf4j.Logger;
+// import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,7 +13,8 @@ import pg.otppassthrough.services.VehiclePositionsService;
 @RequestMapping("/api/vehiclePositions")
 @RestController
 public class VehiclePositionsController {
-    private static final Logger log = LoggerFactory.getLogger(VehiclePositionsController.class);
+    // Never used, but might be useful in the future
+    // private static final Logger log = LoggerFactory.getLogger(VehiclePositionsController.class);
     private final VehiclePositionsService vehiclePositionsService;
 
     public VehiclePositionsController(VehiclePositionsService vehiclePositionsService) {

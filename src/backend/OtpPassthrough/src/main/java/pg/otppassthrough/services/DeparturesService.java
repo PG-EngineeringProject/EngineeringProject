@@ -1,14 +1,11 @@
 package pg.otppassthrough.services;
-import org.springframework.graphql.client.GraphQlClient;
 import org.springframework.stereotype.Service;
-import pg.otppassthrough.dto.otp.Stop;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesWithoutPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopExtractedDepartures;
 import pg.otppassthrough.exceptions.DeparturesEmptyException;
 
 import java.time.LocalTime;
 
-import java.util.Collection;
 import java.util.List;
 @Service
 public class DeparturesService {
@@ -42,7 +39,7 @@ public class DeparturesService {
         }
         return minutes + " min";
     }
-//1:12312312341234_100_01
+    //1:12312312341234_100_01
     public String extractTripId(String trip_id){
         String[] gtfsParts = trip_id.split(":");
         if(gtfsParts.length != 2) throw new RuntimeException("Error during trip_id extraction");
@@ -50,10 +47,10 @@ public class DeparturesService {
         if(tripIdParts.length != 3) throw new RuntimeException("Error during trip_id extraction");
         return tripIdParts[0];
     }
-
+    //https://docs.opentripplanner.org/api/dev-2.x/graphql-gtfs/types/Stoptime
     public List<StopExtractedDepartures> getExtractedDepartures(StopDeparturesWithoutPattern departures){
 
-        if(departures.stoptimesWithoutPatterns().isEmpty()) throw new DeparturesEmptyException("There are no incoming departures");
+        if(departures == null || departures.stoptimesWithoutPatterns().isEmpty()) throw new DeparturesEmptyException("There are no incoming departures");
         List<StopExtractedDepartures> extractedDepartures = departures
                 .stoptimesWithoutPatterns()
                 .stream()

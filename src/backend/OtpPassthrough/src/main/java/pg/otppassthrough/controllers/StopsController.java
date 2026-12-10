@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pg.otppassthrough.dto.models.Schedule;
 import pg.otppassthrough.dto.otp.Stop;
-import pg.otppassthrough.dto.otp.StopDepartures.PaginatedStops;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesForPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopDeparturesWithoutPattern;
 import pg.otppassthrough.dto.otp.StopDepartures.StopExtractedDepartures;
@@ -18,6 +17,7 @@ import pg.otppassthrough.services.StopScheduleService;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
 import java.util.List;
@@ -29,7 +29,13 @@ public class StopsController {
     private final StopScheduleService stopScheduleService;
     private final HttpGraphQlClient graphQlClient;
     private static final Logger log = LoggerFactory.getLogger(StopsController.class);
-
+    private final List<String> discardList = Arrays.asList(
+            "Baza Hallera T1",
+            "Baza Rudniki 01",
+            "Baza Sztutowska 01",
+            "Dworzec PKS 09",
+            "Dworzec PKS 10"
+    );
     public StopsController(HttpGraphQlClient graphQlClient, DeparturesService departuresService, StopScheduleService stopScheduleService) {
         this.departuresService = departuresService;
         this.graphQlClient = graphQlClient;
@@ -44,12 +50,12 @@ public class StopsController {
                     .retrieve("stops")
                     .toEntityList(Stop.class)
                     .block();
+
             return ResponseEntity.ok(
-                    graphQlClient
-                            .documentName("stops")
-                            .retrieve("stops")
-                            .toEntityList(Stop.class)
-                            .block());
+                departures.stream()
+                        .filter(stop -> !discardList.contains(stop.name()))
+                        .toList()
+            );
         } catch (Exception e) {
             log.error("Error fetching stops", e);
             return ResponseEntity.notFound().build();

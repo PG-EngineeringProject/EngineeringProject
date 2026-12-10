@@ -3,20 +3,39 @@
     align-items: center;
     position: relative;
     width: 100%;
-    min-height: 35px;
-    aspect-ratio: 10 / 1;
+    min-width: 0;
+    min-height: 32px;
     background: var(--primary-background-color);
     border-radius: 99999px;
     font-family: "Lato", sans-serif;
-    margin-bottom: 10px;
-    margin-top: 10px;
+    margin-bottom: 6px;
+    margin-top: 6px;
+}
+
+.user-panel-search-bar-active {
+    border: 2px solid #767676;
+    transition: 0.5s;
+}
+
+.trip-search-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .user-panel-search-container {
     display: flex;
     align-items: center;
-    min-width: 100%;
+    width: 100%;
+    min-width: 0;
     margin: 0;
+}
+
+.user-panel-search-fields {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
 }
 
 .search-button{
@@ -25,7 +44,7 @@
     border-radius: 99999px;
     color: var(--primary-front-color);
     font-family: "Lato", sans-serif;
-    font-size: 1.2em;
+    font-size: 1em;
     padding-bottom: 10px;
     padding-top: 10px;
     /*height: 100%;*/
@@ -36,10 +55,11 @@
     background-color: transparent;
     box-sizing: border-box;
     border: none;
-    font-size: 1.2em;
+    font-size: 1em;
     color: var(--primary-front-color);
     width: 100%;
     flex: 1;
+    min-width: 0;
     padding-right: 20px;
 }
 
@@ -55,13 +75,41 @@
     background: var(--destination-input-ellipse-color)
 }
 
+#transit-ellipse-icon{
+    background: var(--transit-input-ellipse-color);
+}
+
 .search-ellipse {
     flex-shrink: 0;
-    height: 40%;
+    width: 12px;
+    height: 12px;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     margin-left: 12px;
     margin-right: 12px;
+}
+
+@media (max-width: 850px) {
+    .user-panel-search-bar {
+        min-height: 30px;
+        margin-top: 4px;
+        margin-bottom: 4px;
+    }
+
+    .search-bar-input,
+    .search-button {
+        font-size: 0.9em;
+    }
+
+    .search-circle-icon {
+        margin-right: 4px;
+        margin-left: 3px;
+    }
+
+    .button {
+        min-width: 32px;
+        margin: 4px;
+    }
 }
 
 .button {
@@ -69,12 +117,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 40px;
+    min-width: 36px;
     aspect-ratio: 1 / 1;
     background: var(--primary-background-color);
     border-radius: 12px;
     color: var(--primary-front-color);
-    margin: 15px;
+    margin: 6px;
+    cursor: pointer;
 }
 
 @media (max-width: 412px) {
@@ -82,8 +131,12 @@
         margin: 0;
     }
 }
-
-
 .button:hover {
     outline: none;
+}
+
+.search-circle-icon{
+    margin-right: 6px;
+    margin-left: 4px;
+    margin-top: 4px;
 }

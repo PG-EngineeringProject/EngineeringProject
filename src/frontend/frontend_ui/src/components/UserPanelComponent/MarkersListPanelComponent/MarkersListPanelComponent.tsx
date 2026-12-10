@@ -2,8 +2,8 @@ import FilterPanelComponent from "./FilterPanelComponent/FilterPanelComponent.ts
 import MarkersListComponent from "./MarkersListComponent/MarkersListComponent.tsx";
 import "./MarkersListPanelComponent.css";
 import type {Stop} from "../../../models/Stop.ts";
-import type {BikeStation} from "../../../models/BikeStation.ts";
-import {useMemo, useState, useSyncExternalStore} from "react";
+import {type BikeStation, isBikeStation} from "../../../models/BikeStation.ts";
+import {useMemo, useSyncExternalStore} from "react";
 import {MarkerFilter} from "../../../utils/MarkerFilter.ts";
 import type {Route} from "../../../models/Route.ts";
 import type {MarkerPlace} from "../../../models/MarkerPlace.ts";
@@ -19,6 +19,7 @@ function MarkersListPanelComponent({   inputText,
                                        stops,
                                        bikeStations,
                                    }: MarkersListPanelComponentProps) {
+
     const filter = useSyncExternalStore(
         filterStore.subscribe,
         filterStore.getSnapshot
@@ -54,15 +55,19 @@ function MarkersListPanelComponent({   inputText,
                 stop.routes.some((route: Route) => route.mode === "TRAM"),
             ) as MarkerPlace[];
         } else {
-            result = [...stopMarkers,
-                ...bikeStationsMarkers];
+            result = [...stopMarkers, ...bikeStationsMarkers];
         }
-        return result.filter((marker : MarkerPlace) =>
-            ((inputText==="") || marker.name.toLowerCase().includes(inputText.toLowerCase()))); //TODO consider removing lowerCase handling for better performance
+        const searchText = inputText.toLowerCase();
+        return result.filter((marker: MarkerPlace) =>
+            inputText === "" ||
+            marker.name.toLowerCase().includes(searchText) ||
+            (isBikeStation(marker) && Boolean((marker as BikeStation).address?.toLowerCase().includes(searchText))));
     }, [filter, inputText, stopMarkers, bikeStationsMarkers]);
 
     return (
-        <div className="user-panel-markers-list">
+        <div
+            data-testid='markers-list-container'
+            className="user-panel-markers-list">
             <div className="markers-list-item">
                 <FilterPanelComponent/>
             </div>

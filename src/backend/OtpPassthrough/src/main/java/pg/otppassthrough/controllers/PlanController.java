@@ -1,50 +1,46 @@
 package pg.otppassthrough.controllers;
+
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.graphql.client.GraphQlClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import pg.otppassthrough.dto.mappers.ConnectionMapper;
-import pg.otppassthrough.dto.models.ConnectionDto;
-import pg.otppassthrough.dto.models.ConnectionStopDto;
-import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnection;
+import pg.otppassthrough.dto.otp.Connection.Plan.PlanConnectionRequest;
+import pg.otppassthrough.services.PlanConnectionService;
 
 import java.time.OffsetDateTime;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/plans")
+@RequiredArgsConstructor
 public class PlanController {
-    private final GraphQlClient graphQlClient;
-    private static final Logger log = LoggerFactory.getLogger(PlanController.class);
+    private final PlanConnectionService planConnectionService;
+    private final Logger logger = LoggerFactory.getLogger(PlanController.class);
 
-    public PlanController(GraphQlClient graphQlClient) {
-        this.graphQlClient = graphQlClient;
-    }
-
-    //Add Variables: [PlanDateTimeInput, PlanLabeledLocationInput, PlanModesInput, PlanLabeledLocationInput]
-    //Params: LocalDateTime earliestDeparture, float originLon, float originLat, float destinationLon, float destinationLat
     @GetMapping
-    public ResponseEntity<?> plans(@RequestParam OffsetDateTime earliestDeparture,
-                                   @RequestParam float originLon,
-                                   @RequestParam float originLat,
-                                   @RequestParam float destinationLon,
-                                   @RequestParam float destinationLat
+    public ResponseEntity<?> getConnectionPlans(
+            @RequestParam String originName,
+            @RequestParam String destinationName,
+            @RequestParam String searchWindow,
+            @RequestParam Integer first,
+            @RequestParam(required = false) String after,
+            @RequestParam(required = false) OffsetDateTime earliestDeparture
     ) {
-        ConnectionDto connection = new ConnectionDto(earliestDeparture,
-                new ConnectionStopDto(originLon, originLat),
-                new ConnectionStopDto(destinationLon, destinationLat)
-        );
-       Map<String,Object> arguments = ConnectionMapper.toQueryArguments(connection);
-       try{
-           return ResponseEntity.ok(graphQlClient
-                    .documentName("plan_connection")
-                   .variables(arguments)
-                    .retrieve("planConnection")
-                   .toEntity(PlanConnection.class)
-                    .block());
-       }catch (Exception e){
-           return ResponseEntity.badRequest().body(e.getMessage());
-       }
+        PlanConnectionRequest planConnectionRequest = PlanConnectionRequest.builder()
+                .originName(originName)
+                .destinationName(destinationName)
+                .first(first)
+                .searchWindow(searchWindow)
+                .after(after)
+                .earliestDeparture(earliestDeparture)
+                .build();
+        try{
+            Map<String, Object> result = planConnectionService.getConnectionPlan(planConnectionRequest);
+            return ResponseEntity.ok(result);
+        }catch (Exception e){
+            logger.error("Error getting connection plan for " + originName + " " + destinationName+". " + e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
     }
 }

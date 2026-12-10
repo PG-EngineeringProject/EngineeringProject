@@ -24,6 +24,10 @@ export const searchedTripStore = {
     setTripDestination(destination: MarkerPlace | null) {
         searchedTrip = [searchedTrip[0], destination];
         emitChange()
+    },
+    clearTrip() {
+        searchedTrip = [null, null];
+        emitChange()
     }
 }
 

@@ -5,14 +5,15 @@ import MarkersListPanelComponent from "./MarkersListPanelComponent/MarkersListPa
 import type {Stop} from "../../models/Stop.ts";
 import type {BikeStation} from "../../models/BikeStation.ts";
 import {Views} from "../../utils/Views.ts";
-import {useDeferredValue, useState} from "react";
+import {useDeferredValue, useState, useSyncExternalStore} from "react";
 import RoutesListPanelComponent from "../RoutesComponent/RoutesListPanelComponent.tsx";
 import {ViewContext} from "../../contexts/ViewContext.ts";
 import ConnectionComponent from "../ConnectionComponent/ConnectionComponent.tsx";
+import {tripLinesStore} from "../../stores/TripLinesStore.ts";
 
 export interface UserPanelComponentProps {
     isMobile: boolean;
-    showPanel: any;
+    showPanel: (arg1: boolean) => void;
     stops: Stop[];
     bikeStations: BikeStation[];
 }
@@ -26,7 +27,10 @@ function UserPanelComponent({
     const [view, setView] = useState<Views>(Views.MARKERS);
     const [inputText, setInputText] = useState<string>("");
     const deferredInput = useDeferredValue(inputText);
-
+    const tripLinesMap = useSyncExternalStore(
+        tripLinesStore.subscribe,
+        tripLinesStore.getSnapshot
+    )
     function renderView(){
         switch (view) {
             case Views.ROUTES:
@@ -47,7 +51,7 @@ function UserPanelComponent({
                 );
         }
     }
-
+    console.log(`Current lines: ${Array.from(tripLinesMap.keys())}`)
     return (
         <div>
             <ViewContext.Provider value={{view, setView}}>
@@ -62,13 +66,15 @@ function UserPanelComponent({
                     </div>
                     <div className="user-panel-item">{renderView()}
                     </div>
-                    <div
-                        style={!isMobile ? {display: "none"} : {}}
-                        onClick={() => showPanel(false)}
-                        className="user-panel-item panel-deactivation"
-                    >
-                        Show Map
-                    </div>
+                    {isMobile && (
+                        <button
+                            type="button"
+                            onClick={() => showPanel(false)}
+                            className="user-panel-item panel-deactivation"
+                        >
+                            Pokaż Mapę
+                        </button>
+                    )}
                 </div>
             </ViewContext.Provider>
         </div>

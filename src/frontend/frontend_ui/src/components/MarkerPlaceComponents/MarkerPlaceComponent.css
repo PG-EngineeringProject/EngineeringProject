@@ -1,3 +1,9 @@
+.marker-icon-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
 .bus-marker {
     height: 100%;
     fill: var(--bus-color-background);
@@ -42,7 +48,6 @@
 }
 
 .marker-focus-icon {
-    aspect-ratio: 1 / 1;
     border-radius: 50%;
     padding: 2px;
 }
@@ -52,7 +57,17 @@
     fill: var(--trip-source-color-background);
 }
 
+.source-marker-focus{
+    border: 4px solid var(--trip-source-color);
+    background: var(--trip-source-color-background);
+}
+
 .destination-marker {
     stroke: var(--trip-destination-color);
     fill: var(--trip-destination-color-background);
+}
+
+.destination-marker-focus{
+    border: 4px solid var(--trip-destination-color);
+    background: var(--trip-destination-color-background);
 }

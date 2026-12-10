@@ -7,6 +7,11 @@
     flex-wrap: wrap;
 }
 
+.filter-panel {
+    display: flex;
+    justify-content: center;
+}
+
 .filter-button {
     background: var(--primary-background-color);
     border-radius: 99999px;
@@ -15,6 +20,25 @@
     color: var(--primary-front-color);
     font-size: 1em;
     transition: 0.7s;
+}
+
+.filter-button.all.selected {
+    background-color: #3f3f3f;
+}
+
+.filter-button.bus.selected {
+    border: 3px solid #1E90FF;
+    transition: 0.1s;
+}
+
+.filter-button.tram.selected {
+    border: 3px solid #FF0000;
+    transition: 0.1s;
+}
+
+.filter-button.bike.selected {
+    border: 3px solid #FFA500;
+    transition: 0.1s;
 }
 
 .filter-button:hover {
@@ -48,23 +72,9 @@
     background-color: var(--bike-color-background);
 }
 
-/*.all:hover {*/
-/*    background-color: #9e0031;*/
-/*    transition: 0.1s;*/
-/*}*/
-
-/*.bus:hover {*/
-/*    background-color: #8e0045;*/
-/*    transition: 0.1s;*/
-/*}*/
-
-/*.tram:hover {*/
-/*    background-color: #770058;*/
-/*    transition: 0.1s;*/
-/*}*/
-
-/*.bike:hover {*/
-/*    background-color: #44001a;*/
-/*    border-color: 4px solid #7c0030;*/
-/*    transition: 0.1s;*/
-/*}*/
+@media (max-width: 850px) {
+    .filter-button {
+        min-width: 72px;
+        font-size: 0.9em;
+    }
+}

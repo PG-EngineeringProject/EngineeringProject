@@ -3,12 +3,23 @@ services:
     image: otp_passthrough
     container_name: otp_passthrough
     hostname: otp-passthrough
+    build:
+      context: ./src/backend/OtpPassthrough
+    restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "127.0.0.1:${API_PORT:-8080}:8080"
     environment:
-      OTP_GRAPHQL_URL: "http://otp-server:8080/otp/routers/default/index/graphql"
-      SPRING_DATA_REDIS_HOST: "redis"
-      SPRING_DATA_REDIS_PORT: 6379
+      OTP_GRAPHQL_URL: "${OTP_GRAPHQL_URL:-http://otp-server:8080/otp/routers/default/index/graphql}"
+      SPRING_DATA_REDIS_HOST: "${SPRING_DATA_REDIS_HOST:-redis}"
+      SPRING_DATA_REDIS_PORT: "${SPRING_DATA_REDIS_PORT:-6379}"
+      MEVO_STATION_INFORMATION_URL: "${MEVO_STATION_INFORMATION_URL:-https://gbfs.urbansharing.com/rowermevo.pl/station_information.json}"
+      TZ: "${TZ:-Europe/Warsaw}"
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Europe/Warsaw --enable-native-access=ALL-UNNAMED
+    depends_on:
+      otp_server:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     networks:
       - app_network
 
@@ -16,26 +27,63 @@ services:
     image: otp_trojmiasto
     container_name: otp_server
     hostname: otp-server
+    build:
+      context: ./otp
+    restart: unless-stopped
     ports:
-      - "8081:8080"
+      - "127.0.0.1:${OTP_PORT:-8081}:8080"
     environment:
-      JAVA_MX: "8g"
+      JAVA_MX: "${JAVA_MX:-4G}"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/otp/ || wget -q --spider http://localhost:8080/otp/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 60s
     networks:
       - app_network
+
   redis:
     image: redis:alpine
     container_name: redis
     hostname: redis
+    restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:${REDIS_EXPOSED_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
     networks:
       - app_network
+
   redis_insight:
     image: redis/redisinsight:latest
     container_name: redis_insight
     hostname: redis_insight
+    restart: unless-stopped
     ports:
-      - "5540:5540"
+      - "127.0.0.1:${REDIS_INSIGHT_PORT:-5540}:5540"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - app_network
+
+  frontend:
+    image: frontend:latest
+    container_name: frontend
+    hostname: frontend
+    build:
+      context: ./src/frontend/frontend_ui
+      args:
+        VITE_API_BASE_URL: "${VITE_API_BASE_URL:-/api}"
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      - otp_passthrough
     networks:
       - app_network
 

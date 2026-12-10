@@ -1,6 +1,6 @@
 import type {TripLine} from "../models/line/TripLine.ts";
 
-let tripLinesMap: Map<number, TripLine[]> = new Map<number, []>();
+let tripLinesMap: Map<string, TripLine[]> = new Map<string, []>();
 let listeners: (() => void)[] = [];
 
 export const tripLinesStore = {
@@ -14,16 +14,25 @@ export const tripLinesStore = {
         }
     },
     setSingleTrip(tripLine: TripLine) {
-        console.log("Setting single trip line", tripLine.id);
-        tripLinesMap = new Map<number, TripLine[]>();
-        tripLinesMap.set(0, [tripLine]);
+        tripLinesMap = new Map<string, TripLine[]>();
+        tripLinesMap.set('', [tripLine]);
         emitChange();
     },
     clearTrips() {
-        tripLinesMap = new Map<number, TripLine[]>();
+        tripLinesMap = new Map<string, TripLine[]>();
         emitChange();
     },
-    addTrip(key: number, value: TripLine) {
+    clearTrip(edgeId: string) {
+        const nTripLinesMap = new Map<string, TripLine[]>();
+        Array.from(tripLinesMap.entries()).filter((entry) => {
+            if(entry[0]===edgeId){
+                nTripLinesMap.set(entry[0], entry[1]);
+            }
+        });
+        tripLinesMap = nTripLinesMap;
+        emitChange();
+    },
+    addTrip(key: string, value: TripLine) {
         const currentTrips = tripLinesMap.get(key) ?? [];
         const nextMap = new Map(tripLinesMap);
         nextMap.set(key, [...currentTrips, value]);

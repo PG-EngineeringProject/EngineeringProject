@@ -4,16 +4,36 @@
     justify-content: space-evenly;
     color: white;
     width: 100%;
+    min-height: 0;
+    flex: 1;
+}
+
+.user-panel-routes-container-hidden {
+    display: none;
+}
+
+.no-planned-departures {
+    color: white;
+    text-align: center;
+    margin: 16px;
 }
 
 .routes-header-item {
+    display: flex;
+    justify-content: center;
     margin: 2px;
     /* overflow: scroll; */
     overflow-x: hidden;
 }
 
-.routes-container-item,
 .routes-header-item:nth-child(1) {
+    flex: 2;
+    /* height: 100px; */
+    display: flex;
+    justify-content: center;
+}
+
+.routes-container-item {
     flex: 2;
     /* height: 100px; */
     display: flex;
@@ -24,7 +44,8 @@
 .departures-container {
     flex: 13;
     position: relative;
-    overflow-y: scroll;
+    min-height: 0;
+    overflow-y: auto;
     /* max-height: 400px; */
 }
 
@@ -44,19 +65,33 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    padding: 6px 2px;
-    border: 1px solid white;
-    border-radius: 6px;
+    min-width: 0;
+    padding: 8px 4px;
+    border: 1px solid transparent;
+    border-radius: 10px;
     background-color: var(--primary-background-color);
-    color: white;
+    color: var(--primary-front-color);
     font: inherit;
     font-size: 0.75rem;
     cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.schedule-day-button-selected,
 .schedule-day-button:hover {
-    background-color: var(--secondary-background-hover-color);
+    background-color: var(--primary-background-hover-color);
+    transform: translateY(-1px);
+}
+
+.schedule-day-button-selected {
+    border-color: var(--primary-front-color);
+    background-color: var(--icon-background-color);
+    color: white;
+    font-weight: 700;
+}
+
+.schedule-day-button:focus-visible {
+    outline: 2px solid var(--primary-front-color);
+    outline-offset: 2px;
 }
 
 .routes-list {
@@ -68,32 +103,62 @@
 }
 
 .schedule-route {
-    padding: 8px;
-    margin: 4px;
-    border-radius: 10px;
-    background-color: var(--primary-background-color);
+    padding: 0;
 }
 
 .schedule-route-toggle {
-    width: 100%;
-    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: calc(100% - 8px);
+    aspect-ratio: 10 / 1;
+    min-height: 30px;
+    margin: 4px 4px 15px;
+    padding: 4px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 9999px;
     background-color: var(--primary-background-color);
-    color: white;
+    color: var(--primary-front-color);
     font: inherit;
     font-weight: bold;
+    font-family: Lato, sans-serif;
     text-align: left;
     cursor: pointer;
+    transition: 1s;
+}
+
+.schedule-route-toggle .route-info:nth-child(1) {
+    flex: 0 0 3.5rem;
+    width: 3.5rem;
+    margin: 6px 0;
+    text-align: center;
 }
 
 .schedule-route-toggle:hover {
-    background-color: var(--secondary-background-hover-color);
+    aspect-ratio: 8 / 1;
+    background-color: var(--primary-background-hover-color);
+}
+
+.schedule-route-toggle > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+    padding: 4px;
+}
+
+.schedule-route-headsign {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .schedule-timetable {
-    overflow-x: auto;
-    padding-top: 8px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    padding: 4px 12px 12px;
 }
 
 .schedule-route p {
@@ -102,60 +167,287 @@
 }
 
 .schedule-table {
-    border-collapse: collapse;
+    width: max-content;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    color: white;
+    font-family: Lato, sans-serif;
 }
 
 .schedule-table th,
 .schedule-table td {
-    min-width: 32px;
-    padding: 4px 6px;
-    border: 1px solid white;
+    min-width: 0;
+    width: 42px;
+    max-width: 42px;
+    padding: 6px 2px;
+    border: 0;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
 .schedule-table th {
-    background-color: var(--secondary-background-hover-color);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 42px;
+    max-width: 42px;
+    border-radius: 8px 0 0 8px;
+    background-color: var(--icon-background-color);
+    color: white;
+    font-weight: 700;
 }
 
-.routes-list-item{
+.schedule-table td {
+    background-color: var(--primary-background-color);
+}
+
+.schedule-table td:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.schedule-table tr:hover td,
+.schedule-table tr:hover th {
+    background-color: var(--primary-background-hover-color);
+}
+
+.routes-list-item {
     background-color: var(--primary-background-color);
     padding: 4px;
-    margin-bottom: 4px;
-    border-radius: 10px;
+    margin: 4px 4px 15px;
+    border-radius: 9999px;
     transition: 1s;
-    display:flex;
-    width: 100%;
+    display: flex;
+    width: calc(100% - 8px);
     justify-content: space-evenly;
     align-items: center;
-    aspect-ratio: 5/1;
+    aspect-ratio: 10 / 1;
+    min-height: 30px;
+}
+
+.available-bikes-container {
+    display: flex;
+    gap: 8px;
+}
+
+@media (max-width: 850px) {
+    .available-bikes-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 6px;
+    }
+
+    .available-bikes-container > .bike-station-details {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 8px 6px;
+        gap: 6px;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .available-bikes-container .bike-station-details-item {
+        min-width: 0;
+    }
+
+    .available-bikes-container .bike-counter {
+        font-size: 1.35em;
+    }
+
+    .available-bikes-container .bike-counter-label {
+        font-size: 0.78em;
+        white-space: nowrap;
+    }
+
+    .bike-station-details.header {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .bike-station-name {
+        font-size: 1.1rem;
+    }
+
+    .bike-station-availability-marker {
+        padding: 6px 10px;
+        font-size: 0.85em;
+    }
+
+    .available-bikes-route-label {
+        font-size: 1rem;
+        margin-top: 6px;
+        margin-bottom: 6px;
+    }
+
+    .bike-station-details {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .bike-counter-label {
+        font-size: 1em;
+    }
+
+    .classic-bike-icon,
+    .electric-bike-icon-wrapper > .electric-bike-icon {
+        width: 36px;
+        height: 36px;
+    }
 }
 
 .routes-list-item:hover {
     cursor: pointer;
-    background-color: var(--secondary-background-hover-color);
+    background-color: var(--primary-background-hover-color);
+    aspect-ratio: 8 / 1;
     transition: 1s;
+}
+
+.bike-station-details.header {
+    border: 2px solid var(--primary-front-color);
+    justify-content: space-between;
+}
+
+.bike-station-details-item{
+    display: inline-block;
+}
+
+.bike-counter{
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.bike-counter-label{
+    font-size: 0.9em;
+}
+
+.classic-bike-icon{
+    color: var(--bike-color);
+}
+
+.electric-bike-icon{
+    color: var(--bike-electric-color);
+}
+
+.bike-station-details {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 4px;
+
+    background-color: var(--primary-background-color);
+    border-radius: 18px;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.bike-station-details .item {
+    margin-bottom: 4px;
+    font-size: 1.3em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.bike-station-name {
+    align-items: center;
+    gap: 8px;
+
+    font-size: 1.25rem;
+    font-weight: 600;
+
+    color: white;
+    min-width: 0;
+}
+
+.bike-station-icon {
+    font-size: 1.7rem;
+    flex-shrink: 0;
+}
+
+.available-bikes-route-label{
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.bike-station-availability-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 6px 12px;
+    border-radius: 9999px;
+
+    font-size: 1em;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: all 0.2s ease-in-out;
+    flex-shrink: 0;
+}
+
+.bike-station-availability-marker.operative {
+    background-color: var(--available-secondary-color);
+    color: var(--available-primary-color);
+    border: 1px solid var(--available-primary-color);
+}
+
+.bike-station-availability-marker.inoperative {
+    background-color: var(--unavailable-secondary-color);
+    color: var(--unavailable-primary-color);
+    border: 1px solid var(--unavailable-primary-color);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+    flex-shrink: 0;
+}
+
+.classic-bike-icon,
+.electric-bike-icon-wrapper > .electric-bike-icon {
+    width: 32px;
+    height: 32px;
 }
 
 .routes-list-item-selected {
     border: 4px solid var(--primary-front-color);
 }
 
-.route-info{
+.route-info {
     width: 100%;
     padding: 2px;
     margin: 6px;
     border-radius: 6px;
-    font-size: 20px;
+    font-family: Lato, sans-serif;
+    font-size: 1.1em;
 }
 
-.route-info:nth-child(1){
-    flex:1;
+.route-info:nth-child(1) {
+    flex: 1;
     text-align: center;
 }
-.route-info:nth-child(2){
+
+.route-info:nth-child(2) {
     flex: 5;
 }
-.route-info:nth-child(3){
+
+.route-info:nth-child(3) {
     flex: 2;
     text-align: center;
 }
@@ -176,7 +468,8 @@
     transition: 1s;
 }
 
-.stop-name{
+.stop-name {
+    justify-self: center;
     border: 1px solid white;
     border-radius: 12px;
     font-size: 1.2em;
@@ -186,10 +479,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
 }
 
-.stop-name p{
+.stop-name p {
     margin: 6px;
 }
 
@@ -208,4 +500,31 @@
 .schedule-button:hover {
     cursor: pointer;
     transition: 0.5s;
+}
+
+.schedule-placeholder {
+    flex:1;
+}
+
+@media (max-width: 850px) {
+    .bike-station-details.header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bike-station-name {
+        width: 100%;
+        font-size: 1.1rem;
+        line-height: 1.25;
+    }
+
+    .bike-station-availability-marker {
+        align-self: flex-end;
+    }
+
+    .available-bikes-route-label {
+        font-size: 1rem;
+        margin-top: 6px;
+        margin-bottom: 6px;
+    }
 }

@@ -8,7 +8,10 @@ import {Bike} from "lucide-react";
 import L from "leaflet";
 import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
-
+import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
+import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
+import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
+import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
 export interface BikeStationComponentProps {
     markerPlace: BikeStation;
     forceVisibility?: boolean;
@@ -22,26 +25,63 @@ export const BikeStationComponent = memo(function BikeStationComponent({
         selectedMarkerStore.subscribe,
         () => selectedMarkerStore.getSnapshot() != null && selectedMarkerStore.getSnapshot()?.id === markerPlace.id
     );
-    const bikeStation = markerPlace;
+
+    const isSearchedTripSource = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        () => searchedTripStore.getSnapshot() && searchedTripStore.getSnapshot()[0] != null && searchedTripStore.getSnapshot()[0]?.id === markerPlace.id
+    );
+
+    const isSearchedTripDestination = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        () => searchedTripStore.getSnapshot() && searchedTripStore.getSnapshot()[1] != null && searchedTripStore.getSnapshot()[1]?.id === markerPlace.id
+    );
+
+    const bikeStation: BikeStation = useMemo(() => ({
+        ...markerPlace,
+    }), [markerPlace]);
 
     const markerRef = useRef<L.Marker>(null);
 
+    function getMarkerClassName(focus: boolean) {
+        if (!focus) {
+            return 'custom-leaflet-icon';
+        }
+
+        const classes = ['marker-focus-icon'];
+
+        if (isSearchedTripSource) {
+            classes.push('source-marker-focus');
+        } else if (isSearchedTripDestination) {
+            classes.push('destination-marker-focus');
+        } else {
+            classes.push('bike-marker-focus');
+        }
+
+        return classes.join(' ');
+    }
+
     const getCustomIcon = (size: number, focus: boolean = false) => {
+        let markupClass = '';
+
+        if (isSearchedTripSource || isSearchedTripDestination) {
+            if (isSearchedTripSource) {
+                markupClass = 'source-marker';
+            } else {
+                markupClass = 'destination-marker';
+            }
+        }
 
         const iconMarkup = renderToStaticMarkup(
-            <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
-                <Bike className="bike-marker" size={size}/>
+            <div className="marker-icon-content">
+                <Bike className={`${markupClass} bike-marker`} size={size}/>
             </div>
         );
         const iconSize: [number, number] = [size, size];
         const iconAnchor: [number, number] = [size / 2, size];
         const popupAnchor: [number, number] = [0, -size];
 
-        const className = focus
-            ?
-            'marker-focus-icon bike-marker-focus'
-            :
-            'custom-leaflet-icon';
+        const className = getMarkerClassName(focus);
+        //console.log(className);
 
         return L.divIcon({
             html: iconMarkup,
@@ -65,7 +105,10 @@ export const BikeStationComponent = memo(function BikeStationComponent({
                 }
             },
             click: () => {
-                console.log(`Clicked marker: ${markerPlace.id}`)
+                tripLinesStore.clearTrips();
+                activeTripStore.clearActiveTrip();
+                // searchedTripStore.clearTrip();
+                tripStopsStore.clearStops();
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);
                 }
@@ -74,15 +117,16 @@ export const BikeStationComponent = memo(function BikeStationComponent({
         []
     );
 
-    if (isSelected && !forceVisibility) {
+    if ((isSelected || isSearchedTripSource || isSearchedTripDestination) && !forceVisibility) {
         return null;
     }
 
-    if (isSelected && forceVisibility) {
+    if (forceVisibility) {
         return <Marker
+            key={bikeStation.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
-            icon={getCustomIcon(ICON_CONFIG.BIG_SIZE)}
+            icon={getCustomIcon(ICON_CONFIG.BIG_SIZE, true)}
             position={[bikeStation.lat, bikeStation.lon]}>
             <BikeStationPopup bikeStation={bikeStation}/>
         </Marker>
@@ -90,6 +134,7 @@ export const BikeStationComponent = memo(function BikeStationComponent({
 
     return (
         <Marker
+            key={bikeStation.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(ICON_CONFIG.SMALL_SIZE)}

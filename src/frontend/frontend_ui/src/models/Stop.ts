@@ -11,8 +11,11 @@ export interface Stop extends MarkerPlace {
     routes: Route[];
 }
 
-export function isStop(marker: MarkerPlace) {
-    return 'routes' in marker;
+export function isStop(marker: MarkerPlace | null) {
+    if (marker) {
+        return 'routes' in marker;
+    }
+    return false;
 }
 
 export function isBusStop(stop: Stop) {

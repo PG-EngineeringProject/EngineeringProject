@@ -27,8 +27,8 @@ function MarkersListComponent({
     return (
         <div className="markers-list-container">
             <div className="markers-list">
-                <div className="results-counter">{markers.length} wyników</div>
-                <div>
+                <div data-testid='results-counter' className="results-counter">{markers.length} wyników</div>
+                <div data-testid='markers-list'>
                     {markers
                         .slice(0, Math.min(markersCount*100, markers.length))
                         .map((marker: MarkerPlace) => {
@@ -38,7 +38,7 @@ function MarkersListComponent({
                                 />
                             );
                         })}
-                    <div style={{color:"#1f1f1f"}} ref={ref}>.</div>
+                    <div className="markers-list-sentinel" ref={ref}>.</div>
                 </div>
             </div>
         </div>

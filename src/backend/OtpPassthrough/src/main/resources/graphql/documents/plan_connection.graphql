@@ -3,12 +3,18 @@ query PlanConnection(
     $destination: PlanLabeledLocationInput!
     $modes: PlanModesInput
     $origin: PlanLabeledLocationInput!
+    $searchWindow: Duration
+    $after: String
+    $first: Int
 ) {
     planConnection(
         dateTime: $dateTime
         destination: $destination
         modes: $modes
         origin: $origin
+        searchWindow: $searchWindow
+        after: $after
+        first: $first
     ) {
         edges {
             node {
@@ -20,6 +26,11 @@ query PlanConnection(
                         name
                         lat
                         lon
+                        stop{
+                            gtfsId
+                            name
+                            code
+                        }
                         departure {
                             scheduledTime
                             estimated {
@@ -32,6 +43,11 @@ query PlanConnection(
                         name
                         lat
                         lon
+                        stop{
+                            gtfsId
+                            name
+                            code
+                        }
                         arrival {
                             scheduledTime
                             estimated {
@@ -42,7 +58,7 @@ query PlanConnection(
                     }
                     route {
                         gtfsId
-                        longName
+                        mode
                         shortName
                     }
                     legGeometry {
@@ -50,16 +66,32 @@ query PlanConnection(
                     }
                     trip{
                         gtfsId
-                        geometry
-                        stops{
-                            gtfsId
-                            lat
-                            lon
-                            name
+                        tripGeometry{
+                            points
+                        }
+                        stoptimes{
+                            realtimeDeparture
+                            scheduledDeparture
+                            departureDelay
+                            realtime
+                            headsign
+                            stop{
+                                gtfsId
+                                lat
+                                lon
+                                name
+                            }
                         }
                     }
                 }
             }
+        }
+        pageInfo{
+            endCursor
+            hasNextPage
+            hasPreviousPage
+            searchWindowUsed
+            startCursor
         }
     }
 }

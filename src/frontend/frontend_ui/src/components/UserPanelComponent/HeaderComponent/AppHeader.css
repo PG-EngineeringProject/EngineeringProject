@@ -18,6 +18,11 @@
     min-width: 100%;
 }
 
+.user-panel-header-hidden {
+    display: none;
+    transition: 1.5s;
+}
+
 .app-name {
     display: inline-block;
     font-style: normal;
@@ -30,6 +35,26 @@
     display: flex;
     gap: 5px;
     margin-left: auto;
+}
+
+@media (max-width: 850px) {
+    #pg-logo {
+        width: 82px;
+        height: 37px;
+    }
+
+    #gdansk-crest {
+        width: 34px;
+        height: 41px;
+    }
+
+    .app-name {
+        font-size: 20pt;
+    }
+
+    .logo {
+        gap: 2px;
+    }
 }
 
 

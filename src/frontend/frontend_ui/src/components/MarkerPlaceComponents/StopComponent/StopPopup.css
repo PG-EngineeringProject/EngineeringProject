@@ -11,15 +11,50 @@
 
 .stop-popup-routes:has(> :nth-child(7)) {
     column-count: 2;
-    column-gap: 16px;
+    column-gap: 4px;
 }
 
 .stop-popup-routes > * {
     break-inside: avoid;
 }
 
+.row-display{
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    gap: 4px;
+}
+
+.no-available-bikes{
+    color: rgb(255 0 0);
+    font-weight: bold;
+}
+
+.bike-popup-info{
+    display: block;
+}
+
+.bike-popup-info-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.address-label{
+    font-size: 1.1em;
+}
+
+.available-bikes-label{
+    font-style: italic;
+}
+
+.counter-icon svg{
+    display: flex;
+    align-items: center;
+}
+
 .stop-popup-name {
-    font-size: 1.2em;
+    font-size: 1.4em;
     font-weight: bold;
     margin-bottom: 5px;
 }

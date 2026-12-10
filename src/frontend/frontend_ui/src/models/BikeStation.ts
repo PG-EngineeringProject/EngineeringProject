@@ -41,12 +41,16 @@ export interface BikeStation extends MarkerPlace {
     lat: number
     lon: number
     name: string
+    address?: string | null
     rentalNetwork: RentalNetwork
     operative: boolean
     realtime: boolean
     rentalUri: RentalUris
 }
 
-export function isBikeStation(marker: MarkerPlace) {
-    return 'rentalNetwork' in marker;
+export function isBikeStation(marker: MarkerPlace | null) {
+    if (marker) {
+        return 'rentalNetwork' in marker;
+    }
+    return false;
 }

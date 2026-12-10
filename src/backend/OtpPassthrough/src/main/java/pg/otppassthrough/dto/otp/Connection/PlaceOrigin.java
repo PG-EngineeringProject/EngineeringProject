@@ -1,3 +1,32 @@
 package pg.otppassthrough.dto.otp.Connection;
 
-public record PlaceOrigin(String name, float lat, float lon, LegTime departure) { }
+import pg.otppassthrough.dto.otp.StopMin;
+
+import java.time.OffsetDateTime;
+
+public record PlaceOrigin(String gtfsId, StopMin stop, String name, float lat, float lon, LegTime departure) {
+
+    public PlaceOrigin withDepartureEstimated(OffsetDateTime departureTime, long delay) {
+        LegTime d = departure.withEstimated(departureTime, delay);
+        return new PlaceOrigin(
+                this.gtfsId,
+                this.stop,
+                this.name,
+                this.lat,
+                this.lon,
+                d
+        );
+    }
+
+    public PlaceOrigin withName(String nName){
+        return new PlaceOrigin(
+          gtfsId,
+          stop,
+          nName,
+          lat,
+          lon,
+          departure
+        );
+    }
+
+}

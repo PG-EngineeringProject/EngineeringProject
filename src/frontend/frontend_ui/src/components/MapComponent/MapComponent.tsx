@@ -21,13 +21,16 @@ const MAP_CONFIG = {
 export interface MapComponentProps {
     markers: MarkerPlace[];
 }
-
+//@ts-expect-error env
+//eslint-disable-next-line @typescript-eslint/no-unused-vars
 const MAPBOX_MAP_URL = "https://api.mapbox.com/styles/v1/x0j3m/cmub37k5t004o01sj8w78853x/tiles/256/{z}/{x}/{y}@2x";
+//@ts-expect-error env
+//eslint-disable-next-line @typescript-eslint/no-unused-vars
 const MAPBOX_API_KEY = import.meta.env.VITE_MAPBOX_API_KEY;
 
 function MapComponent({markers}: MapComponentProps) {
     return (
-        <div style={{width: "100%", height: "100vh"}}>
+        <div className="map-container">
             <MapContainer
                 className="markercluster-map"
                 doubleClickZoom={false}
@@ -35,8 +38,7 @@ function MapComponent({markers}: MapComponentProps) {
                 zoom={MAP_CONFIG.DEFAULT_ZOOM}
                 maxZoom={MAP_CONFIG.MAX_ZOOM}
                 minZoom={MAP_CONFIG.MIN_ZOOM}
-                scrollWheelZoom={true}
-                style={{height: "100%", width: "100%"}}>
+                scrollWheelZoom={true}>
 
                 {/* MAPBOX MAP LAYER */}
                 {/*<TileLayer*/}

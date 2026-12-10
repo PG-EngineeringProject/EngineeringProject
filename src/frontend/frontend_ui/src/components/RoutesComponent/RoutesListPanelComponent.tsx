@@ -6,9 +6,17 @@ import {Views} from "../../utils/Views.ts";
 import {useViewContext} from "../../contexts/ViewContext.ts";
 import {selectedMarkerStore} from "../../stores/SelectedMarkerStore.ts";
 import {tripLinesStore} from "../../stores/TripLinesStore.ts";
-import {fetchDepartures, fetchSchedule, fetchTrip} from "../../utils/Fetch.ts";
+import {fetchBikeStationDetails, fetchDepartures, fetchSchedule, fetchTrip} from "../../utils/Fetch.ts";
 import {tripToTripLine} from "../../models/line/TripLine.ts";
 import type {Trip} from "../../models/Trip.ts";
+import {activeTripStore} from "../../stores/ActiveTripStore.ts";
+import {searchedTripStore} from "../../stores/SearchedTripStore.ts";
+import {isStop} from "../../models/Stop.ts";
+import {type BikeStation} from "../../models/BikeStation.ts";
+import {formatAddress} from "../../utils/AddressFormatter.ts";
+import {Bike} from "lucide-react";
+import {ElectricBikeIcon} from "../ElectricBikeIcon/ElectricBikeIcon.tsx";
+import RouteBadgeComponent from "../RouteBadgeComponent/RouteBadgeComponent.tsx";
 
 
 function formatDateParam(date: Date): string {
@@ -30,7 +38,7 @@ function RoutesListPanelComponent() {
     );
     const [tripId, setTripId] = useState<string | null>(null);
     const [departures, setDepartures] = useState<Departure[]>([]);
-    const [active, setActive] = useState<boolean>(false);
+    const [, setActive] = useState<boolean>(false);
     const [scheduleVisible, setScheduleVisible] = useState<boolean>(false);
     const [expandedRouteId, setExpandedRouteId] = useState<string | null>(null);
     const [selectedScheduleDate, setSelectedScheduleDate] = useState(() => formatDateKey(new Date()));
@@ -49,10 +57,17 @@ function RoutesListPanelComponent() {
     } = useQuery({
         queryKey: ["departures", selectedMarker?.id],
         queryFn: () => fetchDepartures(selectedMarker?.id),
-        refetchInterval: 20000,
-        enabled: active
+        refetchInterval: 10000,
     });
-    console.log('Selected marker id: ' + selectedMarker?.id);
+
+    const {
+        data: bikeStationData
+    } = useQuery({
+        queryKey: ["bikeStationDetails", selectedMarker],
+        queryFn: () => fetchBikeStationDetails(selectedMarker?.id),
+        refetchInterval: 10000,
+    });
+    //console.log('Selected marker id: ' + selectedMarker?.id);
     const {
         data: tripData,
     } = useQuery({
@@ -77,50 +92,61 @@ function RoutesListPanelComponent() {
     useEffect(() => {
         if (tripId && tripData) {
             tripLinesStore.clearTrips();
-            console.log(tripData);
+            //console.log(tripData);
             const trip = tripData as Trip;
-            console.log(`Setting trip to ${trip.gtfsId}`);
             tripLinesStore.setSingleTrip(tripToTripLine(trip));
+            activeTripStore.setActiveTrip("");
         }
     }, [tripData, tripId]);
 
     useEffect(() => {
-        if (departuresData && selectedMarker) {
+        if (departuresData) {
             setDepartures(() => [...departuresData]);
             setActive(false);
         } else {
             setActive(true);
-            console.log("Departures not present yet...");
+            //console.log("Departures not present yet...");
         }
     }, [departuresData, selectedMarker]);
 
-    if (departuresIsLoading || selectedMarker?.id === null) return <p>Loading...</p>;
+    if (departuresIsLoading || selectedMarker?.id === null) return <p>Ładowanie...</p>;
     if (departuresIsError) return <p>{"Error message: " + departuresError.message}</p>;
+
+    searchedTripStore.clearTrip();
+
+    if (!departuresData && !bikeStationData) {
+        return null;
+    }
 
     return (
         <div
-            style={view === Views.MARKERS ? {display: "none"} : {}}
-            className="user-panel-routes-container">
+        className={`user-panel-routes-container${view === Views.MARKERS ? " user-panel-routes-container-hidden" : ""}`}>
             <div className="routes-header-item">
-                <button onClick={() => {
-                    setView(Views.MARKERS);
-                    selectedMarkerStore.setSelectedMarker(null);
-                    tripLinesStore.clearTrips();
-                }} className="return-button">
+                <button
+                    data-testid='routes-view-return-button'
+                    onClick={() => {
+                        setView(Views.MARKERS);
+                        selectedMarkerStore.setSelectedMarker(null);
+                        tripLinesStore.clearTrips();
+                    }} className="return-button">
                     ⭠
                 </button>
                 <div className="stop-name">
                     <p>{selectedMarker?.name}</p>
                 </div>
-                <button
-                    aria-expanded={scheduleVisible}
-                    className="schedule-button"
-                    onClick={() => {
-                        setScheduleVisible((visible) => !visible);
-                        setExpandedRouteId(null);
-                    }}>
-                    Rozkład
-                </button>
+                {isStop(selectedMarker) ?
+                    <button
+                        aria-expanded={scheduleVisible}
+                        className='schedule-button'
+                        onClick={() => {
+                            setScheduleVisible((visible) => !visible);
+                            setExpandedRouteId(null);
+                        }}>
+                        {scheduleVisible ? 'Odjazdy' : 'Rozkład'}
+                    </button>
+                    :
+                    <span className="schedule-placeholder"/>
+                }
             </div>
             {scheduleVisible ? (
                 <div className="routes-container-item schedule-container">
@@ -146,17 +172,20 @@ function RoutesListPanelComponent() {
                         scheduleIsError ? <p>{"Błąd pobierania rozkładu: " + scheduleError.message}</p> :
                             scheduleData?.routeSchedules.length === 0 ? <p>Brak rozkładu dla wybranego dnia</p> :
                                 scheduleData?.routeSchedules.map((routeSchedule) => {
-                                    const isExpanded = expandedRouteId === routeSchedule.routeGtfsId;
-                                    const scheduleId = `schedule-${routeSchedule.routeGtfsId}`;
+                                    const routeKey = `${routeSchedule.routeGtfsId}-${routeSchedule.routeHeadsign}`;
+                                    const scheduleId = `schedule-${routeKey}`;
+                                    const isExpanded = expandedRouteId === routeKey;
 
                                     return (
-                                        <div className="schedule-route" key={routeSchedule.routeGtfsId}>
+                                        <div className="schedule-route" key={routeKey}>
+
                                             <button
                                                 aria-controls={scheduleId}
                                                 aria-expanded={isExpanded}
                                                 className="schedule-route-toggle"
-                                                onClick={() => setExpandedRouteId(isExpanded ? null : routeSchedule.routeGtfsId)}>
-                                                {routeSchedule.routeGtfsId}
+                                                onClick={() => setExpandedRouteId(isExpanded ? null : routeKey)}>
+                                                <RouteBadgeComponent routeShortName={routeSchedule.routeShortName} routeMode={routeSchedule.routeMode}/>
+                                                <span className="schedule-route-headsign">{routeSchedule.routeHeadsign}</span>
                                             </button>
                                             {isExpanded && (
                                                 <div className="schedule-timetable" id={scheduleId}>
@@ -184,10 +213,11 @@ function RoutesListPanelComponent() {
                                     );
                                 })}
                 </div>
-            ) : (
+            ) : isStop(selectedMarker) ? (
                 <div className="routes-container-item departures-container">
                     {departures.length === 0 ?
-                        <div style={{color: "white", textAlign: "center", margin: "16px"}}>Brak planowanych odjazdów</div> :
+                        <div className="no-planned-departures">Brak planowanych
+                            odjazdów</div> :
                         <div className="routes-list">
                             {departures
                                 .sort((a: Departure, b: Departure) => a.arrivesIn - b.arrivesIn)
@@ -195,26 +225,126 @@ function RoutesListPanelComponent() {
                                     return (
                                         <div
                                             onClick={() => {
-                                                console.log(`Trip id is now: ${departure.shortTripId}`)
+                                                //console.log(`Trip id is now: ${departure.shortTripId}`)
                                                 setTripId(departure.shortTripId)
                                             }}
                                             key={departure.shortTripId}
                                             className={`${tripId == departure.shortTripId ? "routes-list-item-selected" : ""} routes-list-item`}>
                                             <div
+                                                data-testid="route-number"
                                                 className={`route-info ${departure.route.startsWith("N") ? `number_Night_${departure.mode}` :
                                                     departure.route.startsWith("T") || (departure.route.startsWith("9") && departure.route.length > 1) ? `number_SubTram_${departure.mode}` :
                                                         departure.route.startsWith("6") && departure.route.length > 1 ? `number_Season_${departure.mode}` :
                                                             `number_${departure.mode}`}`}>
                                                 {departure.route}
                                             </div>
-                                            <div className="route-info">{departure.headSign}</div>
-                                            <div className="route-info">{departure.arrivesIn}</div>
+                                            <div data-testid="head-sign"
+                                                 className="route-info">{departure.headSign}</div>
+                                            <div data-testid="departure-time"
+                                                 className="route-info">{departure.arrivesIn}</div>
                                         </div>
                                     )
                                 })}
                         </div>
                     }
                 </div>
+            ) : (
+                <>
+                    {!bikeStationData &&
+                        <div className="routes-container-item departures-container"/>
+                    }
+
+                    {bikeStationData &&
+                        <>
+                            <div
+                                className="bike-station-details header">
+                                <div className="bike-station-name">
+                                    {bikeStationData.address && (
+                                        <>
+                                            {formatAddress(bikeStationData.address)
+                                                .map(addressLine => <div>{addressLine}</div>
+                                                )}
+                                        </>
+                                    )}
+                                </div>
+                                <div className={`bike-station-availability-marker ${
+                                    (bikeStationData as BikeStation).operative
+                                        ? "operative"
+                                        : "inoperative"
+                                }`}
+                                >
+                                    <span className="status-dot"></span>
+                                    {(bikeStationData as BikeStation).operative
+                                        ? "Dostępna"
+                                        : "Niedostępna"}
+                                </div>
+                            </div>
+                            {(bikeStationData as BikeStation).operative ?
+                                <>
+                                    <div className="available-bikes-route-label">
+                                        Dostępne rowery
+                                    </div>
+                                    <div className="routes-container-item departures-container">
+                                        <div className="routes-list">
+                                            <div className="available-bikes-container">
+                                                {(bikeStationData as BikeStation).availableVehicles.byType.map((type) => {
+                                                    const isElectric = type.vehicleType.propulsionType === 'ELECTRIC_ASSIST'
+                                                    const availableBikesCount = type.count;
+                                                    if (isElectric) {
+                                                        return (
+                                                            <div
+                                                                className={`bike-station-details number_BIKE${isElectric ? "_ELECTRIC" : ""}`}>
+                                                                <div>
+                                                                    <ElectricBikeIcon className="electric-bike-icon"
+                                                                                      size={48}/>
+                                                                </div>
+                                                                <div className="bike-station-details-item">
+                                                                    <div className="bike-counter">
+                                                                        {availableBikesCount == 0 ?
+                                                                            <span
+                                                                                className="no-available-bikes">Brak</span>
+                                                                            :
+                                                                            availableBikesCount}
+                                                                    </div>
+                                                                    <div className="bike-counter-label">
+                                                                        Elektryczne
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    } else {
+                                                        return (
+                                                            <div
+                                                                className={`bike-station-details number_BIKE${isElectric ? "_ELECTRIC" : ""}`}>
+                                                                <div className="item">
+                                                                    <Bike className="classic-bike-icon" size={48}/>
+                                                                </div>
+                                                                <div className="bike-station-details-item">
+                                                                    <div className="bike-counter">
+                                                                        {availableBikesCount == 0 ?
+                                                                            <span
+                                                                                className="no-available-bikes">Brak</span>
+                                                                            :
+                                                                            availableBikesCount}
+                                                                    </div>
+                                                                    <div className="bike-counter-label">
+                                                                        Zwykłe
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    }
+                                                })}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </>
+                                :
+                                <div className="departures-container"/>
+                            }
+                        </>
+                    }
+                </>
             )}
         </div>
     );

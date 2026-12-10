@@ -12,6 +12,10 @@ import {selectedMarkerStore} from "../../../stores/SelectedMarkerStore.ts";
 import {ICON_CONFIG} from "../../../utils/IconConfig.ts";
 import {searchedTripStore} from "../../../stores/SearchedTripStore.ts";
 import {tripLinesStore} from "../../../stores/TripLinesStore.ts";
+import {tripStopsStore} from "../../../stores/TripStopsStore.ts";
+import {activeTripStore} from "../../../stores/ActiveTripStore.ts";
+import {MarkerAction} from "../../../utils/MarkerAction.ts";
+import {activeTripSearchInputBarStore} from "../../../stores/ActiveTripSearchInputBarStore.ts";
 
 export interface StopComponentProps {
     markerPlace: Stop;
@@ -27,13 +31,20 @@ export const StopComponent = memo(function StopComponent({
         () => selectedMarkerStore.getSnapshot() != null && selectedMarkerStore.getSnapshot()?.id === markerPlace.id
     );
 
-    const searchedTrip = useSyncExternalStore(
+    const isSearchedTripSource = useSyncExternalStore(
         searchedTripStore.subscribe,
-        searchedTripStore.getSnapshot,
+        () => searchedTripStore.getSnapshot() && searchedTripStore.getSnapshot()[0] != null && searchedTripStore.getSnapshot()[0]?.id === markerPlace.id
     );
 
-    const isSearchedTripSource = searchedTrip[0]?.id === markerPlace.id;
-    const isSearchedTripDestination = searchedTrip[1]?.id === markerPlace.id;
+    const isSearchedTripDestination = useSyncExternalStore(
+        searchedTripStore.subscribe,
+        () => searchedTripStore.getSnapshot() && searchedTripStore.getSnapshot()[1] != null && searchedTripStore.getSnapshot()[1]?.id === markerPlace.id
+    );
+
+    const inTripStops = useSyncExternalStore(
+        tripStopsStore.subscribe,
+        () => tripStopsStore.getSnapshot() && tripStopsStore.getSnapshot().find((stop) => markerPlace.id == stop.gtfsId) != undefined
+    )
 
     const markerRef = useRef<L.Marker>(null);
 
@@ -51,6 +62,28 @@ export const StopComponent = memo(function StopComponent({
         });
     }, [markerPlace.routes]);
 
+    function getMarkerClassName(focus: boolean, busStop: boolean, tramStop: boolean) {
+        if (!focus) {
+            return 'custom-leaflet-icon';
+        }
+
+        const classes = ['marker-focus-icon'];
+
+        if (isSearchedTripSource) {
+            classes.push('source-marker-focus');
+        } else if (isSearchedTripDestination) {
+            classes.push('destination-marker-focus');
+        } else if (busStop && !tramStop) {
+            classes.push('bus-marker-focus');
+        } else if (tramStop && !busStop) {
+            classes.push('tram-marker-focus');
+        } else {
+            classes.push('bus-tram-marker-focus');
+        }
+
+        return classes.join(' ');
+    }
+
     const getCustomIcon = (marker: Stop, size: number, focus: boolean = false) => {
 
         const busStop = isBusStop(marker);
@@ -67,7 +100,7 @@ export const StopComponent = memo(function StopComponent({
         }
 
         const iconMarkup = renderToStaticMarkup(
-            <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}>
+            <div className="marker-icon-content">
                 {busStop && !tramStop && <BusFront className={`${markupClass} bus-marker`} size={size}/>}
                 {tramStop && !busStop && <TramFront className={`${markupClass} tram-marker`} size={size}/>}
                 {busStop && tramStop && <BusTramIcon size={size}/>}
@@ -78,22 +111,10 @@ export const StopComponent = memo(function StopComponent({
         const iconAnchor: [number, number] = [size / 2, size];
         const popupAnchor: [number, number] = [0, -size];
 
-        const className = focus
-            ?
-            ('marker-focus-icon ' +
-                (busStop && !tramStop
-                        ?
-                        'bus-marker-focus'
-                        :
-                        tramStop && !busStop
-                            ?
-                            'tram-marker-focus'
-                            :
-                            'bus-tram-marker-focus'
-                )
-            )
-            :
-            'custom-leaflet-icon';
+        const className = getMarkerClassName(
+            focus,
+            busStop,
+            tramStop);
 
         return L.divIcon({
             html: iconMarkup,
@@ -122,8 +143,12 @@ export const StopComponent = memo(function StopComponent({
                 }
             },
             click: () => {
-                console.log(`Clicked marker: ${markerPlace.id}`)
                 tripLinesStore.clearTrips();
+                activeTripStore.clearActiveTrip();
+                tripStopsStore.clearStops();
+                if (activeTripSearchInputBarStore.getSnapshot() == MarkerAction.NONE) {
+                    searchedTripStore.clearTrip();
+                }
                 if (!isSelected) {
                     selectedMarkerStore.setSelectedMarker(markerPlace);
                 }
@@ -134,12 +159,13 @@ export const StopComponent = memo(function StopComponent({
 
     //console.log(`Rendering marker ID=${markerPlace.id}`);
 
-    if (isSelected && !forceVisibility) {
+    if ((isSelected && !forceVisibility) || (isSearchedTripSource && !forceVisibility) || (isSearchedTripDestination && !forceVisibility)) {
         return null;
     }
 
-    if (isSelected && forceVisibility) {
+    if ((isSelected && forceVisibility) || isSearchedTripSource || isSearchedTripDestination) {
         return <Marker
+            key={stop.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(stop, ICON_CONFIG.BIG_SIZE, true)}
@@ -148,8 +174,20 @@ export const StopComponent = memo(function StopComponent({
         </Marker>
     }
 
+    if (inTripStops) {
+        return <Marker
+            key={stop.id}
+            ref={markerRef}
+            eventHandlers={eventHandlers}
+            icon={getCustomIcon(stop, ICON_CONFIG.MIDDLE_SIZE, true)}
+            position={[stop.lat, stop.lon]}>
+            <StopPopup stop={stop}/>
+        </Marker>
+    }
+
     return (
         <Marker
+            key={stop.id}
             ref={markerRef}
             eventHandlers={eventHandlers}
             icon={getCustomIcon(stop, ICON_CONFIG.SMALL_SIZE)}

@@ -46,15 +46,12 @@ function MarkerListItemComponent({
                         {busStop && !tramStop && <div className={"ellipse bus-background"}/>}
                         {!busStop && tramStop && <div className={"ellipse tram-background"}/>}
                     </>
-                    <div
-                        // style={stop.name.length <= 28 ? {paddingTop: "12px"} : {}}
-                        className={"marker-title"}>{stop.name}</div>
+                    <div className={"marker-title"}>{stop.name}</div>
                     <div className={'vehicle-type'}>
                         {busStop && tramStop &&
                             <>
                                 <BusTramIcon/>
                                 {/*<BusFront className={'bus'}/>*/}
-                                {/*<span style={{marginRight: '5px'}}/>*/}
                                 {/*<TramFront className={'tram'}/>*/}
                             </>}
                         {busStop && !tramStop && <BusFront className={'bus'}/>}
@@ -68,12 +65,17 @@ function MarkerListItemComponent({
         const bikeStation = marker as BikeStation;
         return (
             <>
-                <div className={'marker-list-item'}
+                <div className={'marker-list-item bike-station-list-item'}
                      onClick={() => {
                          selectedMarkerStore.setSelectedMarker(marker)
                      }}>
                     <div className={"ellipse bike-background"}/>
-                    <span className={'marker-title'}>{bikeStation.name}</span>
+                    <div className={'bike-station-list-details'}>
+                        <span className={'marker-title'}>{bikeStation.name}</span>
+                        {bikeStation.address && (
+                            <span className={'bike-station-list-address'}>{bikeStation.address}</span>
+                        )}
+                    </div>
                     <div className={'vehicle-type'}>
                         <Bike className={'bike'}/>
                     </div>
