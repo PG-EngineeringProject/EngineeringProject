@@ -1,0 +1,13 @@
+{
+  "properties": [
+    {
+      "name": "spring.data.redis.host",
+      "type": "java.lang.String",
+      "description": "Redis database host."
+    },
+    {
+      "name": "spring.data.redis.port",
+      "type": "java.lang.Integer",
+      "description": "Redis database host port."
+    }
+  ] }

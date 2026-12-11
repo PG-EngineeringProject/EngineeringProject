@@ -1,0 +1,40 @@
+query GetBikeStation(
+    $id: String!
+){
+    vehicleRentalStation(
+        id: $id
+    ) {
+        allowDropoff
+        allowDropoffNow
+        allowOverloading
+        allowPickup
+        allowPickupNow
+        availableSpaces {
+            total
+        }
+        availableVehicles {
+            total
+            byType {
+                count
+                vehicleType {
+                    formFactor
+                    propulsionType
+                }
+            }
+        }
+        capacity
+        stationId
+        lat
+        lon
+        name
+        rentalNetwork{
+            networkId
+        }
+        operative
+        realtime
+        rentalUris {
+            android
+            ios
+        }
+    }
+}

@@ -1,0 +1,280 @@
+.connection-container {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.connection-container-item {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.connection-container-item:not(.connection-return) {
+    flex: 1;
+}
+
+.connection-return{
+    width:50px;
+    height:50px;
+    font-size: 2em;
+}
+
+.connection-list-container{
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.connection-list-item{
+    display: flex;
+    flex: 0 0 auto;
+    color: var(--primary-front-color);
+    border: 2px solid var(--primary-front-color);
+    border-radius: 20px;
+    margin: 4px;
+    max-width: 95%;
+}
+
+.connection-list-item:hover{
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+.connection-list-item-selected{
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+.connection-list-item-bicycle {
+    border: 2px solid #fab14d;
+}
+
+.connection-list-item-expanded {
+    min-height: 20em;
+    transition: 0.1s;
+}
+
+.connection-list-item-collapsed {
+    min-height: 10em;
+    transition: 0.5s;
+}
+
+.connection-summary-container{
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    flex:1;
+    padding-left: 0.5em;
+}
+
+.connection-departure{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 1.2em;
+    padding-right: 4px;
+    margin-left: auto;
+}
+
+.connection-departure p{
+    font-size: 0.5em;
+}
+.connection-stops-container{
+    flex-basis: 10em;
+}
+
+.connection-stop-item{
+    display: flex;
+    align-items: center;
+    font-size: 0.9em;
+    flex-basis: 3em;
+}
+
+.connection-stop-name{
+    flex-basis: 15em;
+    flex-grow: 0.5;
+    color:#dee2e6;
+}
+
+.connection-stop-time{
+    border: 2px solid #0e940e;
+    border-radius: 20px;
+    padding: 4px;
+    color: white;
+}
+
+.connection-route-start-time {
+    background-color: #1DB954;
+    border: 2px solid #00FF00;
+}
+
+.connection-route-end-time {
+    background-color: #983a22;
+    border: 2px solid red;
+}
+
+.connection-departure-time {
+    color: #a5a5a5;
+}
+
+.connection-departure-time-delayed {
+    color: red;
+}
+
+.connection-list-loading {
+    color: white;
+}
+
+.connection-list-sentinel {
+    color: #1f1f1f;
+}
+
+.connection-routes-container{
+    display: flex;
+    align-items: center;
+    flex-basis: 4em;
+}
+
+.connection-route-item{
+    margin:5px;
+}
+.connection-route-item p{
+    margin:0px;
+}
+
+.connection-route{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2px;
+}
+
+.connection-route strong{
+    color: white;
+}
+
+.connection-transit{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.7em;
+    text-align: center;
+}
+
+.connection-details-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+}
+
+.connection-details-container-expanded {
+    display: flex;
+    max-width: 100%;
+}
+
+.connection-details-container-collapsed {
+    display: none;
+    max-width: 0;
+}
+
+.connection-details-item{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 90%;
+    margin-left:62px;
+}
+
+.stop-details{
+    display: flex;
+}
+
+.hours-details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px;
+}
+
+.hour{
+    border-radius: 30px;
+    padding: 4px;
+    font-size: 14px;
+    margin: 2px 0;
+    color: white;
+}
+
+.transit-start{
+    background-color: #036e03;
+    border: 2px solid #048804;
+}
+
+.transit-end{
+    background-color: #983a22;
+    border: 2px solid #b74326;
+}
+
+.start{
+    background-color: #1DB954;
+    border: 2px solid #00FF00;
+}
+
+.end{
+    background-color: #C40233;
+    border: 2px solid #FF033E;
+}
+
+.route{
+    justify-content: flex-start;
+    margin-left: 0;
+}
+
+.route-details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9em;
+    text-align: center;
+    color: white;
+}
+
+
+.transit-details{
+    display: flex;
+    align-items:center;
+    font-size: 14px;
+}
+
+.transit{
+    max-height: 10%;
+}
+
+.transit-ellipse-icon {
+    height: 10%;
+}
+
+.transit-delay{
+    margin-left: 10px;
+    font-size: 0.8em;
+}
+
+.transit-delay-late {
+    color: red;
+}

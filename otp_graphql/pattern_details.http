@@ -1,0 +1,42 @@
+POST http://localhost:8081/otp/routers/default/index/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+# QUERY
+query GetPatternDetailsById (
+  $id: String!
+) {
+  pattern(id: $id) {
+    code
+    directionId
+    headsign
+    name
+    route {
+      gtfsId
+      mode
+      shortName
+    }
+    stops {
+      code
+      gtfsId
+      name
+      locationType
+      lat
+      lon
+      vehicleMode
+    }
+    patternGeometry {
+      length
+      points
+    }
+    geometry {
+      lat
+      lon
+    }
+  }
+}
+
+# VARIABLES
+{
+    "id": "1:199:0:01"
+}

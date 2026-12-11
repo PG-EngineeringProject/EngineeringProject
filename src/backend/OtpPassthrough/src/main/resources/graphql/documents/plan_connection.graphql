@@ -1,0 +1,97 @@
+query PlanConnection(
+    $dateTime: PlanDateTimeInput
+    $destination: PlanLabeledLocationInput!
+    $modes: PlanModesInput
+    $origin: PlanLabeledLocationInput!
+    $searchWindow: Duration
+    $after: String
+    $first: Int
+) {
+    planConnection(
+        dateTime: $dateTime
+        destination: $destination
+        modes: $modes
+        origin: $origin
+        searchWindow: $searchWindow
+        after: $after
+        first: $first
+    ) {
+        edges {
+            node {
+                start
+                end
+                legs {
+                    mode
+                    from {
+                        name
+                        lat
+                        lon
+                        stop{
+                            gtfsId
+                            name
+                            code
+                        }
+                        departure {
+                            scheduledTime
+                            estimated {
+                                time
+                                delay
+                            }
+                        }
+                    }
+                    to {
+                        name
+                        lat
+                        lon
+                        stop{
+                            gtfsId
+                            name
+                            code
+                        }
+                        arrival {
+                            scheduledTime
+                            estimated {
+                                time
+                                delay
+                            }
+                        }
+                    }
+                    route {
+                        gtfsId
+                        mode
+                        shortName
+                    }
+                    legGeometry {
+                        points
+                    }
+                    trip{
+                        gtfsId
+                        tripGeometry{
+                            points
+                        }
+                        stoptimes{
+                            realtimeDeparture
+                            scheduledDeparture
+                            departureDelay
+                            realtime
+                            headsign
+                            stop{
+                                gtfsId
+                                lat
+                                lon
+                                name
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        pageInfo{
+            endCursor
+            hasNextPage
+            hasPreviousPage
+            searchWindowUsed
+            startCursor
+        }
+    }
+}

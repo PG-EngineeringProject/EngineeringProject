@@ -1,0 +1,73 @@
+.marker-icon-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.bus-marker {
+    height: 100%;
+    fill: var(--bus-color-background);
+    stroke: var(--bus-color);
+    stroke-width: 1.5;
+}
+
+.bus-marker-focus {
+    background: var(--bus-color-background);
+    border: 4px solid var(--bus-color);
+}
+
+.tram-marker {
+    height: 100%;
+    fill: var(--tram-color-background);
+    stroke: var(--tram-color);
+    stroke-width: 1.5;
+}
+
+.tram-marker-focus {
+    background: var(--tram-color-background);
+    border: 4px solid var(--tram-color);
+}
+
+.bus-tram-marker-focus {
+    border: 4px solid transparent;
+    background:
+            var(--bus-tram-color-background) padding-box,
+            var(--bus-tram-color) border-box;
+}
+
+.bike-marker {
+    height: 100%;
+    stroke: var(--bike-color);
+    fill: var(--bike-color-background);
+    stroke-width: 1.5;
+}
+
+.bike-marker-focus {
+    border: 4px solid var(--bike-color);
+    background: var(--bike-color-background);
+}
+
+.marker-focus-icon {
+    border-radius: 50%;
+    padding: 2px;
+}
+
+.source-marker {
+    stroke: var(--trip-source-color);
+    fill: var(--trip-source-color-background);
+}
+
+.source-marker-focus{
+    border: 4px solid var(--trip-source-color);
+    background: var(--trip-source-color-background);
+}
+
+.destination-marker {
+    stroke: var(--trip-destination-color);
+    fill: var(--trip-destination-color-background);
+}
+
+.destination-marker-focus{
+    border: 4px solid var(--trip-destination-color);
+    background: var(--trip-destination-color-background);
+}

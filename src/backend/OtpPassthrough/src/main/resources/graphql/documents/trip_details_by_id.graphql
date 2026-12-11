@@ -1,0 +1,92 @@
+query GetTripDetailsById (
+    $id: String!
+    $serviceDate: String
+) {
+    trip(id: $id) {
+        activeDates
+        arrivalStoptime{
+            arrivalDelay
+            departureDelay
+            dropoffType
+            headsign
+            pickupType
+            realtime
+            realtimeArrival
+            realtimeDeparture
+            realtimeState
+            scheduledArrival
+            scheduledDeparture
+            serviceDay
+            stopPosition
+            stopPositionInPattern
+            timepoint
+        }
+        departureStoptime(serviceDate: $serviceDate) {
+            arrivalDelay
+            departureDelay
+            dropoffType
+            headsign
+            pickupType
+            realtime
+            realtimeArrival
+            realtimeDeparture
+            realtimeState
+            scheduledArrival
+            scheduledDeparture
+            serviceDay
+            stopPosition
+            stopPositionInPattern
+            timepoint
+        }
+        directionId
+        gtfsId
+        isReplacement
+        pattern {
+            code
+            directionId
+            headsign
+            name
+        }
+        route {
+            gtfsId
+            mode
+            shortName
+        }
+        routeShortName
+        serviceId
+        shapeId
+        stops {
+            code
+            gtfsId
+            locationType
+            lat
+            lon
+            name
+            vehicleMode
+        }
+        stoptimes {
+            arrivalDelay
+            departureDelay
+            dropoffType
+            headsign
+            pickupType
+            realtime
+            realtimeArrival
+            realtimeDeparture
+            realtimeState
+            scheduledArrival
+            scheduledDeparture
+            serviceDay
+            stopPosition
+            stopPositionInPattern
+            timepoint
+        }
+        tripHeadsign
+        wheelchairAccessible
+        tripGeometry {
+            length
+            points
+        }
+        geometry
+    }
+}

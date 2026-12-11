@@ -1,0 +1,79 @@
+.marker-list-item {
+    aspect-ratio: 10 / 1;
+    background: var(--primary-background-color);
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    margin: 3px 4px 9px;
+    min-height: 28px;
+    transition: 1s;
+}
+
+.marker-list-item:hover {
+    cursor: pointer;
+    background-color: var(--primary-background-hover-color);
+    aspect-ratio: 8/1;
+    transition: 1s;
+}
+
+@media (max-width: 850px) {
+    .marker-list-item {
+        aspect-ratio: 12 / 1;
+    }
+
+    .marker-list-item:hover {
+        aspect-ratio: 10 / 1;
+    }
+
+    .marker-title {
+        font-size: 1em;
+    }
+
+    .bike-station-list-item,
+    .bike-station-list-item:hover {
+        min-height: 46px;
+    }
+}
+
+.bike-station-list-item,
+.bike-station-list-item:hover {
+    aspect-ratio: auto;
+    min-height: 52px;
+}
+
+.bike-station-list-details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.marker-title {
+    color: var(--primary-front-color);
+    font-family: Lato, sans-serif;
+    font-size: 1.1em;
+    flex-grow:1;
+    padding: 4px;
+}
+
+.bike-station-list-address {
+    color: var(--primary-front-color);
+    font-family: Lato, sans-serif;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    padding: 0 4px 4px;
+}
+
+.vehicle-type {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-front-color);
+    background: var(--icon-background-color);
+    border-radius: 8px;
+    font-family: Lato, sans-serif;
+    font-size: 1em;
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 5px;
+}

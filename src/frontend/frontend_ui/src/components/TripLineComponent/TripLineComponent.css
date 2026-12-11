@@ -1,0 +1,86 @@
+.tripline {
+    stroke-width: 6px;
+    stroke-opacity: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tripline-dashed {
+    stroke-width: 6px;
+    stroke-opacity: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 10, 16;
+}
+
+.tripline-marker {
+    z-index: 999;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.line-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: rgb(255, 255, 255);
+    gap: 4px;
+    font-weight: bold;
+    font-family: sans-serif;
+    line-height: 1;
+}
+
+.line-badge .line-icon {
+    display: block;
+    flex-shrink: 0;
+}
+
+.line-badge .line-number {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.tripline-0 {
+    stroke: var(--trip-line-first-color);
+}
+
+.tripline-marker-0 {
+    background: var(--trip-line-first-color);
+}
+
+.tripline-1 {
+    stroke: var(--trip-line-second-color);
+}
+
+.tripline-marker-1 {
+    background: var(--trip-line-second-color);
+}
+
+.tripline-2 {
+    stroke: var(--trip-line-third-color);
+}
+
+.tripline-marker-2 {
+    background: var(--trip-line-third-color);
+}
+
+.tripline-3 {
+    stroke: var(--trip-line-fourth-color);
+}
+
+.tripline-marker-3 {
+    background: var(--trip-line-fourth-color);
+}
+
+.tripline-walk {
+    stroke: var(--trip-line-walk-color);
+}
+
+.tripline-marker-walk {
+    background: var(--trip-line-walk-color);
+}

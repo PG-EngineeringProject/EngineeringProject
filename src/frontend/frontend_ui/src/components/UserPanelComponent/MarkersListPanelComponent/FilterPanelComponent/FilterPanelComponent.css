@@ -1,0 +1,80 @@
+.buttons-board {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-content: center;
+    flex-wrap: wrap;
+}
+
+.filter-panel {
+    display: flex;
+    justify-content: center;
+}
+
+.filter-button {
+    background: var(--primary-background-color);
+    border-radius: 99999px;
+    min-width: 90px;
+    aspect-ratio: 2.85 / 1;
+    color: var(--primary-front-color);
+    font-size: 1em;
+    transition: 0.7s;
+}
+
+.filter-button.all.selected {
+    background-color: #3f3f3f;
+}
+
+.filter-button.bus.selected {
+    border: 3px solid #1E90FF;
+    transition: 0.1s;
+}
+
+.filter-button.tram.selected {
+    border: 3px solid #FF0000;
+    transition: 0.1s;
+}
+
+.filter-button.bike.selected {
+    border: 3px solid #FFA500;
+    transition: 0.1s;
+}
+
+.filter-button:hover {
+    outline: none;
+    cursor: pointer;
+    transition: 0.7s;
+    background-color: var(--primary-background-color);
+}
+
+.filter-button.bus {
+    color: var(--bus-color);
+}
+
+.filter-button.bus:hover {
+    background-color: var(--bus-color-background);
+}
+
+.filter-button.tram {
+    color: var(--tram-color);
+}
+
+.filter-button.tram:hover {
+    background-color: var(--tram-color-background);
+}
+
+.filter-button.bike {
+    color: var(--bike-color);
+}
+
+.filter-button.bike:hover {
+    background-color: var(--bike-color-background);
+}
+
+@media (max-width: 850px) {
+    .filter-button {
+        min-width: 72px;
+        font-size: 0.9em;
+    }
+}

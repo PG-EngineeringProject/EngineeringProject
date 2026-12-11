@@ -1,0 +1,25 @@
+query GetUpcomingDeparturesByStopId($stopId: String!, $numberOfDepartures: Int = 5) {
+    stop(id: $stopId) {
+        gtfsId
+        code
+        name
+        lat
+        lon
+        stoptimesWithoutPatterns(numberOfDepartures: $numberOfDepartures) {
+            scheduledDeparture
+            realtimeDeparture
+            departureDelay
+            realtime
+            realtimeState
+            headsign
+            trip {
+                gtfsId
+                route {
+                    gtfsId
+                    shortName
+                    mode
+                }
+            }
+        }
+    }
+}

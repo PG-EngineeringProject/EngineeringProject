@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b42e604d-14ef-49ad-89c9-4fd1dfd7c244" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="60" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Dockerfile" />
+        <option value="GraphQL File" />
+        <option value="Record" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000016376315506" />
+      <entry key="MS500" value="1.0784576613487509" />
+      <entry key="S2" value="1.9910308026817631" />
+      <entry key="S5" value="3.474861357251099" />
+      <entry key="S10" value="5.1990733880644395" />
+      <entry key="S30" value="8.306731962154824" />
+      <entry key="S60" value="10.348928377060046" />
+      <entry key="M2" value="13.003635368685925" />
+      <entry key="M5" value="17.980989519912953" />
+      <entry key="M10" value="26.80147485062379" />
+      <entry key="M15" value="37.198566156604" />
+      <entry key="M30" value="69.1329580222235" />
+      <entry key="H1" value="126.6570992231793" />
+      <entry key="H2" value="225.43551110501096" />
+      <entry key="H4" value="358.55355884348853" />
+      <entry key="D1" value="605.6247044445684" />
+      <entry key="W1" value="671.9751234513504" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="2.3304692221015845E-47" />
+      <entry key="MS500" value="4.715075750604708E-10" />
+      <entry key="S2" value="0.00466057173619383" />
+      <entry key="S5" value="0.12026414163599647" />
+      <entry key="S10" value="0.40079442771647067" />
+      <entry key="S30" value="1.0885866245795008" />
+      <entry key="S60" value="1.4602051511985967" />
+      <entry key="M2" value="1.7064247158645371" />
+      <entry key="M5" value="2.2150587374719777" />
+      <entry key="M10" value="4.576354298281289" />
+      <entry key="M15" value="8.078863050296661" />
+      <entry key="M30" value="19.838275072183105" />
+      <entry key="H1" value="41.80321720002106" />
+      <entry key="H2" value="78.5469079441406" />
+      <entry key="H4" value="125.4899759449054" />
+      <entry key="D1" value="207.77797242352878" />
+      <entry key="W1" value="229.1522928986335" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.005262777923743636" />
+      <entry key="MS500" value="0.39628585055716964" />
+      <entry key="S2" value="1.6062458667976305" />
+      <entry key="S5" value="3.26808814977844" />
+      <entry key="S10" value="5.301279455128352" />
+      <entry key="S30" value="9.206173211782533" />
+      <entry key="S60" value="11.683199600683496" />
+      <entry key="M2" value="14.621748310306415" />
+      <entry key="M5" value="20.138909032457555" />
+      <entry key="M10" value="31.332934263214437" />
+      <entry key="M15" value="45.23596742186196" />
+      <entry key="M30" value="88.9332271539291" />
+      <entry key="H1" value="168.4254879021302" />
+      <entry key="H2" value="303.9514322382228" />
+      <entry key="H4" value="484.01917784952025" />
+      <entry key="D1" value="813.3959852058709" />
+      <entry key="W1" value="901.1263619039426" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3ILvx1DIU6RPRchFY9BKDV8sAX3" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.OtpPassthroughApplication.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.OtpPassthroughApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;michal&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.editor&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="pg.otppassthrough.dto.otp.StopDepartures" />
+      <recent name="pg.otppassthrough.dto.otp.Trip" />
+      <recent name="pg.otppassthrough.dto.otp" />
+      <recent name="pg.otppassthrough.dto.otp.VehicleRental.RentalVehicle" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Michal\Workspace\EngineeringProject\src\backend\OtpPassthrough\src\main\resources\graphql" />
+      <recent name="C:\Users\Michal\Workspace\EngineeringProject\src\backend\OtpPassthrough\src\main\resources" />
+      <recent name="C:\Users\Michal\Workspace\EngineeringProject\src\backend\OtpPassthrough\src\main\resources\graphql\documents" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="pg.otppassthrough.dto.otp.StopDepartures" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="backend" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="backend" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration name="OtpPassthroughApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="OtpPassthrough" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="pg.otppassthrough.OtpPassthroughApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="pg.otppassthrough.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
+      <deployment type="dockerfile">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Spring Boot.OtpPassthroughApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-63390994e64e-intellij.indexing.shared.core-IU-262.8665.337" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.8665.337" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b42e604d-14ef-49ad-89c9-4fd1dfd7c244" name="Changes" comment="" />
+      <created>1787556910033</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1787556910033</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

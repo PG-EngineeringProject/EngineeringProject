@@ -1,0 +1,99 @@
+.user-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background-color: #1f1f1f;
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .user-panel {
+        height: 100dvh;
+        transition: 2s;
+    }
+
+    .panel-deactivation {
+        background-color: #1f1f1f;
+        color: white;
+        text-align: center;
+        align-self: center;
+        justify-content: center;
+        width: 100%;
+        padding: 15px;
+        border: 0;
+        font-size: inherit;
+        transition: 1s;
+    }
+
+    .panel-deactivation:hover {
+        transition: 1s;
+        cursor: pointer;
+        background-color: #383838;
+        padding: 20px;
+    }
+
+    .panel-deactivation:focus-visible {
+        outline: 2px solid white;
+        outline-offset: -2px;
+    }
+}
+
+.user-panel-item {
+    display: flex;
+    min-width: 0;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.user-panel-item:nth-child(1) {
+    flex: 0.2;
+}
+
+.user-panel-item:nth-child(2) {
+    flex: 0.3;
+}
+
+.user-panel-item:nth-child(3) {
+    flex: 7;
+    min-height: 0;
+}
+
+.ellipse {
+    float: left;
+    height: 40%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.bus {
+    color: var(--bus-color);
+}
+
+.bus-background {
+    background: var(--bus-color);
+}
+
+.tram {
+    color: var(--tram-color);
+}
+
+.tram-background {
+    background: var(--tram-color);
+}
+
+.bike {
+    color: var(--bike-color);
+}
+
+.bike-background {
+    background: var(--bike-color);
+}
+
+.bus-tram-background {
+    background: var(--bus-tram-color);
+}

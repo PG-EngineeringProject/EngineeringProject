@@ -1,0 +1,47 @@
+POST http://localhost:8081/otp/routers/default/index/graphql
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+# QUERY
+query GetDeparturesUntilEndOfDay($stopId: String!, $timeRange: Int!, $numberOfDepartures: Int!) {  stop(id: $stopId) {
+    gtfsId
+    code
+    name
+    lat
+    lon
+    stoptimesForPatterns(
+      timeRange: $timeRange
+      numberOfDepartures: $numberOfDepartures
+    ) {
+      pattern {
+        code
+        directionId
+        name
+        headsign
+        route {
+          gtfsId
+          shortName
+          mode
+        }
+      }
+      stoptimes {
+        realtimeDeparture
+        scheduledDeparture
+        departureDelay
+        realtime
+        realtimeState 
+        headsign
+        trip {
+          gtfsId
+        }
+      }
+    }
+  }
+}
+
+# VARIABLES
+{
+  "stopId": "1:2019",
+  "timeRange": 37580,
+  "numberOfDepartures": 9999
+}
