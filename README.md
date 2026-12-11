@@ -30,6 +30,8 @@ docker compose up
 ## Once all the containers are up and running you can start planning your trip under the address:
 
 http://localhost:3000
+> [!Important]
+> If the port 3000 is occupied, the application will start on the first free following port (3001, 3002, ...).
 
 ## Technological Stack
 * Java with Spring Boot as backend application
