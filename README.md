@@ -40,10 +40,14 @@ http://localhost:3000
 * Application fully containerized with Docker
 
 ## Tools
+#### OSM - https://www.openstreetmap.org
 #### OTP - https://docs.opentripplanner.org/en/latest/
+#### Docker - https://www.docker.com/
+#### Redis - https://redis.io/
+
+## Data sources
 #### API ZTM Gdańsk - https://ckan.multimediagdansk.pl/dataset/tristar
 #### API MEVO - https://rowermevo.pl/open-data/realtime
-#### Docker - https://www.docker.com/
 
 ## License
 MIT
